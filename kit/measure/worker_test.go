@@ -2,7 +2,16 @@
 
 package main
 
-import "testing"
+import (
+	"runtime"
+	"testing"
+)
+
+// timed says whether a call was measured. The clock of Windows moves in steps of
+// about half a millisecond, so a short call can take no time there.
+func timed(ns int64) bool {
+	return ns > 0 || ns == 0 && runtime.GOOS == "windows"
+}
 
 func TestPeakRSS(t *testing.T) {
 	// A peak is a high water mark for the process, in bytes. It includes
@@ -34,7 +43,8 @@ func TestCalls(t *testing.T) {
 		t.Run(tc.suite, func(t *testing.T) {
 			q := request{"time", tc.suite, "archive", tc.count, tc.signed, []int{0, 65537}}
 			r := run(q)
-			if (r.Reader > 0) != (tc.count > 0) || (r.Signer > 0) != tc.signed {
+			if tc.count > 0 && !timed(r.Reader) || tc.count == 0 && r.Reader != 0 ||
+				tc.signed && !timed(r.Signer) || !tc.signed && r.Signer != 0 {
 				t.Fatal("wrong key timings")
 			}
 			if len(r.Samples) != 2 {
@@ -45,7 +55,7 @@ func TestCalls(t *testing.T) {
 				if i == 1 && tc.count > 0 {
 					want += 28
 				}
-				if s.Size != q.Sizes[i] || s.Wire != want || s.Seal <= 0 || s.Open <= 0 {
+				if s.Size != q.Sizes[i] || s.Wire != want || !timed(s.Seal) || !timed(s.Open) {
 					t.Fatalf("wanted %d bytes and two timings, got %+v", want, s)
 				}
 			}
