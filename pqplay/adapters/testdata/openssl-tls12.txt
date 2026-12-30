@@ -1,0 +1,42 @@
+CONNECTED(00000003)
+OCSP response: no OCSP response received
+---
+Certificate chain
+ 0 s:CN=localhost
+   i:CN=Playground test authority, not for real use
+   a:PKEY: RSA, 2048 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 30 00:55:02 2026 GMT; NotAfter: Jan 19 01:55:02 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----
+subject=CN=localhost
+issuer=CN=Playground test authority, not for real use
+---
+No client certificate CA names sent
+---
+SSL handshake has read 793 bytes and written 1899 bytes
+Verification: OK
+Verified peername: localhost
+---
+New, TLSv1.2, Cipher is AES128-GCM-SHA256
+Protocol: TLSv1.2
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : AES128-GCM-SHA256
+    Session-ID: removed
+    Session-ID-ctx: removed
+    Master-Key: removed
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1798595706
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: yes
+---

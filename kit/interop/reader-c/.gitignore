@@ -1,0 +1,6 @@
+reader
+reader-test
+bounds-test
+checks-test
+allocations-test
+*.dSYM/

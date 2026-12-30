@@ -1,0 +1,16 @@
+[
+ {"text": "This is one encrypted file. 4,744 bytes. Every byte has a job.", "say": "This is one encrypted file. Four thousand, seven hundred and forty four bytes. Every byte has a job."},
+ {"text": "The header comes first. It says which policy applies, what the file is for, and who may open it.", "rest": 1.2},
+ {"text": "The content is locked with a random key of 32 bytes. The hard part is handing that key to the reader.", "say": "The content is locked with a random key of thirty two bytes. The hard part is handing that key to the reader.", "rest": 1.6},
+ {"text": "Two methods run side by side. X25519 takes a secret number of steps on an elliptic curve. A large quantum computer could count them.", "say": "Two methods run side by side. X two five five one nine takes a secret number of steps on an elliptic curve. A large quantum computer could count them.", "rest": 2.2},
+ {"text": "ML-KEM hides its secret near the points of a lattice, and adds small errors. No fast way back is known, not even for a quantum computer.", "say": "M L Kem hides its secret near the points of a lattice, and adds small errors. No fast way back is known, not even for a quantum computer.", "rest": 1.4},
+ {"text": "Both secrets go through one hash. The aim is that an attacker has to break both.", "rest": 2.2},
+ {"text": "HPKE uses the result to wrap the file key, once for every reader.", "say": "H P K E uses the result to wrap the file key, once for every reader.", "rest": 2.0},
+ {"text": "From the file key comes a header key, and a tag over the whole header. The content key depends on that tag. Change the header, and the content key is a different one.", "rest": 1.2},
+ {"text": "The content is cut into records of 64 kilobytes. AES encrypts each one with a key of 256 bits.", "say": "The content is cut into records of sixty four kilobytes. A E S encrypts each one with a key of two hundred and fifty six bits.", "rest": 1.2},
+ {"text": "The number of the record is checked as well, and a mark on the last one. So nobody can move a record, repeat it, or cut the end off.", "rest": 2.0},
+ {"text": "At the end stand two signatures, ML-DSA and Ed25519. They cover every byte before them, and both must be right.", "say": "At the end stand two signatures. M L D S A, and E D two five five one nine. They cover every byte before them, and both must be right.", "rest": 1.2},
+ {"text": "A reader works in a fixed order. Size, structure, policy, signature, key, records. Only after the last check does any text come out.", "rest": 1.2},
+ {"text": "Three programs, in Go, Python and TypeScript, follow the same specification and open each other's files.", "rest": 1.2},
+ {"text": "It is a draft, and only its authors have reviewed it so far. The specification is open. Please check our work."}
+]

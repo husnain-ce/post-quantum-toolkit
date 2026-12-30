@@ -1,0 +1,32 @@
+name: A fact is wrong
+description: A scenario states an answer that the server does not show
+labels: ["wrong-fact"]
+body:
+  - type: input
+    id: scenario
+    attributes:
+      label: Scenario id
+      description: As printed by "pqplay list".
+    validations:
+      required: true
+  - type: input
+    id: question
+    attributes:
+      label: Question id
+      description: As printed by "pqplay questions".
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What you observed
+      description: The expected answer, the commands you ran and their output. Remove private paths and secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: pqplay commit, operating system, Go version and the version of the tool you used to check.
+    validations:
+      required: true

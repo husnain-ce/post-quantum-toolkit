@@ -1,0 +1,33 @@
+CONNECTED(00000003)
+OCSP responses: no responses sent
+---
+Certificate chain
+ 0 s:CN=mx.other.test
+   i:CN=Playground test authority, not for real use
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 30 00:55:02 2026 GMT; NotAfter: Jan 19 01:55:02 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----
+subject=CN=mx.other.test
+issuer=CN=Playground test authority, not for real use
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 1980 bytes and written 1678 bytes
+Verification error: hostname mismatch
+---
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 62 (hostname mismatch)
+---

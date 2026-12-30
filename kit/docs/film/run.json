@@ -1,0 +1,128 @@
+{
+ "note": "Annual report\n",
+ "policy": "purpose archive write=hybrid-x25519 read=hybrid-x25519 signed=yes min-version=1",
+ "file": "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",
+ "parts": [
+  [
+   "format",
+   0,
+   4
+  ],
+  [
+   "suite",
+   4,
+   2
+  ],
+  [
+   "policy",
+   6,
+   32
+  ],
+  [
+   "policy-version",
+   38,
+   8
+  ],
+  [
+   "time",
+   46,
+   8
+  ],
+  [
+   "purpose",
+   54,
+   8
+  ],
+  [
+   "signed",
+   62,
+   1
+  ],
+  [
+   "signer",
+   63,
+   32
+  ],
+  [
+   "readers",
+   95,
+   2
+  ],
+  [
+   "reader",
+   97,
+   32
+  ],
+  [
+   "lattice",
+   129,
+   1088
+  ],
+  [
+   "curve",
+   1217,
+   32
+  ],
+  [
+   "wrapped",
+   1249,
+   48
+  ],
+  [
+   "check",
+   1297,
+   32
+  ],
+  [
+   "nonce",
+   1329,
+   12
+  ],
+  [
+   "content",
+   1341,
+   14
+  ],
+  [
+   "content-tag",
+   1355,
+   16
+  ],
+  [
+   "sign-lattice",
+   1371,
+   3309
+  ],
+  [
+   "sign-curve",
+   4680,
+   64
+  ]
+ ],
+ "opened": {
+  "go-go": true,
+  "go-python": true,
+  "go-typescript": true,
+  "python-go": true,
+  "python-python": true,
+  "python-typescript": true,
+  "typescript-go": true,
+  "typescript-python": true,
+  "typescript-typescript": true
+ },
+ "changed": {
+  "at": 1344,
+  "message": {
+   "go": "hfc: The file could not be verified. It was changed, damaged or made with other keys.",
+   "python": "hfc: failed: The file was changed or damaged, or it was not made correctly. Ask the sender for a fresh copy.",
+   "typescript": "hfc: The file could not be opened. It was changed after it was made, or it is damaged. (failed)"
+  }
+ },
+ "unsigned": {
+  "message": {
+   "go": "hfc: The file was made under another policy.",
+   "python": "hfc: not-allowed: Choose a file made under your application's policy.",
+   "typescript": "hfc: The file was made under another policy. (not-allowed)"
+  }
+ }
+}

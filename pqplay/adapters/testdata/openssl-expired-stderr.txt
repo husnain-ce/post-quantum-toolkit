@@ -1,0 +1,11 @@
+Connecting to 127.0.0.1
+depth=1 CN=Playground test authority, not for real use
+verify return:1
+depth=0 CN=localhost
+verify error:num=10:certificate has expired
+notAfter=Dec 29 19:55:02 2026 GMT
+verify return:1
+depth=0 CN=localhost
+notAfter=Dec 29 19:55:02 2026 GMT
+verify return:1
+DONE

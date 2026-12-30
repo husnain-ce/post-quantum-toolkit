@@ -1,0 +1,43 @@
+# Contributing
+
+Pick an issue, or open one to say what you want to change. Small changes can
+go straight to a pull request. Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md)
+to explain the change and record which checks you ran.
+
+Run each command from the folder in its row. The Makefiles need Make
+and a POSIX shell. For Go race tests, enable cgo and use a supported
+operating system and processor.
+
+| Folder | Check | Needs |
+| --- | --- | --- |
+| `pqplay` | `make check` | Go 1.27, a C compiler and the modules in `go.mod`. Read [its guide](pqplay/CONTRIBUTING.md) |
+| `kit/go` | `make check` | Go 1.27, a C compiler for race tests and permission to use local sockets on macOS or Linux |
+| `kit/python` | `make check` | Python 3.12 by default, cryptography 49 or later, Ruff, mypy and uv with setuptools 77.0.3 or later cached for the offline build |
+| `kit/typescript` | `make check` | Node 24.8 or later, npm, pnpm, Bun and the locked development dependencies |
+| `kit` | `make exchange` | Go 1.27, Python 3.11 or later with cryptography 49 or later, Node 24.8 or later and pnpm for the TypeScript build. Set `PYTHON=python3.12` if needed |
+
+For a change to a server or a fact, run `PQPLAY_VERIFY=1 make check`
+in `pqplay/`. This also compares all scenarios with in-memory clients
+and repeats the catalogue in shuffled orders. The SSH scenario tests
+check the six facts about failed sntrup exchanges that the general
+verifier leaves open.
+
+## Rules for the kit
+
+- The [specification](kit/SPEC.md) comes first. A change in what files look like
+  starts there, with a new test vector, and then reaches all three libraries.
+- Do not add an algorithm of your own, an option that weakens a suite, or a
+  runtime dependency.
+- Only the `suites` module calls cryptography. A test checks it.
+
+## Rules for everything
+
+Every new behaviour or fact needs a test that fails without it. Use generated
+test keys only. Leave out credentials, private paths and data about other
+people's systems. Do not test hosts you do not own.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted
+for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
+dual licensed as Apache-2.0 and MIT, without any additional terms or conditions.
+
+Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).

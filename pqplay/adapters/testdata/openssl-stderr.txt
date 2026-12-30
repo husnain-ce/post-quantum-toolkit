@@ -1,0 +1,11 @@
+Connecting to 127.0.0.1
+depth=2 CN=Playground test root
+verify error:num=19:self-signed certificate in certificate chain
+verify return:1
+depth=2 CN=Playground test root
+verify return:1
+depth=1 CN=Playground test intermediate
+verify return:1
+depth=0 CN=localhost
+verify return:1
+DONE

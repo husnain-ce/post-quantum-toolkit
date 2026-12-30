@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "coverage_warning": "Coverage differs across files. At least one scenario was skipped or run a different number of times. Totals include every recorded attempt.",
+  "results": [
+    {
+      "tool": "Ash",
+      "version": "1.2",
+      "command": "ash --check localhost",
+      "counts": {
+        "abstained": 1,
+        "failed": 1,
+        "overclaim": 1,
+        "right": 1,
+        "silent": 1,
+        "wrong": 1
+      },
+      "by_family": {
+        "config": {
+          "abstained": 1,
+          "failed": 0,
+          "overclaim": 0,
+          "right": 1,
+          "silent": 1,
+          "wrong": 1
+        },
+        "net": {
+          "abstained": 0,
+          "failed": 1,
+          "overclaim": 1,
+          "right": 0,
+          "silent": 0,
+          "wrong": 0
+        }
+      },
+      "by_question": {
+        "pq.supported": {
+          "abstained": 1,
+          "failed": 1,
+          "overclaim": 1,
+          "right": 0,
+          "silent": 1,
+          "wrong": 0
+        },
+        "tls.1.3": {
+          "abstained": 0,
+          "failed": 0,
+          "overclaim": 0,
+          "right": 1,
+          "silent": 0,
+          "wrong": 1
+        }
+      },
+      "runs": [
+        {
+          "scenario": "config-example",
+          "family": "config",
+          "run": 1,
+          "millis": 17,
+          "facts": [
+            {
+              "question": "tls.1.3",
+              "truth": "yes",
+              "why": "A TLS 1.3 client completes the handshake.",
+              "answer": "no",
+              "verdict": "wrong"
+            },
+            {
+              "question": "pq.supported",
+              "truth": "no",
+              "why": "It accepts only classical groups.",
+              "answer": "unknown",
+              "verdict": "abstained"
+            }
+          ]
+        },
+        {
+          "scenario": "net-example",
+          "family": "net",
+          "run": 1,
+          "facts": [
+            {
+              "question": "pq.supported",
+              "truth": "unknown",
+              "why": "It closes every connection, just like net-twin.",
+              "answer": "yes",
+              "verdict": "overclaim"
+            }
+          ]
+        },
+        {
+          "scenario": "config-example",
+          "family": "config",
+          "run": 2,
+          "facts": [
+            {
+              "question": "tls.1.3",
+              "truth": "yes",
+              "why": "A TLS 1.3 client completes the handshake.",
+              "answer": "yes",
+              "verdict": "right"
+            },
+            {
+              "question": "pq.supported",
+              "truth": "no",
+              "why": "It accepts only classical groups.",
+              "verdict": "silent"
+            }
+          ]
+        },
+        {
+          "scenario": "net-example",
+          "family": "net",
+          "run": 2,
+          "error": "timed out",
+          "facts": [
+            {
+              "question": "pq.supported",
+              "truth": "unknown",
+              "why": "It closes every connection, just like net-twin.",
+              "verdict": "failed"
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "scenario": "config-example",
+          "question": "tls.1.3",
+          "answers": [
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "scenario": "config-example",
+          "question": "pq.supported",
+          "answers": [
+            "unknown",
+            "silent"
+          ]
+        },
+        {
+          "scenario": "net-example",
+          "question": "pq.supported",
+          "answers": [
+            "yes",
+            "failed"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "Birch",
+      "version": "3",
+      "command": "birch --quiet localhost",
+      "counts": {
+        "abstained": 0,
+        "failed": 0,
+        "overclaim": 0,
+        "right": 3,
+        "silent": 0,
+        "wrong": 0
+      },
+      "by_family": {
+        "config": {
+          "abstained": 0,
+          "failed": 0,
+          "overclaim": 0,
+          "right": 2,
+          "silent": 0,
+          "wrong": 0
+        },
+        "net": {
+          "abstained": 0,
+          "failed": 0,
+          "overclaim": 0,
+          "right": 1,
+          "silent": 0,
+          "wrong": 0
+        }
+      },
+      "by_question": {
+        "pq.supported": {
+          "abstained": 0,
+          "failed": 0,
+          "overclaim": 0,
+          "right": 2,
+          "silent": 0,
+          "wrong": 0
+        },
+        "tls.1.3": {
+          "abstained": 0,
+          "failed": 0,
+          "overclaim": 0,
+          "right": 1,
+          "silent": 0,
+          "wrong": 0
+        }
+      },
+      "runs": [
+        {
+          "scenario": "net-example",
+          "family": "net",
+          "run": 1,
+          "facts": [
+            {
+              "question": "pq.supported",
+              "truth": "unknown",
+              "why": "It closes every connection, just like net-twin.",
+              "answer": "unknown",
+              "verdict": "right"
+            }
+          ]
+        },
+        {
+          "scenario": "config-example",
+          "family": "config",
+          "run": 1,
+          "facts": [
+            {
+              "question": "tls.1.3",
+              "truth": "yes",
+              "why": "A TLS 1.3 client completes the handshake.",
+              "answer": "yes",
+              "verdict": "right"
+            },
+            {
+              "question": "pq.supported",
+              "truth": "no",
+              "why": "It accepts only classical groups.",
+              "answer": "no",
+              "verdict": "right"
+            }
+          ]
+        }
+      ],
+      "changes": []
+    }
+  ]
+}

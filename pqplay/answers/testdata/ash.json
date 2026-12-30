@@ -1,0 +1,11 @@
+{
+  "tool": "Ash",
+  "version": "1.2",
+  "command": "ash --check localhost",
+  "runs": [
+    {"scenario": "config-example", "answers": {"tls.1.3": "no", "pq.supported": "unknown"}, "millis": 17},
+    {"scenario": "net-example", "answers": {"pq.supported": "yes"}},
+    {"scenario": "config-example", "answers": {"tls.1.3": "yes"}},
+    {"scenario": "net-example", "answers": null, "error": "timed out"}
+  ]
+}

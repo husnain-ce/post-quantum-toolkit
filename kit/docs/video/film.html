@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<html lang="en">
+<meta charset="utf-8">
+<title>One file, tied twice</title>
+<style>html,body{margin:0;background:#f3bf3f}canvas{display:block;width:100%;height:auto}</style>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script src="film.js"></script>
+<script>
+  // By hand: serve this folder and open the page. render.mjs calls load() itself.
+  if (location.protocol.startsWith("http"))
+    fetch("run.json").then((r) => r.json()).then((run) => {
+      load(run);
+      const start = performance.now() - 1000 * Number(new URLSearchParams(location.search).get("t") || 0);
+      requestAnimationFrame(function next(now) { draw(((now - start) / 1000) % LENGTH); requestAnimationFrame(next); });
+    });
+</script>
+</html>

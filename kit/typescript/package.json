@@ -1,0 +1,38 @@
+{
+  "name": "hybrid-file-crypto",
+  "version": "0.1.0",
+  "description": "Encrypts and signs files with post-quantum and classical algorithms together, under a policy that you write. Draft format.",
+  "license": "Apache-2.0 OR MIT",
+  "author": "Husnain (https://github.com/husnain-ce)",
+  "contributors": ["Claude, the AI model by Anthropic"],
+  "keywords": ["encryption", "signature", "post-quantum", "hybrid", "hpke", "ml-kem", "ml-dsa"],
+  "homepage": "https://github.com/husnain-ce/post-quantum-toolkit/tree/main/kit/typescript",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/husnain-ce/post-quantum-toolkit.git",
+    "directory": "kit/typescript"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/api.d.ts",
+      "default": "./dist/api.js"
+    }
+  },
+  "bin": {
+    "hfc": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
+  "engines": {
+    "node": ">=24.8"
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}

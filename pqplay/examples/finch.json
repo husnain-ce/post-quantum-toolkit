@@ -1,0 +1,8 @@
+{
+  "tool": "Finchglass",
+  "version": "2.1",
+  "runs": [
+    {"scenario": "two-single-version", "answers": {"group.x25519mlkem768": "yes", "pq.default": "yes", "pq.supported": "yes"}},
+    {"scenario": "two-silent-a", "answers": {"tls.1.2": "yes", "kex.static-rsa": "no"}}
+  ]
+}

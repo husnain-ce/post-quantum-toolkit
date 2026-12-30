@@ -1,0 +1,10 @@
+Connecting to 127.0.0.1
+depth=0 CN=mx.other.test
+verify error:num=62:hostname mismatch
+verify return:1
+depth=1 CN=Playground test authority, not for real use
+verify return:1
+depth=0 CN=mx.other.test
+verify return:1
+250 HELP
+DONE

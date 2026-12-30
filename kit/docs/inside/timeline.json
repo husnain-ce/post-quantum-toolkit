@@ -1,0 +1,75 @@
+{
+ "seconds": 111,
+ "lines": [
+  {
+   "text": "This is one encrypted file. 4,744 bytes. Every byte has a job.",
+   "from": 0.7,
+   "to": 6.09
+  },
+  {
+   "text": "The header comes first. It says which policy applies, what the file is for, and who may open it.",
+   "from": 6.64,
+   "to": 11.58
+  },
+  {
+   "text": "The content is locked with a random key of 32 bytes. The hard part is handing that key to the reader.",
+   "from": 12.78,
+   "to": 18.06
+  },
+  {
+   "text": "Two methods run side by side. X25519 takes a secret number of steps on an elliptic curve. A large quantum computer could count them.",
+   "from": 19.66,
+   "to": 27.7
+  },
+  {
+   "text": "ML-KEM hides its secret near the points of a lattice, and adds small errors. No fast way back is known, not even for a quantum computer.",
+   "from": 29.9,
+   "to": 36.85
+  },
+  {
+   "text": "Both secrets go through one hash. The aim is that an attacker has to break both.",
+   "from": 38.25,
+   "to": 42.56
+  },
+  {
+   "text": "HPKE uses the result to wrap the file key, once for every reader.",
+   "from": 44.76,
+   "to": 48.85
+  },
+  {
+   "text": "From the file key comes a header key, and a tag over the whole header. The content key depends on that tag. Change the header, and the content key is a different one.",
+   "from": 50.85,
+   "to": 57.93
+  },
+  {
+   "text": "The content is cut into records of 64 kilobytes. AES encrypts each one with a key of 256 bits.",
+   "from": 59.13,
+   "to": 66.51
+  },
+  {
+   "text": "The number of the record is checked as well, and a mark on the last one. So nobody can move a record, repeat it, or cut the end off.",
+   "from": 67.71,
+   "to": 73.47
+  },
+  {
+   "text": "At the end stand two signatures, ML-DSA and Ed25519. They cover every byte before them, and both must be right.",
+   "from": 75.47,
+   "to": 83.84
+  },
+  {
+   "text": "A reader works in a fixed order. Size, structure, policy, signature, key, records. Only after the last check does any text come out.",
+   "from": 85.04,
+   "to": 93.07
+  },
+  {
+   "text": "Three programs, in Go, Python and TypeScript, follow the same specification and open each other's files.",
+   "from": 94.27,
+   "to": 100.18
+  },
+  {
+   "text": "It is a draft, and only its authors have reviewed it so far. The specification is open. Please check our work.",
+   "from": 101.38,
+   "to": 107.44
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.760
+Some files have to stay private for years.
+
+00:00:04.200 --> 00:00:06.870
+Copying one is easy, even when it is locked.
+
+00:00:08.400 --> 00:00:11.370
+A large quantum computer could open the copy, years later.
+
+00:00:14.600 --> 00:00:20.610
+So this package uses two kinds of lock together. X25519, and ML-KEM.
+
+00:00:22.400 --> 00:00:25.260
+If one of them falls, the other is meant to hold.
+
+00:00:28.200 --> 00:00:29.820
+A signature shows who sent it.
+
+00:00:32.300 --> 00:00:37.620
+Change one byte out of 4,778, and nothing comes out at all.
+
+00:00:40.200 --> 00:00:44.500
+The Go version sealed this file. Python opens it. So does TypeScript.
+
+00:00:49.400 --> 00:00:52.840
+It is a draft, and so far only its authors have reviewed it.

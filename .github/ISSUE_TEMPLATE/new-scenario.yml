@@ -1,0 +1,32 @@
+name: A new scenario
+description: A server behaviour that scanners may get wrong
+labels: ["scenario"]
+body:
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What the server does
+      description: Describe it as an ordinary client sees it.
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: Facts
+      description: Question ids from "pqplay questions" with yes, no or unknown, and one sentence of reason for each. For unknown, name the server that would look the same and have the opposite answer.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Where this happens, and what a scanner would get wrong.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules for scenarios
+      options:
+        - label: It listens on loopback only, never dials out and does not attack the scanner (see DESIGN.md).
+          required: true

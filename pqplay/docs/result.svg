@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" width="760" height="344" role="img" aria-label="OpenSSL 4.1.1 1 Dec 2026, scored against 97 local servers: 272 right, 0 wrong, 0 overclaim, 0 abstained, 720 silent, 110 failed" font-family="ui-sans-serif, system-ui, sans-serif" fill="#1d1b17">
+<rect width="760" height="344" fill="#fbfaf7"/>
+<text x="24" y="36" font-size="18" font-weight="600">OpenSSL 4.1.1 1 Dec 2026, scored against 97 local servers</text>
+<text x="24" y="60" font-size="13">One answer to one question is one fact. Bar length is the share of the family&#39;s facts.</text>
+<rect x="24" y="78" width="11" height="11" fill="#1f6f50"/>
+<text x="40" y="88" font-size="13">right 272</text>
+<rect x="125" y="78" width="11" height="11" fill="#b3261e"/>
+<text x="141" y="88" font-size="13">wrong 0</text>
+<rect x="212" y="78" width="11" height="11" fill="#8a4b9e"/>
+<text x="228" y="88" font-size="13">overclaim 0</text>
+<rect x="327" y="78" width="11" height="11" fill="#c78a12"/>
+<text x="343" y="88" font-size="13">abstained 0</text>
+<rect x="442" y="78" width="11" height="11" fill="#d9d6cd"/>
+<text x="458" y="88" font-size="13">silent 720</text>
+<rect x="550" y="78" width="11" height="11" fill="#5f5b52"/>
+<text x="566" y="88" font-size="13">failed 110</text>
+<text x="24" y="127" font-size="13">TLS as administrators set it up</text>
+<rect x="276" y="112" width="113" height="20" fill="#1f6f50"><title>163 right</title></rect>
+<rect x="389" y="112" width="332" height="20" fill="#d9d6cd"><title>476 silent</title></rect>
+<rect x="721" y="112" width="15" height="20" fill="#5f5b52"><title>21 failed</title></rect>
+<text x="276" y="143" font-size="10" fill="#5f5b52">163 right, 476 silent, 21 failed</text>
+<text x="24" y="167" font-size="13">TLS details on the wire</text>
+<rect x="276" y="152" width="112" height="20" fill="#1f6f50"><title>27 right</title></rect>
+<rect x="388" y="152" width="318" height="20" fill="#d9d6cd"><title>76 silent</title></rect>
+<rect x="706" y="152" width="30" height="20" fill="#5f5b52"><title>7 failed</title></rect>
+<text x="276" y="183" font-size="10" fill="#5f5b52">27 right, 76 silent, 7 failed</text>
+<text x="24" y="207" font-size="13">Networks that lose, delay and limit</text>
+<rect x="276" y="192" width="105" height="20" fill="#1f6f50"><title>35 right</title></rect>
+<rect x="381" y="192" width="179" height="20" fill="#d9d6cd"><title>59 silent</title></rect>
+<rect x="560" y="192" width="176" height="20" fill="#5f5b52"><title>58 failed</title></rect>
+<text x="276" y="223" font-size="10" fill="#5f5b52">35 right, 59 silent, 58 failed</text>
+<text x="24" y="247" font-size="13">Mail delivery with STARTTLS</text>
+<rect x="276" y="232" width="119" height="20" fill="#1f6f50"><title>38 right</title></rect>
+<rect x="395" y="232" width="290" height="20" fill="#d9d6cd"><title>92 silent</title></rect>
+<rect x="685" y="232" width="51" height="20" fill="#5f5b52"><title>16 failed</title></rect>
+<text x="276" y="263" font-size="10" fill="#5f5b52">38 right, 92 silent, 16 failed</text>
+<text x="24" y="287" font-size="13">Servers that answer scanners differently</text>
+<rect x="276" y="272" width="121" height="20" fill="#1f6f50"><title>9 right</title></rect>
+<rect x="397" y="272" width="230" height="20" fill="#d9d6cd"><title>17 silent</title></rect>
+<rect x="627" y="272" width="109" height="20" fill="#5f5b52"><title>8 failed</title></rect>
+<text x="276" y="303" font-size="10" fill="#5f5b52">9 right, 17 silent, 8 failed</text>
+<text x="24" y="326" font-size="12" fill="#5f5b52">Silent: the tool said nothing, which may be outside its job. Failed: the run ended in an error.</text>
+</svg>

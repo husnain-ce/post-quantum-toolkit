@@ -1,0 +1,17 @@
+{
+  "message": "Choose an ordinary file name instead of a Windows device name.",
+  "refuse": [
+    "CON", "cOn.txt", "C:/reports/nul", "C:\\reports\\aux.pub", "PRN .txt",
+    "nul  .a.b", "CONIN$", "ConOut$.log", "COM1", "COM9.txt", "com¹.ini",
+    "CoM².key", "COM³", "LPT1.prn", "lpt9", "LPT¹.x", "LPT²", "lpt³",
+    "folder/NUL/key", "C:COM3", "C:/folder/Prn   ", "data:stream", "a:stream:more",
+    "C:\\a:stream\\file", "\\\\.\\pipe\\test", "//./CON", "\\\\server\\share\\NUL.txt",
+    "\\\\?\\C:\\dir\\CON.txt", "nul.", "COM4   .txt"
+  ],
+  "allow": [
+    "C:/a folder/key", "C:\\path\\.secret", ".key", "content.pub", "COM10",
+    "LPT10", "com0.pub", "CONSOLE", "AUXiliary.key", "NULL", "two words",
+    "a:relative", "C:/folder/CONIN", "LPT", "com⁴", "./file", "../file",
+    "\\\\server\\share\\key", "\\\\?\\C:\\dir\\file", "key.CON"
+  ]
+}

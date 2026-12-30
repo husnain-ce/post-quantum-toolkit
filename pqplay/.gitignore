@@ -1,0 +1,10 @@
+/pqplay
+/pqplay.exe
+/*.json
+/*.html
+*.pem
+*.key
+*.test
+*.out
+.pqplay-*
+.DS_Store

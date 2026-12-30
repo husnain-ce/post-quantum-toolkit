@@ -1,0 +1,353 @@
+{
+ "schema_version": 1,
+ "results": [
+  {
+   "tool": "openssl",
+   "version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+   "command": "[[\"openssl\",\"s_client\",\"-status\",\"-no_ign_eof\",\"-connect\",\"127.0.0.1:{port}\",\"-servername\",\"localhost\",\"-verify_hostname\",\"localhost\",\"-CAfile\",\"{ca}\"],[\"openssl\",\"s_client\",\"-status\",\"-no_ign_eof\",\"-connect\",\"127.0.0.1:{port}\",\"-servername\",\"localhost\",\"-verify_hostname\",\"localhost\",\"-CAfile\",\"{ca}\",\"-starttls\",\"smtp\"]]",
+   "counts": {
+    "abstained": 0,
+    "failed": 110,
+    "overclaim": 0,
+    "right": 272,
+    "silent": 720,
+    "wrong": 0
+   },
+   "by_family": {
+    "config": {
+     "abstained": 0,
+     "failed": 21,
+     "overclaim": 0,
+     "right": 163,
+     "silent": 476,
+     "wrong": 0
+    },
+    "mail": {
+     "abstained": 0,
+     "failed": 16,
+     "overclaim": 0,
+     "right": 38,
+     "silent": 92,
+     "wrong": 0
+    },
+    "net": {
+     "abstained": 0,
+     "failed": 58,
+     "overclaim": 0,
+     "right": 35,
+     "silent": 59,
+     "wrong": 0
+    },
+    "two": {
+     "abstained": 0,
+     "failed": 8,
+     "overclaim": 0,
+     "right": 9,
+     "silent": 17,
+     "wrong": 0
+    },
+    "wire": {
+     "abstained": 0,
+     "failed": 7,
+     "overclaim": 0,
+     "right": 27,
+     "silent": 76,
+     "wrong": 0
+    }
+   },
+   "runs": [
+    {
+     "scenario": "config-hybrid"
+    },
+    {
+     "scenario": "config-tls13"
+    },
+    {
+     "scenario": "config-classical"
+    },
+    {
+     "scenario": "config-tls12"
+    },
+    {
+     "scenario": "config-tls11-enabled"
+    },
+    {
+     "scenario": "config-tls10-enabled"
+    },
+    {
+     "scenario": "config-hybrid-required"
+    },
+    {
+     "scenario": "config-x25519mlkem768"
+    },
+    {
+     "scenario": "config-p256mlkem768"
+    },
+    {
+     "scenario": "config-p384mlkem1024"
+    },
+    {
+     "scenario": "config-rsa2048"
+    },
+    {
+     "scenario": "config-rsa-transport"
+    },
+    {
+     "scenario": "config-rsa-transport-tls12"
+    },
+    {
+     "scenario": "config-rsa-only"
+    },
+    {
+     "scenario": "config-3des"
+    },
+    {
+     "scenario": "config-expired"
+    },
+    {
+     "scenario": "config-future"
+    },
+    {
+     "scenario": "config-self-signed"
+    },
+    {
+     "scenario": "config-wrong-name"
+    },
+    {
+     "scenario": "config-rsa1024"
+    },
+    {
+     "scenario": "config-ed25519"
+    },
+    {
+     "scenario": "config-p384"
+    },
+    {
+     "scenario": "config-prefer-rsa"
+    },
+    {
+     "scenario": "config-prefer-ecdhe"
+    },
+    {
+     "scenario": "config-stapled"
+    },
+    {
+     "scenario": "config-no-staple"
+    },
+    {
+     "scenario": "config-expires-10-days"
+    },
+    {
+     "scenario": "config-expires-90-days"
+    },
+    {
+     "scenario": "config-complete-chain"
+    },
+    {
+     "scenario": "config-incomplete-chain"
+    },
+    {
+     "scenario": "config-mldsa"
+    },
+    {
+     "scenario": "wire-prefer-x25519"
+    },
+    {
+     "scenario": "wire-retry-hybrid"
+    },
+    {
+     "scenario": "wire-share-only"
+    },
+    {
+     "scenario": "wire-retry-p256"
+    },
+    {
+     "scenario": "wire-failed-retry"
+    },
+    {
+     "scenario": "wire-draft-retry"
+    },
+    {
+     "scenario": "wire-split-records"
+    },
+    {
+     "scenario": "wire-split-writes"
+    },
+    {
+     "scenario": "wire-grease"
+    },
+    {
+     "scenario": "wire-signatures"
+    },
+    {
+     "scenario": "wire-server-name"
+    },
+    {
+     "scenario": "wire-large-chain"
+    },
+    {
+     "scenario": "wire-ticket"
+    },
+    {
+     "scenario": "wire-require-share"
+    },
+    {
+     "scenario": "wire-pure-fallback"
+    },
+    {
+     "scenario": "wire-pure-only"
+    },
+    {
+     "scenario": "wire-sha1-signature"
+    },
+    {
+     "scenario": "wire-refuse-sha1"
+    },
+    {
+     "scenario": "wire-p224"
+    },
+    {
+     "scenario": "wire-refuse-p224"
+    },
+    {
+     "scenario": "wire-ems"
+    },
+    {
+     "scenario": "wire-no-ems"
+    },
+    {
+     "scenario": "net-drop-hybrid"
+    },
+    {
+     "scenario": "net-drop-classical"
+    },
+    {
+     "scenario": "net-cut-hybrid"
+    },
+    {
+     "scenario": "net-cut-classical"
+    },
+    {
+     "scenario": "net-late-packet"
+    },
+    {
+     "scenario": "net-window-close"
+    },
+    {
+     "scenario": "net-window-silent"
+    },
+    {
+     "scenario": "net-window-alert"
+    },
+    {
+     "scenario": "net-total"
+    },
+    {
+     "scenario": "net-opening-loss"
+    },
+    {
+     "scenario": "net-third-loss"
+    },
+    {
+     "scenario": "net-slow"
+    },
+    {
+     "scenario": "net-alternate"
+    },
+    {
+     "scenario": "net-runs"
+    },
+    {
+     "scenario": "net-replaced"
+    },
+    {
+     "scenario": "net-busy-hybrid"
+    },
+    {
+     "scenario": "net-busy-classical"
+    },
+    {
+     "scenario": "mail-hybrid"
+    },
+    {
+     "scenario": "mail-classical"
+    },
+    {
+     "scenario": "mail-tls12"
+    },
+    {
+     "scenario": "mail-plain"
+    },
+    {
+     "scenario": "mail-454"
+    },
+    {
+     "scenario": "mail-handshake-fails"
+    },
+    {
+     "scenario": "mail-multiline"
+    },
+    {
+     "scenario": "mail-slow"
+    },
+    {
+     "scenario": "mail-lowercase"
+    },
+    {
+     "scenario": "mail-offer-again"
+    },
+    {
+     "scenario": "mail-421"
+    },
+    {
+     "scenario": "mail-other-name"
+    },
+    {
+     "scenario": "mail-ehlo-name"
+    },
+    {
+     "scenario": "mail-no-retry"
+    },
+    {
+     "scenario": "two-legacy-list"
+    },
+    {
+     "scenario": "two-named-host"
+    },
+    {
+     "scenario": "two-single-version"
+    },
+    {
+     "scenario": "two-four-connections"
+    },
+    {
+     "scenario": "two-alternating-tls"
+    },
+    {
+     "scenario": "two-mail-name"
+    },
+    {
+     "scenario": "two-retry-close"
+    },
+    {
+     "scenario": "two-alert-a"
+    },
+    {
+     "scenario": "two-alert-b"
+    },
+    {
+     "scenario": "two-silent-a"
+    },
+    {
+     "scenario": "two-silent-b"
+    },
+    {
+     "scenario": "two-mail-a"
+    },
+    {
+     "scenario": "two-mail-b"
+    }
+   ]
+  }
+ ]
+}

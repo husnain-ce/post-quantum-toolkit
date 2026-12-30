@@ -1,0 +1,8 @@
+{
+  "tool": "Reedlamp",
+  "version": "1.0",
+  "runs": [
+    {"scenario": "two-single-version", "answers": {"group.x25519mlkem768": "yes", "pq.default": "unknown", "pq.supported": "yes"}},
+    {"scenario": "two-silent-a", "answers": {"tls.1.2": "yes", "kex.static-rsa": "unknown"}}
+  ]
+}

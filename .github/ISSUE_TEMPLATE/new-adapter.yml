@@ -1,0 +1,28 @@
+name: A new adapter
+description: Support for another scanner
+labels: ["adapter"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool, version and project page
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command and its output
+      description: Run it against a local lab (see "pqplay up"). Remove private paths, computer names and secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Which questions the output settles
+      description: Which field answers which question. A missing finding is silence, not "no".
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Your connection to the tool, if any

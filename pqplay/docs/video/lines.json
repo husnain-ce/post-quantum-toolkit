@@ -1,0 +1,11 @@
+[
+ {"at": 0.4, "text": "One line in this scan report is wrong."},
+ {"at": 4.1, "text": "The scanner asked for TLS 1.2. It sent a list along, and one line on it is very old.", "say": "The scanner asked for T L S one point two. It sent a list along, and one line on it is very old."},
+ {"at": 10.3, "text": "The server hung up without a word."},
+ {"at": 13.4, "text": "Silence is not a no."},
+ {"at": 16.2, "text": "Ask again without the old line, and the server answers."},
+ {"at": 22.2, "text": "We built these servers, so we know every right answer. We can count the wrong ones."},
+ {"at": 28.2, "text": "Two servers can be silent in the same way, for different reasons."},
+ {"at": 34.2, "text": "Then the honest answer is unknown."},
+ {"at": 37.2, "text": "That is what pqplay tests.", "say": "That is what P Q play tests."}
+]

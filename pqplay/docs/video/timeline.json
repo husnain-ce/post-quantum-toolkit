@@ -1,0 +1,50 @@
+{
+ "seconds": 42,
+ "lines": [
+  {
+   "text": "One line in this scan report is wrong.",
+   "from": 0.4,
+   "to": 3.03
+  },
+  {
+   "text": "The scanner asked for TLS 1.2. It sent a list along, and one line on it is very old.",
+   "from": 4.1,
+   "to": 9.02
+  },
+  {
+   "text": "The server hung up without a word.",
+   "from": 10.3,
+   "to": 11.66
+  },
+  {
+   "text": "Silence is not a no.",
+   "from": 13.4,
+   "to": 14.76
+  },
+  {
+   "text": "Ask again without the old line, and the server answers.",
+   "from": 16.2,
+   "to": 19.06
+  },
+  {
+   "text": "We built these servers, so we know every right answer. We can count the wrong ones.",
+   "from": 22.2,
+   "to": 26.36
+  },
+  {
+   "text": "Two servers can be silent in the same way, for different reasons.",
+   "from": 28.2,
+   "to": 31.39
+  },
+  {
+   "text": "Then the honest answer is unknown.",
+   "from": 34.2,
+   "to": 36.16
+  },
+  {
+   "text": "That is what pqplay tests.",
+   "from": 37.2,
+   "to": 38.97
+  }
+ ]
+}

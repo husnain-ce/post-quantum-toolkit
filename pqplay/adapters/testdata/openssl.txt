@@ -1,0 +1,60 @@
+CONNECTED(00000003)
+OCSP responses: number of responses: 1
+OCSP Response Data:
+    OCSP Response Status: successful (0x0)
+    Response Type: Basic OCSP Response
+    Version: 1 (0x0)
+    Responder Id: CN = Playground test intermediate
+    Produced At: Dec 30 01:55:00 2026 GMT
+    Responses:
+    Certificate ID:
+      Hash Algorithm: sha256
+      Issuer Name Hash: CA5E14F779FFF07E540C387C18007ECCD36408A80D9C910910601C80077B1831
+      Issuer Key Hash: D9EE612D4DBD33DB1C953CD72E8DE51BE4B9B27B1EE0FA74658489B38B7E4888
+      Serial Number: 03
+    Cert Status: good
+    This Update: Dec 30 01:54:02 2026 GMT
+    Next Update: Dec 31 01:55:02 2026 GMT
+
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+
+---
+Certificate chain
+ 0 s:CN=localhost
+   i:CN=Playground test intermediate
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 30 00:55:02 2026 GMT; NotAfter: Jan 19 01:55:02 2027 GMT
+ 1 s:CN=Playground test intermediate
+   i:CN=Playground test root
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 30 00:55:02 2026 GMT; NotAfter: Jan 19 01:55:02 2027 GMT
+ 2 s:CN=Playground test root
+   i:CN=Playground test root
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 30 00:55:02 2026 GMT; NotAfter: Jan 19 01:55:02 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----
+subject=CN=localhost
+issuer=CN=Playground test intermediate
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 2969 bytes and written 1645 bytes
+Verification error: self-signed certificate in certificate chain
+---
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 19 (self-signed certificate in certificate chain)
+---

@@ -1,0 +1,8 @@
+{
+  "extends": "../typescript/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "typeRoots": ["../typescript/node_modules/@types"]
+  },
+  "include": ["worker.mts", "../typescript/src"]
+}

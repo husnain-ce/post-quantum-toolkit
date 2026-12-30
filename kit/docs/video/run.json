@@ -1,0 +1,59 @@
+{
+ "suite": "hybrid-x25519",
+ "names": {
+  "new": "ML-KEM-768",
+  "old": "X25519"
+ },
+ "text": "Salaries\nAmira  4,200\nJonas  3,950\nMei    4,600\n",
+ "policy": "purpose payroll write=hybrid-x25519 read=hybrid-x25519 signed=yes min-version=1",
+ "sealed": {
+  "command": "hfc seal --policy policy.txt --purpose payroll --to office.key.pub --sign sender.key --in salaries.txt --out salaries.hfc",
+  "exit": 0,
+  "said": "",
+  "bytes": 4778
+ },
+ "opened": {
+  "go": {
+   "command": "hfc open --policy policy.txt --purpose payroll --key office.key --trust sender.key.pub --in salaries.hfc --out go.txt",
+   "exit": 0,
+   "said": "",
+   "text": "Salaries\nAmira  4,200\nJonas  3,950\nMei    4,600\n"
+  },
+  "python": {
+   "command": "python -m hybrid_file_crypto open --policy policy.txt --purpose payroll --key office.key --trust sender.key.pub --in salaries.hfc --out python.txt",
+   "exit": 0,
+   "said": "",
+   "text": "Salaries\nAmira  4,200\nJonas  3,950\nMei    4,600\n"
+  },
+  "typescript": {
+   "command": "hfc open --policy policy.txt --purpose payroll --key office.key --trust sender.key.pub --in salaries.hfc --out typescript.txt",
+   "exit": 0,
+   "said": "",
+   "text": "Salaries\nAmira  4,200\nJonas  3,950\nMei    4,600\n"
+  }
+ },
+ "changed": {
+  "at": 1365,
+  "bytes": 1,
+  "refused": {
+   "go": {
+    "command": "hfc open --policy policy.txt --purpose payroll --key office.key --trust sender.key.pub --in changed.hfc --out changed-go.txt",
+    "exit": 1,
+    "said": "hfc: The file could not be verified. It was changed, damaged or made with other keys.",
+    "wrote_a_file": false
+   },
+   "python": {
+    "command": "python -m hybrid_file_crypto open --policy policy.txt --purpose payroll --key office.key --trust sender.key.pub --in changed.hfc --out changed-python.txt",
+    "exit": 1,
+    "said": "hfc: failed: The file was changed or damaged, or it was not made correctly. Ask the sender for a fresh copy.",
+    "wrote_a_file": false
+   },
+   "typescript": {
+    "command": "hfc open --policy policy.txt --purpose payroll --key office.key --trust sender.key.pub --in changed.hfc --out changed-typescript.txt",
+    "exit": 1,
+    "said": "hfc: The file could not be opened. It was changed after it was made, or it is damaged. (failed)",
+    "wrote_a_file": false
+   }
+  }
+ }
+}

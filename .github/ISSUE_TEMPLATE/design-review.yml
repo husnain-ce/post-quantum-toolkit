@@ -1,0 +1,25 @@
+name: Design review of the kit
+description: A question, a flaw or a missing test in the file format
+labels: ["kit", "design review"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and section, for example SPEC.md, section 6.
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: What you found
+      description: What is wrong or unclear, and what an attacker or a second implementer could do with it.
+    validations:
+      required: true
+  - type: dropdown
+    id: weight
+    attributes:
+      label: Should people stop using the library until it is fixed?
+      options: ["Yes", "No, but fix it before the format is final", "Not sure"]
+    validations:
+      required: true

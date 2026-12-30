@@ -1,0 +1,16 @@
+{
+  "target": "127.0.0.1:20443",
+  "banner": {"raw": "SSH-2.0-made-up-example"},
+  "kex": [
+    {"algorithm": "mlkem768x25519-sha256"},
+    {"algorithm": "diffie-hellman-group1-sha1"}
+  ],
+  "key": [
+    {"algorithm": "rsa-sha2-256", "notes": {"info": ["Made up for tests. No scanner was run."]}},
+    {"algorithm": "ssh-ed25519"},
+    {"algorithm": "ssh-dss"}
+  ],
+  "enc": [{"algorithm": "aes128-ctr"}, {"algorithm": "aes128-cbc"}],
+  "mac": [{"algorithm": "hmac-sha1-96"}],
+  "recommendations": {"del": {"key": ["ssh-rsa"]}}
+}

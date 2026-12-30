@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.330
+One line in this scan report is wrong.
+
+00:00:04.100 --> 00:00:09.320
+The scanner asked for TLS 1.2. It sent a list along, and one line on it is very old.
+
+00:00:10.300 --> 00:00:11.960
+The server hung up without a word.
+
+00:00:13.400 --> 00:00:15.060
+Silence is not a no.
+
+00:00:16.200 --> 00:00:19.360
+Ask again without the old line, and the server answers.
+
+00:00:22.200 --> 00:00:26.660
+We built these servers, so we know every right answer. We can count the wrong ones.
+
+00:00:28.200 --> 00:00:31.690
+Two servers can be silent in the same way, for different reasons.
+
+00:00:34.200 --> 00:00:36.460
+Then the honest answer is unknown.
+
+00:00:37.200 --> 00:00:39.270
+That is what pqplay tests.

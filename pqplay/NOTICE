@@ -1,0 +1,23 @@
+pqplay
+Copyright 2026 Husnain and the post-quantum-toolkit contributors
+
+Made by Husnain (github.com/husnain-ce) and Claude, the AI model by
+Anthropic.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+You may use every original file here under either license, at your choice:
+the Apache License 2.0 (LICENSE-APACHE) or the MIT license (LICENSE-MIT).
+That includes source, tests, fixtures, examples, templates, documentation,
+build files and tools. See THIRD_PARTY_NOTICES for Go and its modules.
+
+Acknowledgements
+
+Feretzakis and Papaspyridis, A Ground-Truth Lab Dataset for Testing How
+TLS Scanners Report ML-KEM Key Exchange, arXiv 2612.05462 (December 2026).
+Delgado, Observability for Post-Quantum TLS Readiness, arXiv 2605.02978
+(May 2026).
+ocatak, PQC Readiness Lab, arXiv 2612.35590 (December 2026).
+bobeleva, planted. mmd93ee, pqc_testbed. Edward3113, pqc-inventory.
+
+These projects are related work. No code or data from them is included.
+Scanner programs are supplied separately by the user.

@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Draft for .github/workflows/release.yml in the published repository.
+# Every action is pinned to the commit of the version in the comment. It has not run yet.
+name: Build release
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.event.created
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      GOTOOLCHAIN: local
+      GOENV: 'off'
+      GOWORK: 'off'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Populate the module cache before the offline build
+        run: go -C pqplay mod download
+      - run: python -IB release/build.py --out "$RUNNER_TEMP/files"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-${{ matrix.runner }}
+          path: ${{ runner.temp }}/files/*
+          if-no-files-found: error
+
+  compare:
+    needs: build
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: build-*
+      - name: Require the whole set and compare every byte
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          shopt -s dotglob nullglob
+          archives=( {hfc,pqplay}-{linux,darwin}-{amd64,arm64}.tar.gz
+                     {hfc,pqplay}-solaris-amd64.tar.gz
+                     {hfc,pqplay}-windows-{amd64,arm64}.zip )
+          for dir in build-ubuntu-latest build-macos-latest
+          do
+            (
+              cd "$dir"
+              files=(*)
+              test "${#files[@]}" = 15
+              sha256sum "${archives[@]}" | sort -k2 | cmp - SHA256SUMS
+            )
+          done
+          for file in SHA256SUMS "${archives[@]}"
+          do
+            cmp "build-ubuntu-latest/$file" "build-macos-latest/$file"
+          done
+
+  provenance:
+    needs: compare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build-ubuntu-latest
+          path: files
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        id: attest
+        with:
+          subject-path: 'files/*'
+      - env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: cp "$BUNDLE" files/provenance.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checked
+          path: files/*
+          if-no-files-found: error
+
+  release:
+    needs: provenance
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: checked
+          path: files
+      - name: Attach both programs, checksums and provenance for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --generate-notes files/*

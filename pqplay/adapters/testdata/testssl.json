@@ -1,0 +1,31 @@
+{
+  "version": "3.2.1 ",
+  "scanResult": [{
+    "targetHost": "localhost",
+    "ip": "127.0.0.1",
+    "port": "20443",
+    "service": "Couldn't determine service, skipping all HTTP checks",
+    "pretest": [],
+    "protocols": [
+      {"id":"TLS1","severity":"OK","finding":"not offered"},
+      {"id":"TLS1_1","severity":"WARN","finding":"not tested due to lack of local support"},
+      {"id":"TLS1_2","severity":"OK","finding":"offered"},
+      {"id":"TLS1_3","severity":"OK","finding":"offered with final"}
+    ],
+    "serverPreferences": [
+      {"id":"supportedciphers_TLSv1_2","severity":"INFO","finding":"TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 TLS_RSA_WITH_3DES_EDE_CBC_SHA "}
+    ],
+    "fs": [
+      {"id":"FS","severity":"OK","finding":"offered"},
+      {"id":"FS_KEMs","severity":"OK","finding":"MLKEM768 X25519MLKEM768 "},
+      {"id":"FS_ECDHE_curves","severity":"OK","finding":"prime256v1 X25519 "}
+    ],
+    "serverDefaults": [
+      {"id":"cert_signatureAlgorithm","severity":"OK","finding":"ECDSA with SHA256"},
+      {"id":"cert_keySize","severity":"INFO","finding":"RSA 2048 bits (exponent is 65537)"},
+      {"id":"cert_trust","severity":"OK","finding":"Ok via SAN and CN (same w/o SNI)"},
+      {"id":"cert_expirationStatus","severity":"HIGH","finding":"expires < 30 days (20)"}
+    ]
+  }],
+  "scanTime": 5
+}

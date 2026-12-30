@@ -1,0 +1,157 @@
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3600
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	CAA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33846
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;example.test.			IN	CAA
+
+;; AUTHORITY SECTION:
+example.test.		300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 49453
+;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	DNSKEY
+
+;; ANSWER SECTION:
+shop.example.test.	300	IN	DNSKEY	257 3 5 AwEAAapKLPI/4Sh5yr3k5TydLykn+mnhJ8wdrV1shcgZj2XxWSLIdKlC 3qetvAnnd4098q4fqVcVCivJvbCJSss+PzLziFNsjSgkm1rYQ1cJYbKz XDpUCxtCZolobz33EHWN1JtfJ/ztkp1GAHBNfBeH8UEJotvzIRNVnvup fFqda+DodfuEWETz/yRLSWctVDyee8mAkJLK4GyqycZxxgb5+0aTqsKH Qp4+PgTuSDvxwrtbq186OoQaryZvSpQ+KS610yF7XJQQDO8nd7lrLLaP ER4+7+nHmMITi+FR2rUVqFfkHy81IFMx46197bqcpTn8PSpOXnBjerfb 7H9VJUiffAE=
+shop.example.test.	300	IN	RRSIG	DNSKEY 5 3 300 20270129015636 20261230005636 4984 shop.example.test. D5OBgR+amUxQEf6CtDMW2XY0gKHHJh/z2LvwNIltS1WWEAzRI4aZJbGu 4rLp66CjRyC9VtY6Bu384Pgg/Fguquc9zFXIZ6Yow8hZ9Hf9/4Qbsv0h r1VVwKgHMIZAdNepK6REMd9SdcaiXHcFGbr6N96LAhi8DfqDzu8mcLZL SJGg1aeXG3w9FoA6oFvKmbLvUaObAMiAXE8NHvlpOpIbooV4crTDjKOR oN+xzwHno9FWTFzY2uOJ+7T3Lk3O1iMrtf6trSL9oSy3oyJz/71CB+UD 95QN4Dhaf/wG/m8t04rxDf7ZK0rJg2h0SPv4s4jGfjwNUHQ1pw7HumId rbVisQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 32471
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	DS
+
+;; ANSWER SECTION:
+shop.example.test.	300	IN	DS	4984 5 2 1688B3CC4777CC23F188F991AD7DB682AF3D210DB1BF46A6C2FBE331 6EED30A9
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 7343
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	MX
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 15737
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_mta-sts.shop.example.test.	IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 40241
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_smtp._tls.shop.example.test.	IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 51827
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mail._domainkey.shop.example.test. IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 24610
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_25._tcp.mx.shop.example.test.	IN	TLSA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 62659
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mx.shop.example.test.		IN	A
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 64210
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mx.shop.example.test.		IN	AAAA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+shop.example.test.	300	IN	RRSIG	SOA 5 3 300 20270129015636 20261230005636 4984 shop.example.test. bKSIEZUSkel45Mtrvs49BZSgv9qM/MRL9pu50n/nbU0AuJ3KkZOL0lFJ 2XP0SizmjY+PbHaf0Wvs55PRFMx2X36x2pWTpZvT71r5+LEzvhMskYkY Q+fnnTQSYSoQL7xU9UVodA6hbv6TxTMA00qV659W8QldAzid/19a++Gr ZjTv/Bx7EvNsVI8va4Y+DkNpJa3yRTQSwqLOoPXC+n67GdndCfvYlHU5 2hmgO8dm3KpfGae259Y9+7BBRuffF0xv35vKG6Gw407VuQuCY3NTeq69 LJa2d7tThfaR2t5mz5+YxY5PmbnyTkhQi+VY4JyAZbbcbdJCIXrz9QBQ Zu2Svg==
+shop.example.test.	300	IN	NSEC	shop.example.test. NS SOA RRSIG NSEC DNSKEY
+shop.example.test.	300	IN	RRSIG	NSEC 5 3 300 20270129015636 20261230005636 4984 shop.example.test. PvvmbvzjsNXTxEI0RzGUwWEnpi/0ymE5ltpsXMEsQbnHxSJzaily/KAs YCVwdz08owtDVjVr1rNeRYtv1lFV2SU22kZ+2OZUDbmiA8FeB2GSabjK VCj0tde0uQI63YtVx5u9pNl9TGnVNPWOwyubB0SZO3kRcKeuvTg6qrs/ LTEFFw6Kxa+kwdMrUejhmfIgUidhYUN57LhtD3s9FHzKP59moRHBrwQ8 zMUgEWf88+9S40Rwc8jii72IJwjAgDfsMxEoOgZtWLnM47iiASmLV7Cc cG0EszppSipS8oToQAIuPGtWBEt1bZhj5/iT+yqyuwL4rD5VMeDgdjU0 Jg6XPQ==
+

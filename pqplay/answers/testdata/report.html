@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scanner results</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #fff;
+    --ink: #1d1d1d;
+    --muted: #565656;
+    --rule: #d6d6d6;
+    --right: #126340;
+    --wrong: #a02a22;
+    --overclaim: #854600;
+    --abstained: #375883;
+    --failed: #793461;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #171717;
+      --ink: #efefef;
+      --muted: #bcbcbc;
+      --rule: #494949;
+      --right: #81dcb0;
+      --wrong: #ff9f96;
+      --overclaim: #ffc078;
+      --abstained: #a9caff;
+      --failed: #eeadd8;
+    }
+  }
+  body {
+    margin: 0 auto;
+    max-width: 65rem;
+    padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 5rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.6 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.035em; margin: 0; }
+  h2 { font-size: 1.55rem; letter-spacing: -.02em; margin: 0 0 .6rem; }
+  h3 { font-size: 1.1rem; margin: 0; }
+  p, article { max-width: 68ch; margin: .45rem 0; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .8rem; }
+  a { color: inherit; text-underline-offset: .2em; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  section { margin-top: 2.6rem; scroll-margin-top: 1rem; }
+  article { border-top: 1px solid var(--rule); padding: 1.15rem 0 .35rem; }
+  .note, .silent { color: var(--muted); }
+  .right { color: var(--right); }
+  .wrong { color: var(--wrong); }
+  .overclaim { color: var(--overclaim); }
+  .abstained { color: var(--abstained); }
+  .failed { color: var(--failed); }
+  .scroll { overflow-x: auto; }
+  table {
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .9375rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+    min-width: 39rem;
+  }
+  caption { text-align: left; margin-bottom: .4rem; }
+  @media screen and (max-width: 43rem) {
+    caption h2, caption p { max-width: calc(100vw - 3rem); }
+  }
+  th, td {
+    padding: .65rem .7rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+    max-width: 29rem;
+  }
+  th { font-weight: 600; }
+  thead th { border-color: var(--muted); }
+  @media screen {
+    th, td { min-width: 4ch; }
+    th[scope="row"] { min-width: 10ch; }
+    td[class], #counts td:last-child { min-width: 13ch; }
+    #families th, #questions th { overflow-wrap: normal; }
+  }
+  tr > :first-child { padding-left: 0; }
+  tr > :last-child { padding-right: 0; }
+  code { font: .94em/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media print {
+    :root { color-scheme: light; }
+    body { background: white; color: black; padding: 0; font-size: 10pt; }
+    nav { display: none; }
+    section { margin-top: 1.4rem; }
+    .scroll { overflow: visible; }
+    table { min-width: 0; table-layout: fixed; font-size: 8.5pt; }
+    th, td { padding: .3rem; overflow-wrap: anywhere; }
+    th, td, span, .note { color: black !important; }
+    article, tr { break-inside: avoid; }
+    h1, h2, h3, caption, thead { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Scanner results</h1>
+<p><strong>Coverage differs across files. At least one scenario was skipped or run a different number of times. Totals include every recorded attempt.</strong></p>
+<nav aria-label="Report sections">
+  <a href="#problems">Wrong answers and overclaims</a>
+  <a href="#commands">Commands and versions</a>
+  <a href="#grid">Full grid</a>
+</nav>
+<section id="counts">
+  <div class="scroll" role="region" aria-label="Verdicts by tool" tabindex="0">
+    <table>
+      <caption>
+        <h2>Verdicts by tool</h2>
+        <p class="note">Each fact counts once per recorded run. Tool numbers follow file order.</p>
+      </caption>
+      <thead>
+        <tr><th scope="col">Verdict</th><th scope="col">1. Ash</th><th scope="col">2. Birch</th><th scope="col">Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="right">right</th>
+          <td>1</td>
+          <td>3</td>
+          <td>The answer matches the truth, including unknown.</td>
+        </tr>
+        <tr>
+          <th scope="row" class="wrong">wrong</th>
+          <td>1</td>
+          <td>0</td>
+          <td>The tool said yes for no, or no for yes.</td>
+        </tr>
+        <tr>
+          <th scope="row" class="overclaim">overclaim</th>
+          <td>1</td>
+          <td>0</td>
+          <td>The tool gave a definite answer that nobody outside can know.</td>
+        </tr>
+        <tr>
+          <th scope="row" class="abstained">abstained</th>
+          <td>1</td>
+          <td>0</td>
+          <td>The tool said unknown where an answer could be found.</td>
+        </tr>
+        <tr>
+          <th scope="row" class="silent">silent</th>
+          <td>1</td>
+          <td>0</td>
+          <td>The tool gave no answer. This may be outside its scope.</td>
+        </tr>
+        <tr>
+          <th scope="row" class="failed">failed</th>
+          <td>1</td>
+          <td>0</td>
+          <td>The tool failed on this scenario.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="problems">
+  <h2>Wrong answers and overclaims</h2>
+  <article>
+    <h3>Tool 1, config-example, run 1 <span class="wrong">(wrong)</span></h3>
+    <p>Does it accept TLS 1.3? (tls.1.3)</p>
+    <p>The tool said no. The truth is yes. A TLS 1.3 client completes the handshake.</p>
+  </article>
+  <article>
+    <h3>Tool 1, net-example, run 1 <span class="overclaim">(overclaim)</span></h3>
+    <p>Does it support any post-quantum or hybrid key exchange? (pq.supported)</p>
+    <p>The tool said yes. The truth is unknown. It closes every connection, just like net-twin.</p>
+  </article>
+</section>
+<section id="changes">
+  <div class="scroll" role="region" aria-label="Answers that changed" tabindex="0">
+    <table>
+      <caption>
+        <h2>Answers that changed</h2>
+      </caption>
+      <thead>
+        <tr><th scope="col">Scenario</th><th scope="col">Tool</th><th scope="col">Question</th><th scope="col">Answers in run order</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">config-example</th>
+          <td>1</td>
+          <td>tls.1.3</td>
+          <td>no, yes</td>
+        </tr>
+        <tr>
+          <th scope="row">config-example</th>
+          <td>1</td>
+          <td>pq.supported</td>
+          <td>unknown, silent</td>
+        </tr>
+        <tr>
+          <th scope="row">net-example</th>
+          <td>1</td>
+          <td>pq.supported</td>
+          <td>yes, failed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="failures">
+  <div class="scroll" role="region" aria-label="Failed runs" tabindex="0">
+    <table>
+      <caption>
+        <h2>Failed runs</h2>
+      </caption>
+      <thead>
+        <tr><th scope="col">Scenario</th><th scope="col">Tool</th><th scope="col">Run</th><th scope="col">Error</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">net-example</th>
+          <td>1</td>
+          <td>2</td>
+          <td>timed out</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="commands">
+  <div class="scroll" role="region" aria-label="Commands and versions" tabindex="0">
+    <table>
+      <caption>
+        <h2>Commands and versions</h2>
+      </caption>
+      <thead>
+        <tr><th scope="col">Tool</th><th scope="col">Version</th><th scope="col">Runs</th><th scope="col">Command</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1. Ash</th>
+          <td>1.2</td>
+          <td>4</td>
+          <td><code>ash --check localhost</code></td>
+        </tr>
+        <tr>
+          <th scope="row">2. Birch</th>
+          <td>3</td>
+          <td>2</td>
+          <td><code>birch --quiet localhost</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="families">
+  <div class="scroll" role="region" aria-label="Counts by family" tabindex="0">
+    <table>
+      <caption>
+        <h2>Counts by family</h2>
+      </caption>
+      <thead>
+        <tr><th scope="col">Family</th><th scope="col">Tool</th><th scope="col">right</th><th scope="col">wrong</th><th scope="col">overclaim</th><th scope="col">abstained</th><th scope="col">silent</th><th scope="col">failed</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">config</th>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <th scope="row">config</th>
+          <td>2</td>
+          <td>2</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <th scope="row">net</th>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <th scope="row">net</th>
+          <td>2</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="questions">
+  <div class="scroll" role="region" aria-label="Counts by question" tabindex="0">
+    <table>
+      <caption>
+        <h2>Counts by question</h2>
+      </caption>
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">Tool</th><th scope="col">right</th><th scope="col">wrong</th><th scope="col">overclaim</th><th scope="col">abstained</th><th scope="col">silent</th><th scope="col">failed</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">tls.1.3</th>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <th scope="row">tls.1.3</th>
+          <td>2</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <th scope="row">pq.supported</th>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <th scope="row">pq.supported</th>
+          <td>2</td>
+          <td>2</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="grid">
+  <div class="scroll" role="region" aria-label="All scenarios and questions" tabindex="0">
+    <table>
+      <caption>
+        <h2>All scenarios and questions</h2>
+        <p class="note">Run numbers start at 1 for each scenario and tool. A dash means no matching fact or run.</p>
+      </caption>
+      <thead>
+        <tr><th scope="col">Scenario</th><th scope="col">Run</th><th scope="col">Question</th><th scope="col">Truth</th><th scope="col">Tool 1</th><th scope="col">Tool 2</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">config-example</th>
+          <td>1</td>
+          <td>tls.1.3</td>
+          <td>yes</td>
+          <td class="wrong">no (wrong)</td>
+          <td class="right">yes (right)</td>
+        </tr>
+        <tr>
+          <th scope="row">config-example</th>
+          <td>1</td>
+          <td>pq.supported</td>
+          <td>no</td>
+          <td class="abstained">unknown (abstained)</td>
+          <td class="right">no (right)</td>
+        </tr>
+        <tr>
+          <th scope="row">net-example</th>
+          <td>1</td>
+          <td>pq.supported</td>
+          <td>unknown</td>
+          <td class="overclaim">yes (overclaim)</td>
+          <td class="right">unknown (right)</td>
+        </tr>
+        <tr>
+          <th scope="row">config-example</th>
+          <td>2</td>
+          <td>tls.1.3</td>
+          <td>yes</td>
+          <td class="right">yes (right)</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <th scope="row">config-example</th>
+          <td>2</td>
+          <td>pq.supported</td>
+          <td>no</td>
+          <td class="silent">silent</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <th scope="row">net-example</th>
+          <td>2</td>
+          <td>pq.supported</td>
+          <td>unknown</td>
+          <td class="failed">failed</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+</body>
+</html>
+

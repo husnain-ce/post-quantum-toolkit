@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:06.390
+This is one encrypted file. 4,744 bytes. Every byte has a job.
+
+00:00:06.640 --> 00:00:11.880
+The header comes first. It says which policy applies, what the file is for, and who may open it.
+
+00:00:12.780 --> 00:00:18.360
+The content is locked with a random key of 32 bytes. The hard part is handing that key to the reader.
+
+00:00:19.660 --> 00:00:28.000
+Two methods run side by side. X25519 takes a secret number of steps on an elliptic curve. A large quantum computer could count them.
+
+00:00:29.900 --> 00:00:37.150
+ML-KEM hides its secret near the points of a lattice, and adds small errors. No fast way back is known, not even for a quantum computer.
+
+00:00:38.250 --> 00:00:42.860
+Both secrets go through one hash. The aim is that an attacker has to break both.
+
+00:00:44.760 --> 00:00:49.150
+HPKE uses the result to wrap the file key, once for every reader.
+
+00:00:50.850 --> 00:00:58.230
+From the file key comes a header key, and a tag over the whole header. The content key depends on that tag. Change the header, and the content key is a different one.
+
+00:00:59.130 --> 00:01:06.810
+The content is cut into records of 64 kilobytes. AES encrypts each one with a key of 256 bits.
+
+00:01:07.710 --> 00:01:13.770
+The number of the record is checked as well, and a mark on the last one. So nobody can move a record, repeat it, or cut the end off.
+
+00:01:15.470 --> 00:01:24.140
+At the end stand two signatures, ML-DSA and Ed25519. They cover every byte before them, and both must be right.
+
+00:01:25.040 --> 00:01:33.370
+A reader works in a fixed order. Size, structure, policy, signature, key, records. Only after the last check does any text come out.
+
+00:01:34.270 --> 00:01:40.480
+Three programs, in Go, Python and TypeScript, follow the same specification and open each other's files.
+
+00:01:41.380 --> 00:01:47.740
+It is a draft, and only its authors have reviewed it so far. The specification is open. Please check our work.

@@ -1,0 +1,11 @@
+[
+ {"at": 0.4, "text": "Some files have to stay private for years."},
+ {"at": 4.2, "text": "Copying one is easy, even when it is locked."},
+ {"at": 8.4, "text": "A large quantum computer could open the copy, years later."},
+ {"at": 14.6, "text": "So this package uses two kinds of lock together. X25519, and ML-KEM.", "say": "So this package uses two kinds of lock together. X two five five one nine, and M L Kem."},
+ {"at": 22.4, "text": "If one of them falls, the other is meant to hold."},
+ {"at": 28.2, "text": "A signature shows who sent it."},
+ {"at": 32.3, "text": "Change one byte out of 4,778, and nothing comes out at all.", "say": "Change one byte, out of four thousand, seven hundred and seventy eight, and nothing comes out at all."},
+ {"at": 40.2, "text": "The Go version sealed this file. Python opens it. So does TypeScript."},
+ {"at": 49.4, "text": "It is a draft, and so far only its authors have reviewed it."}
+]

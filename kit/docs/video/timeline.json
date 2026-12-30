@@ -1,0 +1,50 @@
+{
+ "seconds": 56,
+ "lines": [
+  {
+   "text": "Some files have to stay private for years.",
+   "from": 0.4,
+   "to": 2.46
+  },
+  {
+   "text": "Copying one is easy, even when it is locked.",
+   "from": 4.2,
+   "to": 6.57
+  },
+  {
+   "text": "A large quantum computer could open the copy, years later.",
+   "from": 8.4,
+   "to": 11.07
+  },
+  {
+   "text": "So this package uses two kinds of lock together. X25519, and ML-KEM.",
+   "from": 14.6,
+   "to": 20.31
+  },
+  {
+   "text": "If one of them falls, the other is meant to hold.",
+   "from": 22.4,
+   "to": 24.96
+  },
+  {
+   "text": "A signature shows who sent it.",
+   "from": 28.2,
+   "to": 29.52
+  },
+  {
+   "text": "Change one byte out of 4,778, and nothing comes out at all.",
+   "from": 32.3,
+   "to": 37.32
+  },
+  {
+   "text": "The Go version sealed this file. Python opens it. So does TypeScript.",
+   "from": 40.2,
+   "to": 44.2
+  },
+  {
+   "text": "It is a draft, and so far only its authors have reviewed it.",
+   "from": 49.4,
+   "to": 52.54
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+name: Check
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+# The Windows jobs use Git Bash and the setup actions' tools directly.
+# They build Go with cgo off so they need no MinGW race runtime.
+jobs:
+  pqplay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      PQPLAY_VERIFY: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: pqplay
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Build, vet, format and race tests
+        if: runner.os != 'Windows'
+        run: bash ../.github/require-tests.sh catalogue,order make check VERBOSE=1
+      - name: Build, vet, format and test with Go on Windows
+        if: runner.os == 'Windows'
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go build ./...
+          go vet ./...
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then printf '%s\n' "$files"; exit 1; fi
+          go list -f '{{range .IgnoredGoFiles}}{{println $.ImportPath .}}{{end}}' ./... | awk '/_test[.]go\r?$/ {print "SKIP (build tags)", $0}'
+          bash ../.github/require-tests.sh catalogue,order go test -v -count=1 ./...
+      - name: Compile pqplay and its tests for Linux, Windows, Solaris and illumos
+        if: runner.os == 'Linux'
+        run: |
+          for target in linux/amd64 linux/arm64 windows/amd64 solaris/amd64 illumos/amd64; do
+            echo "$target"
+            export GOOS=${target%/*} GOARCH=${target#*/} CGO_ENABLED=0
+            go build ./...
+            go vet ./...
+            go test -c -o /dev/null ./...
+          done
+
+  kit-go:
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - run: bash .github/require-tests.sh vectors make -C kit go VERBOSE=1
+        if: runner.os != 'Windows'
+      - name: Build, vet, format and test with Go on Windows
+        if: runner.os == 'Windows'
+        working-directory: kit/go
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go build ./...
+          go vet ./...
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then printf '%s\n' "$files"; exit 1; fi
+          go list -f '{{range .IgnoredGoFiles}}{{println $.ImportPath .}}{{end}}' ./... | awk '/_test[.]go\r?$/ {print "SKIP (build tags)", $0}'
+          bash ../../.github/require-tests.sh vectors go test -v -count=1 ./...
+          bash ../../.github/require-tests.sh memory go -C ../measure test -v -count=1 ./...
+          bash ../../.github/require-tests.sh rotation go -C ../examples test -v -count=1 ./...
+      - name: Compile the kit and its tests for all portable targets
+        if: runner.os == 'Linux'
+        run: make -C kit portable
+
+  kit-python:
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ['3.12']
+        include:
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: ubuntu-latest, python: '3.13'}
+          - {os: ubuntu-latest, python: '3.14'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --only-binary ':all:' 'cryptography==49.0.0'
+      - name: Show the wheel and system OpenSSL versions separately
+        run: |
+          python -V
+          python -c 'from cryptography.hazmat.backends.openssl.backend import backend; print("cryptography", backend.openssl_version_text())'
+          if command -v openssl >/dev/null; then
+            openssl version
+          else
+            echo "SKIP system OpenSSL version (no openssl command)"
+          fi
+          if command -v pkg-config >/dev/null && pkg-config --exists libcrypto; then
+            pkg-config --modversion libcrypto
+          else
+            echo "SKIP system libcrypto version (no pkg-config entry)"
+          fi
+      - run: bash .github/require-tests.sh python make -C kit python PYTHON=python VERBOSE=1
+        if: runner.os != 'Windows'
+      - name: Check Python and run the Windows tests
+        if: runner.os == 'Windows'
+        working-directory: kit/python
+        env:
+          PYTHONPATH: src
+          PYTHONUTF8: '1'
+        run: |
+          python -B ../interop/exchange/check_python.py
+          bash ../../.github/require-tests.sh python python -B -W error -m unittest discover -v -s . -t .
+
+  kit-typescript:
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.11.1'
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.2'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '10.16.1'
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        working-directory: kit/typescript
+      - run: node -p process.versions.openssl
+      - run: bash .github/require-tests.sh node,bun,package make -C kit typescript
+        if: runner.os != 'Windows'
+      - name: Build and test with TypeScript, Node and Bun on Windows
+        if: runner.os == 'Windows'
+        working-directory: kit/typescript
+        run: |
+          node --disable-warning=ExperimentalWarning ../interop/exchange/check_node.mjs
+          node node_modules/typescript/bin/tsc -p tsconfig.json
+          node node_modules/typescript/bin/tsc -p tsconfig.build.json
+          bash ../../.github/require-tests.sh node node --disable-warning=ExperimentalWarning --test 'test/*.test.ts'
+          bash ../../.github/require-tests.sh bun bun test --timeout 120000
+      - name: Pack and install the local tarball with npm on Windows
+        if: runner.os == 'Windows'
+        working-directory: kit/typescript
+        run: bash ../../.github/require-tests.sh package node scripts/check-package.ts bun
+
+  kit-exchange:
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary ':all:' 'cryptography==49.0.0'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.11.1'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '10.16.1'
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        working-directory: kit/typescript
+      - run: bash .github/require-tests.sh python python -B kit/interop/exchange/test_make.py -v
+        if: runner.os == 'Linux'
+      - run: bash .github/require-tests.sh python python -B kit/interop/exchange/test_runtime.py -v
+      - name: Each library opens what the others wrote
+        if: runner.os == 'Linux'
+        run: bash .github/require-tests.sh exchange make -C kit exchange PYTHON=python
+      - name: Exchange files with Go, Python and Node on Windows
+        if: runner.os == 'Windows'
+        working-directory: kit
+        env:
+          CGO_ENABLED: '0'
+          HFC_GO: ./hfc.exe
+          HFC_TS: node --disable-warning=ExperimentalWarning typescript/dist/cli.js
+          PYTHONUTF8: '1'
+        run: |
+          python -B interop/exchange/check_python.py
+          node --disable-warning=ExperimentalWarning interop/exchange/check_node.mjs
+          go -C go build -o ../hfc.exe ./cmd/hfc
+          node typescript/node_modules/typescript/bin/tsc -p typescript/tsconfig.build.json
+          bash ../.github/require-tests.sh exchange python -B interop/exchange.py
+
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cd learn && python3 test_shor.py && python3 test_grover.py

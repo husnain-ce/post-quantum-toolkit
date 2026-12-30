@@ -1,0 +1,22 @@
+{
+  "version": "3.2.1 ",
+  "scanResult": [{
+    "targetHost":"localhost", "ip":"127.0.0.1", "port":"20443", "service":"smtp",
+    "protocols":[
+      {"id":"TLS1","severity":"LOW","finding":"offered (deprecated)"},
+      {"id":"TLS1_1","severity":"INFO","finding":"likely not offered"},
+      {"id":"TLS1_1","severity":"WARN","finding":"received 4xx/5xx after STARTTLS handshake"},
+      {"id":"TLS1_3","severity":"INFO","finding":"not offered + downgraded to weaker protocol"}
+    ],
+    "serverPreferences":[
+      {"id":"cipherorder_TLSv1","severity":"INFO","finding":"TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA "}
+    ],
+    "fs":[{"id":"FS_ECDHE_curves","severity":"OK","finding":"X25519 "}],
+    "serverDefaults":[
+      {"id":"cert_keySize","severity":"MEDIUM","finding":"RSA 1024 bits (exponent is 65537)"},
+      {"id":"cert_trust","severity":"HIGH","finding":"certificate does not match supplied URI (however, works w/o SNI)"},
+      {"id":"cert_expirationStatus","severity":"CRITICAL","finding":"expired"}
+    ]
+  }],
+  "scanTime": 3
+}

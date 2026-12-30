@@ -1,0 +1,5 @@
+Connecting to 127.0.0.1
+depth=1 CN=Playground test authority, not for real use
+verify return:1
+depth=0 CN=localhost
+verify return:1

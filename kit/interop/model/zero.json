@@ -1,0 +1,18 @@
+{
+  "policies": {
+    "one": "hfc0 policy\nid aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nversion 1\npurpose a write=hybrid-x25519 read=hybrid-x25519 signed=no min-version=1"
+  },
+  "open_cases": [
+    {
+      "id": "a19-explicit-zero",
+      "file": "SEZDAAABqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqoAAAAAAAAAAQAAAAAAAAABAWEAAAE6El2xkIWwP7xjCOXPBNYifAMKky9pqAOyaQHMYr1a/DZ8+j8q8Ly9Beq8QM5skysLSxw+DdtOWGpyzEkXfsW2n5Uvoo6+8zCWsW198glLlb2oLEI5q+Kknwit13tPZWI2Bw3mCvgZ6MbEUAyfg5GnreI3eBoHemYRjI0Bz4jKs6yk/O2AoB1FjcSJ7nW/O+H0GiMY+7Hwg8GeZRn+nZOzVqzZrCAuEgwjjDj3gA6dixCYsp6JafK/yoPmNoJZ3W2BrSd8w0ZuBqQgYPRMFS+Q0GPjQzL1TelpxfEBVu3RVEKid2hiwAlAtWOb0hSlz2cIFIQtM+M3Xa51ioj5rRLlDWE9rp/nvk7CjQYVwT3QAZrFGOM276BGWnFSsL5/SHRuiRzG2GWFmXqXd72FM8MVlA+LsDcqYHnLj7yoqvxU70bNIYlTsTshWSgecoqMoxHeHyisCwcXPDPt/9UGR/KHQ9PzfxO0qd2p9FDdViVwYRpB4aw14FaXtkjgwr7znPeAbVI5m3W/+XUgRsh1JUHSyU+L7CfE41BaAdnPirBQBh7K7ngjHHD0QYDVSHDTFszVO+4+OiApScX1gE6c4KkEVQWpJbu5L8KCyRvyJiouYSCYDAD2+/PxEPNsenrQtJoowy39EDa/O0OAbWYOUemsk0/5hR8Jup+Wko428Hwd4U4+ZdoKhzU5VcbkTfOXz6/aHDDcVZFLwglXKeMS7J1Mn/drsO0wfiWd6qcNfwL7ZUUvcFsrzoo2w/kLu+xjwM8eiNPXyLve2z2sHKczP5FOtD3LWdIPxY0i2OK636uw3+77XHp5kioHZpoa8QPh8Vg34zEcXG0gg4DR87sNLAKuEGeZc40S7QePfU0WD9oIlBz5/GeeERZkUKFmZcJ4+bf7cLeOUWJgvwYDIXFVHYk3RUEznT9BRlkoJdAo87ksBwcMVPZSiBiw9Um1KoeO3vfUxaguSbfTyM1ixrvlgNFaWNrb7bnTvRqlK6++cOZHq+WUUHODPaZQUKsmTOTWEdSBE33yAdsdhRt981PfYIpLbyatxoJ6798D+t3KFOm0DOiRovjIipG0/tZUyRGVMxLX4qkqf3W06h4cvJU4PIkkp/IRttrTXmEaOve0kPMpYdBNac4DWZHX0PZAfiAzPj2f5i83yflRN+BCXXXN6ouzcIb1F6r/yZKDxSBj0FPsvvdSpH5ed8ekSsw79/hwVbSHwfy1pO2N0JH0DvyFB3jmIPpqgCGI4MXg8NSGcpzlOrV9WvptjCdxNKv3j/Uj9EqflVnYifBAzZNJerqdnfOyTULg45Wl1ybrRE1/PyYHOgMnbMql/8o99Xq8oUO4S+pkIfN6toPAy2zAZiFkZBAG5NFT9HdUX5WZs/rLlllecYIsq1fa4Q3hgbStJ5eCOSz+mkBm5iOI4t4lc3gVo9v0/SSC+w+M31euCBAkEQ/Wk8d9AMA9NW26UpSLfBv43Vo9YvCN1OvcqJ51lJCEN8Ch7DTznJaECJFjqQao7ImKBJ3to3YJplGIXtYWGbCvSBUxSQFBum02VUeg+o0wXftCBe2Bd+qH0hPPgH9W0r/9axDixp5DShJOyqrL6oMTBQhBECcp9Jk4qqfDACcOk4zaeq4lZhqS5FwxojT1RsNUwR9sRBXX5vnU4Kj5tgmqjRrKboX38QaRz0BQVK6r",
+      "key": "s1-alice",
+      "policy": "one",
+      "purpose": "a",
+      "signers": [],
+      "now": 1,
+      "max_plaintext": 0,
+      "result": "too-large"
+    }
+  ]
+}

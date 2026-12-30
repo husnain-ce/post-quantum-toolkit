@@ -1,0 +1,133 @@
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41584
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	CAA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 31901
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;example.test.			IN	CAA
+
+;; AUTHORITY SECTION:
+example.test.		300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33277
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	DNSKEY
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29656
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	DS
+
+;; AUTHORITY SECTION:
+example.test.		300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 49423
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	MX
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 56046
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_mta-sts.shop.example.test.	IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 15133
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_smtp._tls.shop.example.test.	IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Truncated, retrying in TCP mode.
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15347
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mail._domainkey.shop.example.test. IN	TXT
+
+;; ANSWER SECTION:
+mail._domainkey.shop.example.test. 300 IN TXT	"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuTXGYHMcILX9xNAdfQtSju2CrmfAXIH7pz1rMnrlyRF7rXoTHJfK8HWFBnTOQC1wr54Ffisf3UtjSEgt3fVzlgvmBMjWUvEt4ncCCDjIv8r3Q/Fk1BP5gKMwMtDuY9Q/jgGQL9S9iC" "NKwwCwRkKELuz1eJR/Vu8QEC4sDCu3N8U3AefQbmcAJe/D7TtEAFb+bf+AQirlFtA+qHy9u7zWPkiMBEMugutVak831JFlJkYXpug0/1BUBuQmvXu9Ddqzc8qmLTFCveB4AsD9pTTaC/9gtJn7NOLkHjqxi7tmFTftmvyHWAK+n68w7b8lGOAC0t7ovtn+yT5moiC4KE5jEQIDAQAB"
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 53139
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_25._tcp.mx.shop.example.test.	IN	TLSA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 11635
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mx.shop.example.test.		IN	A
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 8248
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mx.shop.example.test.		IN	AAAA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+

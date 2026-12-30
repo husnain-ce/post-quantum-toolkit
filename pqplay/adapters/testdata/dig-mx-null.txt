@@ -1,0 +1,132 @@
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18081
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	CAA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38332
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;example.test.			IN	CAA
+
+;; AUTHORITY SECTION:
+example.test.		300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 21946
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	DNSKEY
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1800
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	DS
+
+;; AUTHORITY SECTION:
+example.test.		300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30465
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;shop.example.test.		IN	MX
+
+;; ANSWER SECTION:
+shop.example.test.	300	IN	MX	0 .
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 13408
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_mta-sts.shop.example.test.	IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 64588
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_smtp._tls.shop.example.test.	IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 45050
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mail._domainkey.shop.example.test. IN	TXT
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 21595
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;_25._tcp.mx.shop.example.test.	IN	TLSA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 36970
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mx.shop.example.test.		IN	A
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 34799
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;mx.shop.example.test.		IN	AAAA
+
+;; AUTHORITY SECTION:
+shop.example.test.	300	IN	SOA	ns.example.test. hostmaster.example.test. 1 3600 600 86400 300
+
