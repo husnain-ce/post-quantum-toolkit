@@ -185,9 +185,9 @@ If you can review cryptographic designs, [start here](kit/docs/reviewers.md).
 
 ## Programs without Go
 
-There is no release to download yet. [The changes](CHANGELOG.md) say what is new. The [release builder](release/README.md) makes both
-programs for Linux, macOS, Windows and Solaris. Two separate builds on one Mac gave the same bytes, and
-the page says how to check a download and how to build it again.
+[Download `hfc` and `pqplay`](https://github.com/husnain-ce/post-quantum-toolkit/releases) for Linux, macOS,
+Windows or Solaris. [This page](release/README.md) says which file fits your computer, how to check it and how
+to build the same bytes yourself. [The changes](CHANGELOG.md) say what is new.
 
 ## Take part
 

@@ -1,13 +1,15 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 # Changes
 
-There is no release yet. To name the version you use, write down the commit: `git rev-parse HEAD`.
+The [releases page](https://github.com/husnain-ce/post-quantum-toolkit/releases) has the programs.
 
-## 0.1, not released
+## 0.1.0, 31 December 2026
+
+The first release.
 
 The file format is version 0, a draft. A change that breaks old files will be listed here first.
 
-### Since 31 December 2026
+### Added on 31 December 2026
 
 - A fourth library and command, in Rust. It reads and writes the same files.
 - A [measured comparison](kit/measure/README.md#next-to-other-programs) with age, rage and OpenSSL.

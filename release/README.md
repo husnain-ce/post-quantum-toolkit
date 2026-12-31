@@ -1,13 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 # Checking a download
 
-These are instructions for a proposed release. No download or signature
-is promised. [The workflow](workflow.yml.txt) is a draft.
+The programs are on the [releases page](https://github.com/husnain-ce/post-quantum-toolkit/releases).
 
 Choose **hfc** to seal and open files or **pqplay** to list scenarios and
-score saved answers. If a release offers the files below, get the archive
-and `SHA256SUMS` from the same release. You need no Go installation to
-run the commands.
+score saved answers. Get the archive and `SHA256SUMS` from the same release.
+You need no Go installation to run the commands. These are the Go programs.
+The Python, TypeScript and Rust versions are used from the source.
 
 | Computer | hfc | pqplay |
 | --- | --- | --- |
@@ -28,12 +27,22 @@ Only its authors have reviewed it. Try disposable data first.
 
 A matching SHA-256 digest catches a damaged download or a file that
 differs from the listed copy. The sums come from the same place as the
-archives. Someone who can replace both can make this check pass. There
-is no signature yet. A match alone cannot tell you who built the code
-or whether you can trust it. Compare with an independent build from
-source you trust when that matters.
+archives. Someone who can replace both can make this check pass.
 
-Expect warnings on macOS and Windows. There is no publisher signature
+[A workflow](../.github/workflows/release.yml) on GitHub's machines builds
+each release on Linux and on macOS and stops unless both give the same bytes.
+GitHub then signs a statement that names the commit and the workflow
+for each file. With the [GitHub command](https://cli.github.com) signed in you can check it:
+
+```text
+gh attestation verify hfc-linux-amd64.tar.gz --repo husnain-ce/post-quantum-toolkit
+```
+
+This says where the file was built. It does not say that the code is good.
+To depend on neither GitHub nor us, build the programs from source you have
+read and compare them, as described below.
+
+Expect warnings on macOS and Windows. There is no signature of a publisher
 on either program and the Mac files are not notarised. A local signature
 added by the Go linker on Apple silicon identifies no publisher.
 

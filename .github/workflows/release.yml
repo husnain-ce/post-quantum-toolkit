@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Draft for .github/workflows/release.yml in the published repository.
-# Every action is pinned to the commit of the version in the comment. It has not run yet.
+# Builds the programs for a tag on Linux and on macOS, and makes a draft release
+# only if both give the same bytes. A person reads the draft and publishes it.
+# Every action is pinned to the commit of the version in the comment.
 name: Build release
 on:
   push:
