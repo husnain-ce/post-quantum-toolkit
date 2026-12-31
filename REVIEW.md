@@ -48,7 +48,7 @@ Reading the three libraries side by side afterwards found the rest.
 | Printing an empty Go key or policy caused a panic | Note | It prints a marker, and operations return `bad-argument` |
 | Two names for one folder made the census count its files twice | Low | Folders are compared after links in their names are followed |
 | Go and TypeScript could not write to drives without hard links | Low | They copy into a new file there, as Python did |
-| A repeated option silently replaced the first one | Low | The five shared commands reject repeated single-value options and repeated `--signed`. Only `--to` and `--trust` take multiple entries |
+| A repeated option silently replaced the first one | Low | The shared commands reject repeated single-value options and repeated `--signed`. Only `--to` and `--trust` take multiple entries |
 
 A pass on 30 December 2026 [tested selected consequences of the rules](kit/docs/rules-and-tests.md)
 in disposable copies and followed [secrets](kit/docs/secrets.md) and [output files](kit/docs/output.md)
@@ -99,16 +99,16 @@ The time budget affects the count and writers draw fresh randomness.
 
 ## What the tests cover
 
-- **Changed files.** All three libraries test changes to individual bytes and
+- **Changed files.** All four libraries test changes to individual bytes and
   truncation of small files.
 - **Readers.** The [531 cases](kit/vectors/README.md) cover 117 key checks,
   100 policies, 9 intermediate results and 305 attempts to open files.
-  Go, Python, TypeScript and C run them. C only reads.
+  Go, Python, TypeScript, Rust and C run them. C only reads.
 - **Writers.** The [exchange test](kit/interop/exchange.py) pairs each of the
-  three library commands with all three, including itself. It covers three
+  four library commands with all four, including itself. It covers three
   suites, signed and unsigned, at four sizes.
 - **Reading decisions.** A [model of section 7](kit/interop/model/README.md) enumerates
-  52,428 combinations of facts. Four readers matched its final answer for one example
+  52,428 combinations of facts. Five readers matched its final answer for one example
   per row and suite at positive limits. A separate check covers the [different meanings
   of zero](kit/SPEC.md#9-limits). The model does not observe intermediate steps.
 - **Reference examples.** The [TypeScript tests](kit/typescript/test/suites.test.ts)
@@ -136,7 +136,7 @@ The time budget affects the count and writers draw fresh randomness.
 - **Timing and memory.** We did not measure side channels, and we do not promise that
   secrets disappear from memory.
 - **Other systems.** The tests pass on one Mac of ours and on hosted Linux, Windows and macOS
-  machines. For Solaris and others we have only compiled the Go programs. [This table](kit/docs/systems.md)
+  machines. On Solaris 11.4 and OmniOS only the Go programs run. For other systems we have only compiled them. [This table](kit/docs/systems.md)
   shows what was done for each.
 - **Real scanners.** Tests use [handwritten samples](pqplay/adapters/testdata/README.md)
   for Nmap, testssl.sh, sslscan and ssh-audit. Only the OpenSSL and DiG samples are recordings.

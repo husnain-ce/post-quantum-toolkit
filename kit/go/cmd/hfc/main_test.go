@@ -141,6 +141,64 @@ func TestKeygenPrintsNoSecret(t *testing.T) {
 	}
 }
 
+func TestID(t *testing.T) {
+	for _, suite := range []string{hfc.HybridX25519, hfc.HybridP384, hfc.Pure1024} {
+		dir := prepare(t, suite)
+		seen := map[string]string{}
+		for _, name := range []string{"me", "me.pub", "signer", "signer.pub"} {
+			seen[name] = must(t, dir, "id", "@"+name)
+			write(t, dir, "noted-"+name, "# mine\n\n"+read(t, dir, name))
+			if again := must(t, dir, "id", "@noted-"+name); again != seen[name] {
+				t.Errorf("%s with a comment: %q", name, again)
+			}
+			if len(seen[name]) != 65 {
+				t.Errorf("%s: %q", name, seen[name])
+			}
+		}
+		if seen["me"] != seen["me.pub"] || seen["signer"] != seen["signer.pub"] || seen["me"] == seen["signer"] {
+			t.Errorf("%s: %v", suite, seen)
+		}
+		if out := must(t, dir, sealArgs("@sealed")...) + must(t, dir, "inspect", "@sealed"); !strings.Contains(out, "recipient "+seen["me"]) {
+			t.Errorf("the file names another recipient than %s", seen["me"])
+		}
+		if out := must(t, dir, openArgs("@sealed", "@out")...); out != "Signed by "+seen["signer"] {
+			t.Errorf("open says %q", out)
+		}
+	}
+}
+
+func TestIDRefusals(t *testing.T) {
+	dir := prepare(t, hfc.HybridX25519)
+	for name, text := range map[string]string{
+		"cut": read(t, dir, "me")[:60], "public": read(t, dir, "me.pub")[:90], "signer-cut": read(t, dir, "signer")[:60], "check-cut": read(t, dir, "signer.pub")[:90],
+	} {
+		write(t, dir, name, text)
+		if code, out, stderr := hfcIn(dir, "id", "@"+name); code != 1 || out != "" || strings.Contains(stderr, text[40:]) {
+			t.Errorf("%s: exit %d, %q, %q", name, code, out, stderr)
+		}
+	}
+	if code, out, _ := hfcIn(dir, "id", "@policy"); code != 1 || out != "" {
+		t.Errorf("a policy has the ID %q", out)
+	}
+	if runtime.GOOS != "windows" {
+		if err := os.Chmod(filepath.Join(dir, "me"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if code, _, stderr := hfcIn(dir, "id", "@me"); code != 0 || !strings.Contains(stderr, "Other users can read") {
+			t.Errorf("exit %d, %q", code, stderr)
+		}
+	}
+}
+
+func TestUnsignedIsSaid(t *testing.T) {
+	dir := prepare(t, hfc.HybridX25519)
+	must(t, dir, "policy", "--purpose", "archive", "--suite", hfc.HybridX25519, "--out", "@plain")
+	must(t, dir, "seal", "--policy", "@plain", "--purpose", "archive", "--to", "@me.pub", "--in", "@in", "--out", "@sealed")
+	if out := must(t, dir, "open", "--policy", "@plain", "--purpose", "archive", "--key", "@me", "--in", "@sealed", "--out", "@out"); !strings.HasPrefix(out, "Not signed") {
+		t.Errorf("open says %q", out)
+	}
+}
+
 func TestReadableSecretKey(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("Windows has no such permission bits")

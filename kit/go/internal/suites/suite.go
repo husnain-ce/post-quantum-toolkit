@@ -96,7 +96,7 @@ func ByName(name string) (Suite, bool) {
 // GenerateKey draws each signing component separately. Keep the public
 // half from the seed check so the caller does not have to derive it again.
 func GenerateKey(s Suite, use Use) (seed, public []byte, err error) {
-	// A seed is refused with a chance near 2^-190. Several refusals in a row
+	// A seed is refused with a chance near 2^-194. Several refusals in a row
 	// mean that the runtime cannot make this kind of key at all.
 	sizes := s.Sizes()
 	for range 4 {

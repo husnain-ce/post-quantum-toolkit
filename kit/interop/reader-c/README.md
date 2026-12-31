@@ -155,6 +155,6 @@ its coefficients. The vector checks include both 3328 and 3329.
 Licensed under [Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT).
 
 This reader was written on purpose by a different AI model from the one that wrote
-the three libraries: GPT-6.3 Astra by OpenAI. It worked from the specification and
+the libraries: GPT-6.3 Astra by OpenAI. It worked from the specification and
 did not see the libraries. Husnain (github.com/husnain-ce) and Claude, the AI model
 by Anthropic, reviewed it.

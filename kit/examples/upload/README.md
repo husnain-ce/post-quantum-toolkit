@@ -18,7 +18,8 @@ on its disk, and opens a file as the person who works offline. It uses no networ
 1. Make the key pair on the offline computer, and leave the secret key there.
 2. Give the server a directory with `recipient.pub`, a `policy` for the purpose
    `upload` without signatures, and an empty folder `files`.
-3. Compare the ID of the public key over the phone or in person. Somebody who can
+3. Run `hfc id recipient.pub` on the server and `hfc id` on the offline key, and
+   compare the two over the phone or in person. Somebody who can
    swap this file can read every later upload.
 4. Call `const handle = await uploadHandler(directory)` when the server starts, and
    pass each POST request to `await handle(request)`.

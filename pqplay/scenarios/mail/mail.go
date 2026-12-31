@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 // Package mail holds SMTP servers with and without STARTTLS. Each server
 // refuses mail, even after a successful TLS handshake.
 package mail

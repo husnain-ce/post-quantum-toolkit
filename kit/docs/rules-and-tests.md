@@ -43,6 +43,20 @@ For 5.5 the C comparison received an empty tag.
 The names below refer to [shared cases](../vectors/README.md). W uses
 [the writer cases](../vectors/seal-errors.json).
 
+## The Rust library
+
+The tables below name tests in Go, Python and TypeScript. For Rust a program does
+the same work. From the folder `kit/rust` run
+
+```sh
+python3 -B break_rules.py
+```
+
+It makes 48 changes to a copy of the library, one at a time, and runs all tests
+after each. Most of them remove a check or move a limit by one. On 31 December 2026
+the tests caught 44. The other four change nothing that a caller can see, and the
+program prints the reason for each.
+
 ## Keys and policies
 
 | Rule | Test | Example | Change that the test caught |

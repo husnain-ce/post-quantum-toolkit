@@ -24,7 +24,7 @@ nothing ── create ──► temporary ── write, sync, close ──► st
                                                                       complete
 ```
 
-Go creates a temporary file. Python does the same and uses a non-replacing
+Go and Rust create a temporary file. Python does the same and uses a non-replacing
 rename on Windows. TypeScript first makes a private directory for its file.
 On a drive without links, each command that needs a copy opens the final
 name exclusively and writes the original bytes again. A linked file is
@@ -71,8 +71,8 @@ keys or plaintext.
 
 ## Evidence
 
-- Go's `TestWriteSteps`, Python's `WriteSteps` and TypeScript's
-  `write-steps.test.ts` inject disk errors and interrupts at the file calls.
+- Go's `TestWriteSteps`, Python's `WriteSteps`, TypeScript's
+  `write-steps.test.ts` and Rust's `output/tests.rs` inject disk errors and interrupts at the file calls.
   The tests write one byte before simulating a disk error. Go also checks
   a short count. Persistent lookup failures leave the unidentified file.
   Python repeats short writes and refuses zero progress. TypeScript uses
@@ -81,7 +81,8 @@ keys or plaintext.
   They also refuse removal of one name and check the other. The signal tests
   run the command's writer in a child for both SIGINT and SIGTERM. Go checks
   a channel, Python sets a flag on the main thread and JavaScript checks a
-  flag after the event loop runs. A signal delivered after the last check
+  flag after the event loop runs. Rust's test raises both signals in its own
+  process, where `signal-hook` sets a flag. A signal delivered after the last check
   may leave the finished output.
 - The step tests inject a full disk or a read-only filesystem one call at
   a time. If the filesystem stays read-only, cleanup can fail too.

@@ -14,7 +14,7 @@ from coverage_check import cover
 from prove import failures, prove, require
 from readers import HERE, answers, build
 
-READERS = {"go", "python", "typescript", "c"}
+READERS = {"go", "python", "typescript", "rust", "c"}
 
 
 def expected(c, f, result, reader):
@@ -140,7 +140,7 @@ def main():
             else:
                 replies = answers(folder, c, calls)
             judge.check(c, calls, results, replies)
-            print(f"{suite}: {count} files, {len(calls)} rows x 4 readers", flush=True)
+            print(f"{suite}: {count} files, {len(calls)} rows x {len(READERS)} readers", flush=True)
         judge.finish()
     total = len(results) * len(NAMES) * len(READERS)
     print(

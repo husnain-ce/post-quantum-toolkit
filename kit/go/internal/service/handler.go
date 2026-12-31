@@ -46,11 +46,11 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 		}
 	case "/v0/seal":
-		if allowMethod(w, r, http.MethodPost) {
+		if allowMethod(w, r, http.MethodPost) && offered(w, len(h.config.To) != 0, "This service does not seal. It was started without --to.") {
 			h.answer(w, r, h.config.MaxPlaintext, Config.seal)
 		}
 	case "/v0/open":
-		if allowMethod(w, r, http.MethodPost) {
+		if allowMethod(w, r, http.MethodPost) && offered(w, h.config.Key != nil, "This service does not open. It was started without --key.") {
 			h.answer(w, r, hfc.MaxFile(h.config.MaxPlaintext), Config.open)
 		}
 	default:
@@ -65,6 +65,15 @@ func allowMethod(w http.ResponseWriter, r *http.Request, method string) bool {
 	w.Header().Set("Allow", method)
 	refuse(w, &problem{http.StatusMethodNotAllowed, "wrong-method", "This path takes " + method + " only."})
 	return false
+}
+
+// offered refuses an operation that this service has no key for, before the
+// body of the request enters memory.
+func offered(w http.ResponseWriter, yes bool, message string) bool {
+	if !yes {
+		refuse(w, libraryProblem(&hfc.Error{Kind: hfc.NotAllowed, Message: message}))
+	}
+	return yes
 }
 
 type operation func(Config, string, []byte) ([]byte, string, error)
@@ -119,9 +128,6 @@ func (h *handler) answer(w http.ResponseWriter, r *http.Request, limit int64, do
 }
 
 func (c Config) seal(purpose string, body []byte) ([]byte, string, error) {
-	if len(c.To) == 0 {
-		return nil, "", &hfc.Error{Kind: hfc.NotAllowed, Message: "This service does not seal. It was started without --to."}
-	}
 	file, err := hfc.Seal(body, hfc.SealOptions{
 		Policy: c.Policy, Purpose: purpose, To: c.To, Sign: c.Sign, MaxPlaintext: c.MaxPlaintext,
 	})
@@ -135,9 +141,6 @@ func (c Config) seal(purpose string, body []byte) ([]byte, string, error) {
 }
 
 func (c Config) open(purpose string, body []byte) ([]byte, string, error) {
-	if c.Key == nil {
-		return nil, "", &hfc.Error{Kind: hfc.NotAllowed, Message: "This service does not open. It was started without --key."}
-	}
 	opened, err := hfc.Open(body, hfc.OpenOptions{
 		Policy: c.Policy, Purpose: purpose, Key: c.Key, Trust: c.Trust, MaxPlaintext: c.MaxPlaintext,
 	})

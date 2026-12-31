@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """Keys, policies and shortcuts that several tests share."""
 
+import contextlib
 import functools
+import io
+import tempfile
 import tracemalloc
 import unittest
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 import hybrid_file_crypto as hfc
 from hybrid_file_crypto import (
@@ -16,6 +20,7 @@ from hybrid_file_crypto import (
     Policy,
     Purpose,
     SigningKey,
+    cli,
 )
 
 SUITES = ("hybrid-x25519", "hybrid-p384", "pure-1024")
@@ -104,3 +109,50 @@ class KitTestCase(unittest.TestCase):
             call()
         self.assertEqual(caught.exception.kind, kind)
         return caught.exception
+
+
+class CommandTestCase(KitTestCase):
+    """Runs the command in its own folder and keeps what it printed."""
+
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        self.printed = ""
+
+    def path(self, name: str) -> str:
+        return str(self.folder / name)
+
+    def run_command(self, *arguments: str) -> int:
+        text = io.StringIO()
+        with contextlib.redirect_stdout(text), contextlib.redirect_stderr(text):
+            try:
+                code = cli.main(arguments)
+            except SystemExit as stop:
+                code = int(stop.code or 0)
+        self.printed = text.getvalue()
+        return code
+
+    def succeed(self, *arguments: str) -> None:
+        self.assertEqual(self.run_command(*arguments), 0, self.printed)
+
+    def prepare(self, suite: str, signed: bool = True) -> None:
+        self.succeed("keygen", "encryption", "--suite", suite, "--out", self.path("bob"))
+        self.succeed("keygen", "signing", "--suite", suite, "--out", self.path("ann"))
+        options = ["--purpose", "archive", "--suite", suite, "--out", self.path("policy")]
+        self.succeed("policy", *options, *(["--signed"] if signed else []))
+        (self.folder / "plain").write_bytes(b"hello\r\n\0")
+
+    def seal(self, out: str = "sealed", *more: str) -> list[str]:
+        return [
+            "seal", "--policy", self.path("policy"), "--purpose", "archive",
+            "--to", self.path("bob.pub"), "--in", self.path("plain"), "--out", self.path(out),
+            *more,
+        ]  # fmt: skip
+
+    def open(self, out: str = "opened", *more: str) -> list[str]:
+        return [
+            "open", "--policy", self.path("policy"), "--purpose", "archive",
+            "--key", self.path("bob"), "--in", self.path("sealed"), "--out", self.path(out),
+            *more,
+        ]  # fmt: skip

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-// Command hfc makes keys and policies, seals, opens and inspects files, and
+// Command hfc makes keys and policies, shows key IDs, seals, opens and inspects files, and
 // plans their re-encryption.
 package main
 
@@ -22,6 +22,7 @@ const usage = `Use:
   hfc policy --purpose NAME --suite NAME [--signed] --out FILE
   hfc seal --policy FILE --purpose NAME --to PUB [--to PUB ...] [--sign KEY] --in FILE --out FILE
   hfc open --policy FILE --purpose NAME --key KEY [--trust PUB ...] --in FILE --out FILE
+  hfc id FILE
   hfc inspect FILE
   hfc --version
   hfc census DIR... [--json]
@@ -40,7 +41,7 @@ func (w wrongUse) Error() string { return string(w) }
 type command func(args []string, stdout, stderr io.Writer) error
 
 var commands = map[string]command{
-	"keygen": keygen, "policy": makePolicy, "seal": seal, "open": open, "inspect": inspect, "serve": serve,
+	"keygen": keygen, "policy": makePolicy, "seal": seal, "open": open, "id": showID, "inspect": inspect, "serve": serve,
 	"census": censusCommand, "plan": planCommand,
 }
 

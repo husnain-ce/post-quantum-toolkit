@@ -54,6 +54,46 @@ test("make keys and a policy, seal, inspect and open", () => {
   assert.match(contentOf("key.pub").toString(), /^hfc0\.public-encryption\./);
 });
 
+test("a wrong option is named in one sentence", () => {
+  for (const [line, said] of [
+    ["keygen encryption --nope", /^hfc: Unknown option '--nope'\.\n/],
+    ["inspect --policy", /^hfc: [^\n]*--policy[^\n]*\.\n/],
+  ] as const) {
+    const { status, stdout, stderr } = hfc(line);
+    assert.deepEqual([status, stdout], [2, ""]);
+    assert.match(stderr, said);
+    assert.doesNotMatch(stderr, /positional/);
+  }
+});
+
+test("the ID of a key file", () => {
+  for (const suite of ["hybrid-x25519", "hybrid-p384", "pure-1024"]) {
+    const ids = ["encryption", "signing"].map((use) => {
+      const made = works(`keygen ${use} --suite ${suite} --out ${suite}-${use}`);
+      const shown = works(`id ${suite}-${use}`);
+      assert.match(shown, /^[0-9a-f]{64}\n$/);
+      assert.equal(works(`id ${suite}-${use}.pub`), shown);
+      assert.ok(made.endsWith(`ID ${shown}`));
+      for (const name of [`${suite}-${use}`, `${suite}-${use}.pub`]) {
+        writeFileSync(join(folder, "noted"), `# mine\n\n${contentOf(name)}`, { mode: 0o600 });
+        assert.equal(works("id noted"), shown);
+      }
+      return shown;
+    });
+    assert.notEqual(ids[0], ids[1]);
+  }
+  assert.ok(works("inspect file").includes(works("id key.pub")));
+  for (const name of ["key", "key.pub", "signer", "signer.pub"]) {
+    const text = contentOf(name).toString().slice(0, 70);
+    writeFileSync(join(folder, "cut"), text, { mode: 0o600 });
+    const { status, stdout, stderr } = hfc("id cut");
+    assert.deepEqual([status, stdout], [1, ""]);
+    assert.match(stderr, /\(bad-key\)/);
+    assert.ok(!stderr.includes(text.slice(40)));
+  }
+  assert.equal(hfc("id policy").status, 1);
+});
+
 test("the version is that of the package", () => {
   const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   assert.equal(works("--version"), `${version}\n`);

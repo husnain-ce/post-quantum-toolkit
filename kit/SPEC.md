@@ -1,7 +1,7 @@
 # The file format, version 0
 
-This page defines the bytes. Three libraries, in Go, Python and TypeScript,
-are written from it and must agree on every rule. If a library and this page
+This page defines the bytes. Four libraries, in Go, Python, TypeScript and
+Rust, are written from it and must agree on every rule. If a library and this page
 differ, one of them has a bug: please report it.
 
 **Status.** Version 0 is a draft. No cryptographer from outside the project
@@ -307,7 +307,7 @@ possible signature. They need not all be used.
 
 For portable calls, omit the limit for the default or give a positive
 byte count. An explicit zero selects the default in Go. In Python,
-TypeScript and the C reader it permits only empty plaintext.
+TypeScript, Rust and the C reader it permits only empty plaintext.
 
 With random nonces and at most 65536 records under one key, the chance of a
 repeated nonce in a file is below 2^-64.
@@ -326,9 +326,11 @@ specific examples. Later revisions do not change this text automatically.
 
 ## Appendix A. HPKE where a runtime lacks it
 
-Go 1.27 and Python's `cryptography` 49 package provide HPKE with these
-KEMs. The TypeScript library assembles it from primitives supplied by
-WebCrypto and `node:crypto`.
+Go 1.27, Python's `cryptography` 49 package and Rust's `hpke` 0.15 crate
+provide HPKE with these KEMs. The TypeScript library assembles it from
+primitives supplied by WebCrypto and `node:crypto`. The Rust crate names one
+earlier revision of each draft in section 10. Its bytes are the same: it passes
+the shared cases and exchanges files with the other libraries.
 
 **Suite 1 KEM.** Encapsulate: `(ss_M, ct_M)` from ML-KEM-768, a fresh X25519 key
 with public half `ct_X`, `ss_X` the X25519 result. `enc = ct_M || ct_X`.

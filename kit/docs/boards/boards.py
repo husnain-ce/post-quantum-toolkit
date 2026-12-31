@@ -151,7 +151,7 @@ def architecture():
     b.text(
         52,
         86,
-        "The same modules in Go, Python and TypeScript. They share one written format and no code. Version 0, a draft.",
+        "The same modules in Go, Python, TypeScript and Rust. They share one written format and no code. Version 0, a draft.",
         20,
         SOFT,
     )
@@ -230,17 +230,18 @@ def architecture():
     b.arrow((40, 440), (18, 560), (22, 690), (46, 752), dash=True, color=SOFT)
 
     # vendors
-    b.text(1345, 652, "somebody else's cryptography", 22, SOFT)
+    b.text(1345, 646, "somebody else's cryptography", 22, SOFT)
     for i, (t, s) in enumerate(
         [
             ("Go standard library", "for Go"),
             ("OpenSSL", "for Python, through cryptography"),
             ("Node or Bun", "for TypeScript"),
+            ("Published crates", "for Rust: hpke, ml-dsa and others"),
         ]
     ):
-        b.card(1345, 690 + i * 78, 330, 66, t, "", ORANGE, "#fff4e6", 20)
-        b.text(1360, 724 + i * 78, s, 15, SOFT)
-        b.arrow((1164, 800 + i * 14), (1250, 770 + i * 40), (1341, 724 + i * 78), color=ORANGE)
+        b.card(1345, 684 + i * 72, 330, 62, t, "", ORANGE, "#fff4e6", 20)
+        b.text(1360, 716 + i * 72, s, 15, SOFT)
+        b.arrow((1164, 790 + i * 14), (1250, 764 + i * 36), (1341, 716 + i * 72), color=ORANGE)
 
     # the file
     b.text(1345, 150, "one sealed file", 22, SOFT)
@@ -274,13 +275,13 @@ def architecture():
     b.text(60, 975, "how we keep the copies the same", 22, SOFT)
     b.card(60, 1015, 190, 92, "SPEC.md", "the contract", INK, "#fff3bf")
     b.card(330, 1015, 230, 92, "test vectors", "531 cases, all readers", INK, "#ffffff")
-    for i, n in enumerate(["Go", "Python", "TypeScript", "C reader"]):
-        b.box(660 + i * 160, 1022, 140, 76, INK, "#e7f5ff" if i < 3 else "#f1f3f5")
-        b.text(660 + i * 160, 1046, n, 22, INK, 140, "center")
+    for i, n in enumerate(["Go", "Python", "TypeScript", "Rust", "C reader"]):
+        b.box(640 + i * 134, 1022, 122, 76, INK, "#e7f5ff" if i < 4 else "#f1f3f5")
+        b.text(640 + i * 134, 1047, n, 20, INK, 122, "center")
     b.arrow((254, 1060), (290, 1053), (326, 1061))
-    b.arrow((564, 1060), (610, 1052), (655, 1060))
-    b.arrow((1286, 1060), (1330, 1052), (1372, 1060))
-    b.text(1385, 1018, "same answer each time?\n629,136 comparisons\n0 disagreements", 20, GREEN)
+    b.arrow((564, 1060), (600, 1052), (635, 1060))
+    b.arrow((1302, 1060), (1338, 1052), (1374, 1060))
+    b.text(1385, 1018, "same answer each time?\n786,420 comparisons\n0 disagreements", 20, GREEN)
     b.save("architecture.excalidraw")
 
 

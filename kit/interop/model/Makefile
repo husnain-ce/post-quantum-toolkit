@@ -2,12 +2,13 @@
 PYTHON ?= python3.12
 GO ?= go
 NODE ?= node
+CARGO ?= cargo
 OPENSSL ?= /opt/homebrew/opt/openssl@3
 export PYTHONPATH := ../../python/src
 export GOTOOLCHAIN := local
 export GOPROXY := off
 export GOSUMDB := off
-export GO NODE CC OPENSSL
+export GO NODE CARGO CC OPENSSL
 
 .PHONY: check static model
 model:

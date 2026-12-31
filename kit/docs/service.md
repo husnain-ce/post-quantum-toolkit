@@ -3,7 +3,7 @@
 `hfc serve` offers sealing and opening over HTTP on a Unix socket. Use it when
 several programs on one computer should share a key without each of them reading
 it, or when your language has no library here. The socket code targets macOS
-and Linux. The checks so far ran on macOS.
+and Linux, and its tests run on both.
 
 It has no network port and no option for one. Any process that can open the
 socket can use the configured operations. The service uses owner permissions.

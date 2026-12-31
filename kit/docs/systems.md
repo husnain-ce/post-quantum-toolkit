@@ -2,29 +2,32 @@
 # Systems and processors
 
 The tests have run on an Apple silicon Mac of ours and on GitHub's hosted
-machines with Linux, Windows and macOS. All 18 jobs of the
+machines with Linux, Windows and macOS. All 23 jobs of the
 [workflow](../../.github/workflows/check.yml) passed in
-[this run](https://github.com/husnain-ce/post-quantum-toolkit/actions/runs/52836888368)
-of 30 December 2026 (UTC). A few tests are skipped on Windows, such as those of POSIX file modes.
+[this run](https://github.com/husnain-ce/post-quantum-toolkit/actions/runs/52943606718)
+of 31 December 2026 (UTC). A few tests are skipped on Windows, such as those of POSIX file modes.
+A [second workflow](../../.github/workflows/solaris.yml) runs the Go tests in virtual
+machines with Oracle Solaris 11.4 and with OmniOS r151054, which is an illumos system. Both passed
+on 31 December 2026. There it also seals, signs and opens a file with the command.
 
-| System and processor | Go kit and pqplay | Python | TypeScript | C reader |
-| --- | --- | --- | --- | --- |
-| macOS arm64 | tests run here | tests run here | tests run here | tests run here |
-| macOS amd64 (Intel) | compiled only | source build needed | untested | source build needed |
-| Linux amd64 | tests run hosted | tests run hosted | tests run hosted | source build needed |
-| Linux arm64 | compiled only | untested | untested | source build needed |
-| Linux 386 | compiled only | untested | untested | requires 64 bits |
-| Linux arm (32-bit) | compiled only | untested | untested | requires 64 bits |
-| Windows amd64 | tests run hosted | tests run hosted | tests run hosted | requires POSIX |
-| Windows arm64 | compiled only | source build needed | untested | requires POSIX |
-| FreeBSD amd64 | compiled only | untested | untested | source build needed |
-| FreeBSD arm64 | compiled only | untested | untested | source build needed |
-| Solaris amd64 | compiled only | source build needed | source build needed | source build needed |
-| illumos amd64 | compiled only | source build needed | source build needed | source build needed |
+| System and processor | Go kit and pqplay | Python | TypeScript | Rust | C reader |
+| --- | --- | --- | --- | --- | --- |
+| macOS arm64 | tests run here | tests run here | tests run here | tests run here | tests run here |
+| macOS amd64 (Intel) | compiled only | source build needed | untested | untested | source build needed |
+| Linux amd64 | tests run hosted | tests run hosted | tests run hosted | tests run hosted | tests run hosted |
+| Linux arm64 | compiled only | untested | untested | untested | source build needed |
+| Linux 386 | compiled only | untested | untested | untested | requires 64 bits |
+| Linux arm (32-bit) | compiled only | untested | untested | untested | requires 64 bits |
+| Windows amd64 | tests run hosted | tests run hosted | tests run hosted | tests run hosted | requires POSIX |
+| Windows arm64 | compiled only | source build needed | untested | untested | requires POSIX |
+| FreeBSD amd64 | compiled only | untested | untested | untested | source build needed |
+| FreeBSD arm64 | compiled only | untested | untested | untested | source build needed |
+| Solaris amd64 | tests run hosted | source build needed | source build needed | untested | source build needed |
+| illumos amd64 | tests run hosted | source build needed | source build needed | untested | source build needed |
 
 **What ran on the Mac.** The local workflow rehearsal used Go 1.27.5,
 Python 3.11, 3.12 and 3.13 with cryptography 49.0.0, Node 24.11.1 and
-Bun 1.4.2. Python 3.14 compiled the Python sources here. It lacked a matching
+Bun 1.4.2. The Rust tests ran with 1.97.1. A hosted job repeats them on Linux with 1.89.0, the oldest version we accept. Python 3.14 compiled the Python sources here. It lacked a matching
 CFFI extension to run the library tests. This rehearsal used cached packages
 and unpacked the npm tarball. It exercised the service through handlers and
 pipes and omitted five tests that bind a Unix socket. The hosted jobs
@@ -43,12 +46,12 @@ another host's interpreter, wheel, Node build or provider. A source build
 entry describes a requirement. We have no successful build there. The C
 reader needs 64-bit sizes, file offsets and POSIX descriptors.
 
-## Trying Solaris or illumos
+## Solaris and illumos
 
 Start with Go 1.27.5 on amd64. `go tool dist list` lists these two ports
 only for amd64. There is no Go SPARC target. Use GNU Make (`gmake`) and
-put the XPG4 utilities first for the shell recipes. These are suggested
-native checks, untried on both systems. Run them from the repository root.
+put the XPG4 utilities first for the shell recipes. The hosted jobs run these
+commands. Run them from the repository root.
 
 ```sh
 export PATH=/usr/xpg4/bin:$PATH
@@ -74,6 +77,8 @@ build includes the lock. We have only exercised recovery on macOS.
   has no official Solaris or SmartOS binary. A local port of Node 24.8 or later
   needs WebCrypto with ML-KEM, raw key imports and ML-DSA contexts. We
   have no evidence for Bun on these systems.
+- **Rust.** We have not tried the crate on Solaris or illumos. It needs Rust
+  1.89 or later and the crates in its Cargo.lock.
 - **C.** Follow the [reader build instructions](../interop/reader-c/README.md#solaris-and-illumos)
   for 64-bit compiler flags, library paths and the optional sanitizers.
 
@@ -85,8 +90,9 @@ empty file in every suite and the Node library's first-use self-test.
 
 ## Files, processes and addresses
 
-These are requirements read from the code. The filesystem, process and
-network behaviour on Solaris and illumos remains untested.
+These are requirements read from the code. On Solaris and illumos the Go tests
+exercise files, processes and loopback servers in one virtual machine each, on
+its default filesystem.
 
 - Use a private directory. On ZFS check its inherited access control
   entries and those of the files, for example with `ls -V` on Solaris.
@@ -128,5 +134,5 @@ go build ./... && go vet ./... && go test -c -o /dev/null ./...
 ```
 
 The portable code checks are `python3.12 -m compileall -q kit/python/src`
-and `make -C kit/typescript typecheck build`. See the [kit checks](../README.md#run-the-checks)
+and `make -C kit/typescript typecheck build`. For Rust run `make -C kit rust`. See the [kit checks](../README.md#run-the-checks)
 and the [pqplay instructions](../../pqplay/README.md) for native runs.

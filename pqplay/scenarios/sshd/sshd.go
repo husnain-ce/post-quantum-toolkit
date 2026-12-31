@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 // Package sshd holds SSH servers which refuse every login.
 //
 // For ssh.pq.default the client is OpenSSH_10.6p1 with its compiled defaults

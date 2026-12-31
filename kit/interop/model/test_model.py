@@ -120,7 +120,7 @@ class Bridge(unittest.TestCase):
     def test_unanimous_mistake_keeps_smallest_example(self):
         facts = [Facts(True, named, True, False) for named in (True, False)]
         judge = self.compare(facts, {(r, i): "no-key" for r in READERS for i in (0, 1)})
-        self.assertEqual(judge.errors, 8)
+        self.assertEqual(judge.errors, 2 * len(READERS))
         log = io.StringIO()
         with redirect_stderr(log), self.assertRaisesRegex(
             AssertionError, "disagreements"

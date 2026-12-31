@@ -1,7 +1,8 @@
 # File size, time and memory
 
 How much larger does a file get, how long does it take, and how much memory does it
-need? We measured the three libraries on one laptop on 30 December 2026.
+need? We measured the Go, Python and TypeScript libraries on one laptop on 30 December 2026,
+and all four commands [next to other programs](#next-to-other-programs) on 31 December.
 
 For one reader, allow about 1.3 to 1.9 KB plus 28 bytes per started 64 KiB.
 Signing adds about 3.4 to 4.8 KB. With one reader and `hybrid-x25519`,
@@ -61,8 +62,57 @@ keys, input and runtime. Growth compares 64 MiB with empty input.
 | Python | 28 / 28 | 30 / 30 | 44 / 44 | 156 / 156 | 2.0 |
 | TypeScript | 57 / 57 | 62 / 62 | 99 / 97 | 397 / 381 | 5.3 / 5.1 |
 
-All three hold the whole file in memory until it has been checked. The
+All of them hold the whole file in memory until it has been checked. The
 process totals include any copies made by the runtime and the library.
+
+## Next to other programs
+
+![Time and memory of our four commands, age, rage and OpenSSL](compare.svg)
+
+These are whole programs, started once per file, as from a terminal. Milliseconds to **seal / open** a
+file for one reader, then the larger peak of memory of the two. All of them use ML-KEM-768 with X25519,
+except OpenSSL, which uses ML-KEM-768 alone. Only our signed row signs.
+
+<!-- compare_picture.py prints this table -->
+| | 1 KiB | 1 MiB | 64 MiB | 256 MiB |
+| --- | ---: | ---: | ---: | ---: |
+| hfc, Go | 11 / 11 ms, 10 MiB | 12 / 11 ms, 14 MiB | 69 / 66 ms, 234 MiB | 223 / 217 ms, 586 MiB |
+| hfc, Go, signed | 12 / 11 ms, 11 MiB | 14 / 12 ms, 15 MiB | 112 / 108 ms, 234 MiB | 377 / 372 ms, 586 MiB |
+| hfc, Rust | 7.6 / 7.8 ms, 2 MiB | 9.3 / 9.0 ms, 4 MiB | 79 / 90 ms, 130 MiB | 280 / 335 ms, 514 MiB |
+| hfc, Python | 65 / 64 ms, 29 MiB | 67 / 64 ms, 31 MiB | 105 / 100 ms, 159 MiB | 212 / 190 ms, 543 MiB |
+| hfc, TypeScript | 43 / 42 ms, 57 MiB | 45 / 45 ms, 63 MiB | 148 / 135 ms, 328 MiB | 398 / 368 ms, 1,092 MiB |
+| age | 5.3 / 5.2 ms, 10 MiB | 6.5 / 6.4 ms, 10 MiB | 71 / 78 ms, 10 MiB | 278 / 283 ms, 10 MiB |
+| rage | 8.0 / 7.5 ms, 8 MiB | 9.3 / 8.9 ms, 9 MiB | 110 / 131 ms, 9 MiB | 412 / 482 ms, 9 MiB |
+| OpenSSL cms | 6.2 / 5.8 ms, 5 MiB | 7.0 / 7.6 ms, 8 MiB | 75 / 130 ms, 373 MiB | 285 / 504 ms, 1,536 MiB |
+
+What to read from it:
+
+- **age and rage need about 10 MiB for any file.** They stream. We hold the whole file, so ours grows with it.
+  Only for small files does our Rust command need less than they do.
+- **age is the quickest up to 1 MiB.** At 64 MiB our Go command, age and OpenSSL take about the same time to
+  seal. At 256 MiB our Go command took 223 ms, against 278 for age and 285 for OpenSSL.
+- **Python and TypeScript start slowly.** Most of their time for small files is the start of the runtime. A
+  program that uses the library pays it once.
+- **Our commands wait until the disk has the file** ([output files](../docs/output.md)). We did not look at
+  how the other programs handle this, and it can explain a part of the difference for small files.
+- **The order changes with the size.** Differences of a few milliseconds can be chance. Do not choose by these numbers. Every program here is fast enough
+  for most work, and [other differences](../../COMPARISON.md) matter more.
+
+Bytes added to a file of 1 KiB: ours 1,319, or 4,724 with a signature, OpenSSL 1,344, age 1,659, rage 1,700
+to 1,800. For large files ours adds 28 bytes for each 64 KiB, age and rage 16.
+
+We used age 1.4.0, rage 0.13.0 and OpenSSL 4.1.1. rage adds a random unused entry to its header,
+so its size changes from file to file.
+The programs take turns in a random order, 11 rounds for each size. Every opened file is compared with the original.
+[compare.json](compare.json) has every single time. To repeat it, name the programs you have:
+
+```sh
+AGE=age AGE_KEYGEN=age-keygen RAGE=rage RAGE_KEYGEN=rage-keygen OPENSSL=openssl \
+  HFC_RUST=kit/rust/target/release/hfc python3.12 -B kit/measure/compare.py
+python3 -B kit/measure/compare_picture.py
+```
+
+Build ours first, with `make -C kit/typescript build` and `cargo build --release` in `kit/rust`.
 
 ## Run it yourself
 

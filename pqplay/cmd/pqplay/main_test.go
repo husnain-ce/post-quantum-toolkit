@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 package main
 
 import (
@@ -65,9 +67,12 @@ func TestUsage(t *testing.T) {
 	}
 	out, _ := invoke(t, t.Context(), c, 0, "--help")
 	contains(t, out, "Exit codes", "questions", "verify")
+	if out, _ := invoke(t, t.Context(), c, 0, "--version"); out != version+"\n" {
+		t.Errorf("version is %q", out)
+	}
 	c.adapter = func(string, []string) (adapters.Adapter, error) { return nil, errors.New("unknown tool") }
 	for _, argv := range [][]string{
-		nil, {"wat"}, {"list", "--family", "other"}, {"show"}, {"show", "bad"}, {"show", "a", "b"},
+		nil, {"wat"}, {"--version", "extra"}, {"list", "--family", "other"}, {"show"}, {"show", "bad"}, {"show", "a", "b"},
 		{"list", "extra"}, {"list", "--wat"}, {"questions", "extra"}, {"verify", "extra"},
 		{"up", "--family", "config", "--only", "config-example"}, {"up", "--only", "bad"},
 		{"up", "--only", ""}, {"up", "--family="}, {"list", "--family", ""},

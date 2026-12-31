@@ -95,7 +95,7 @@ recipients or signers. Pass `trusted_signers` only for signed purposes.
 - `Policy.parse(text)` reads a policy and `policy.to_text()` writes one. Raise
   the version with every change and keep the ID. Read policy and key files as
   bytes so Python preserves the line endings. Compare public key IDs over a
-  separate trusted channel.
+  separate trusted channel. The command `id FILE` shows one.
 - The suites are `hybrid-x25519` (the usual choice), `hybrid-p384` and
   `pure-1024`.
 

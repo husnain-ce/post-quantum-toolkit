@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+[package]
+name = "hybrid-file-crypto"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Encrypt files with post-quantum and classical cryptography together. Draft format."
+license = "MIT OR Apache-2.0"
+authors = ["Husnain (github.com/husnain-ce)", "Claude"]
+repository = "https://github.com/husnain-ce/post-quantum-toolkit"
+readme = "README.md"
+keywords = ["encryption", "post-quantum", "hpke", "ml-kem", "ml-dsa"]
+categories = ["cryptography"]
+include = ["/src", "/README.md", "/LICENSE-APACHE", "/LICENSE-MIT"]
+
+[lib]
+name = "hybrid_file_crypto"
+
+[[bin]]
+name = "hfc"
+path = "src/command/main.rs"
+# The library and the command share a page name otherwise.
+doc = false
+
+# The other side of the comparisons in kit/interop. They are not part of the
+# package.
+[[example]]
+name = "agree-driver"
+path = "../interop/agree/driver.rs"
+
+[[example]]
+name = "model-driver"
+path = "../interop/model/driver.rs"
+
+[[example]]
+name = "wycheproof-adapter"
+path = "../interop/wycheproof/adapter.rs"
+
+[dependencies]
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "zeroize"] }
+base64ct = { version = "1.8.3", features = ["alloc"] }
+ed25519-dalek = { version = "3.0.0", default-features = false, features = ["fast", "zeroize"] }
+getrandom = { version = "0.4.4", features = ["sys_rng"] }
+hkdf = "0.13.0"
+hmac = { version = "0.13.0", features = ["zeroize"] }
+hpke = { version = "0.15.3", default-features = false, features = ["alloc", "getrandom", "aes", "mlkem", "x25519", "nistp", "hkdfsha2"] }
+ml-dsa = { version = "0.1.3", default-features = false, features = ["alloc", "rand_core", "zeroize"] }
+p384 = { version = "0.14.0", default-features = false, features = ["ecdsa"] }
+sha2 = { version = "0.11.3", default-features = false, features = ["zeroize"] }
+shake = { version = "0.1.0", default-features = false, features = ["zeroize"] }
+signal-hook = { version = "0.4.7", default-features = false }
+subtle = { version = "2.6.1", default-features = false }
+x25519-dalek = { version = "3.0.0", default-features = false, features = ["static_secrets", "zeroize"] }
+zeroize = { version = "1.9.2", features = ["alloc"] }
+
+# The number that tells one file from another. The standard library has it on
+# Unix only.
+[target.'cfg(windows)'.dependencies]
+winapi-util = "0.1.11"
+
+# For the hard cases in kit/interop/wycheproof. The library reaches ML-KEM
+# through hpke and has no use for these calls.
+[dev-dependencies]
+ml-kem = "0.3.8"
+p384 = { version = "0.14.0", default-features = false, features = ["ecdh", "ecdsa"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# The tests seal and open thousands of files. Checks for overflow stay on.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+strip = "debuginfo"

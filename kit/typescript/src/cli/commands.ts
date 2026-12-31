@@ -11,6 +11,7 @@ export const USAGE = `Usage:
   hfc policy --purpose NAME --suite NAME [--signed] --out FILE
   hfc seal --policy FILE --purpose NAME --to PUB [--to PUB ...] [--sign KEY] --in FILE --out FILE
   hfc open --policy FILE --purpose NAME --key KEY [--trust PUB ...] --in FILE --out FILE
+  hfc id FILE
   hfc inspect FILE
   hfc --version
 
@@ -25,6 +26,7 @@ export const COMMANDS: ReadonlyMap<string, (argv: readonly string[]) => Promise<
   ["policy", policy],
   ["seal", seal],
   ["open", open],
+  ["id", id],
   ["inspect", inspect],
 ]);
 
@@ -44,6 +46,19 @@ function generate(use: string | undefined, suite: SuiteName): Promise<hfc.Decryp
   if (use === "encryption") return hfc.generateDecryptionKey(suite);
   if (use === "signing") return hfc.generateSigningKey(suite);
   throw new UsageError("Say which key to make: encryption or signing.");
+}
+
+async function id(argv: readonly string[]): Promise<string> {
+  const path = new Arguments(argv, { words: ["FILE"] }).words[0] ?? "";
+  let bytes = await read(path);
+  // This line names the kind. Comments may stand before it.
+  const lines = Buffer.from(bytes).toString("latin1").split("\n");
+  const kind = lines.find((line) => line.startsWith("hfc0.")) ?? "";
+  if (kind.startsWith("hfc0.secret-")) bytes = await readSecret(path, "FILE");
+  if (kind.startsWith("hfc0.secret-decryption.")) return `${(await hfc.parseDecryptionKey(bytes)).id}\n`;
+  if (kind.startsWith("hfc0.secret-signing.")) return `${(await hfc.parseSigningKey(bytes)).id}\n`;
+  if (kind.startsWith("hfc0.public-verification.")) return `${(await hfc.parseVerificationKey(bytes)).id}\n`;
+  return `${(await hfc.parseEncryptionKey(bytes)).id}\n`;
 }
 
 async function policy(argv: readonly string[]): Promise<string> {

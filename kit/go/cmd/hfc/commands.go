@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	hfc "github.com/husnain-ce/post-quantum-toolkit/kit/go"
@@ -49,6 +50,55 @@ func keygen(args []string, stdout, _ io.Writer) error {
 		return err
 	}
 	fmt.Fprintf(stdout, "%s is secret. Give away only %s.pub.\nid %s\n", *out, *out, id)
+	return nil
+}
+
+// keyLine returns the line that names the kind of a key file. Comments and empty
+// lines may stand before it. Parsing then checks the whole text.
+func keyLine(text string) string {
+	for line := range strings.Lines(text) {
+		if strings.HasPrefix(line, "hfc0.") {
+			return line
+		}
+	}
+	return ""
+}
+
+// keyID reads any of the four kinds of key file.
+func keyID(text string) (hfc.ID, error) {
+	switch line := keyLine(text); {
+	case strings.HasPrefix(line, "hfc0.secret-decryption."):
+		k, err := hfc.ParseDecryptionKey(text)
+		return k.Public().ID(), err
+	case strings.HasPrefix(line, "hfc0.secret-signing."):
+		k, err := hfc.ParseSigningKey(text)
+		return k.Public().ID(), err
+	case strings.HasPrefix(line, "hfc0.public-verification."):
+		k, err := hfc.ParseVerificationKey(text)
+		return k.ID(), err
+	default:
+		k, err := hfc.ParseEncryptionKey(text)
+		return k.ID(), err
+	}
+}
+
+func showID(args []string, stdout, stderr io.Writer) error {
+	path, err := oneFile("id", args)
+	if err != nil {
+		return err
+	}
+	var secret bool
+	id, err := load(path, func(text string) (hfc.ID, error) {
+		secret = strings.HasPrefix(keyLine(text), "hfc0.secret-")
+		return keyID(text)
+	})
+	if err != nil {
+		return err
+	}
+	if secret {
+		warnReadable(stderr, "FILE", path)
+	}
+	fmt.Fprintln(stdout, id)
 	return nil
 }
 
@@ -110,7 +160,7 @@ func seal(args []string, _, stderr io.Writer) error {
 	return writeNew(*out, file)
 }
 
-func open(args []string, _, stderr io.Writer) error {
+func open(args []string, stdout, stderr io.Writer) error {
 	o := newOptions("open")
 	policyFile, purpose, in, out := o.must("policy"), o.must("purpose"), o.must("in"), o.must("out")
 	keyFile, trust := o.must("key"), o.many("trust")
@@ -140,21 +190,38 @@ func open(args []string, _, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return writeNew(*out, opened.Plaintext)
+	if err := writeNew(*out, opened.Plaintext); err != nil {
+		return err
+	}
+	if opened.Header.Signed {
+		fmt.Fprintf(stdout, "Signed by %s\n", opened.Header.Signer)
+	} else {
+		fmt.Fprintln(stdout, "Not signed: anyone with the public key can have made it.")
+	}
+	return nil
+}
+
+// oneFile returns the only argument of a command that takes a file and no options.
+func oneFile(name string, args []string) (string, error) {
+	o := newOptions(name)
+	if err := o.set.Parse(args); err != nil {
+		if err == flag.ErrHelp {
+			return "", err
+		}
+		return "", wrongUse(err.Error())
+	}
+	if o.set.NArg() != 1 || o.set.Arg(0) == "" {
+		return "", wrongUse("Give one file: hfc " + name + " FILE.")
+	}
+	return o.set.Arg(0), nil
 }
 
 func inspect(args []string, stdout, _ io.Writer) error {
-	o := newOptions("inspect")
-	if err := o.set.Parse(args); err != nil {
-		if err == flag.ErrHelp {
-			return err
-		}
-		return wrongUse(err.Error())
+	path, err := oneFile("inspect", args)
+	if err != nil {
+		return err
 	}
-	if o.set.NArg() != 1 || o.set.Arg(0) == "" {
-		return wrongUse("Give one file: hfc inspect FILE.")
-	}
-	file, err := readFile(o.set.Arg(0), hfc.MaxFile(hfc.DefaultMaxPlaintext))
+	file, err := readFile(path, hfc.MaxFile(hfc.DefaultMaxPlaintext))
 	if err != nil {
 		return err
 	}

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 package play
 
 // Question is something a scanner can be asked about a server. The list is

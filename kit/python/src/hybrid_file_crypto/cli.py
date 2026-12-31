@@ -102,6 +102,25 @@ def _keygen(options: argparse.Namespace) -> None:
         (options.out, _line(key.secret_text()), PRIVATE),
         (public, _line(key.public.to_text()), ORDINARY),
     )
+    print(f"ID {key.public.id.hex()}")
+
+
+def _id(options: argparse.Namespace) -> None:
+    text = _load(options.file, "KEYFILE")
+    # This line names the kind. Comments may stand before it.
+    line = next((line for line in text.split(b"\n") if line.startswith(b"hfc0.")), b"")
+    key: hfc.EncryptionKey | hfc.VerificationKey
+    if line.startswith(b"hfc0.secret-"):
+        text = _load_secret(options.file, "KEYFILE")
+    if line.startswith(b"hfc0.secret-decryption."):
+        key = hfc.DecryptionKey.parse(text).public
+    elif line.startswith(b"hfc0.secret-signing."):
+        key = hfc.SigningKey.parse(text).public
+    elif line.startswith(b"hfc0.public-verification."):
+        key = hfc.VerificationKey.parse(text)
+    else:
+        key = hfc.EncryptionKey.parse(text)
+    print(key.id.hex())
 
 
 def _policy(options: argparse.Namespace) -> None:
@@ -119,7 +138,9 @@ def _seal(options: argparse.Namespace) -> None:
         policy=hfc.Policy.parse(_load(options.policy, "--policy")),
         purpose=options.purpose,
         recipients=[hfc.EncryptionKey.parse(_load(path, "--to")) for path in options.to],
-        signing_key=hfc.SigningKey.parse(_load_secret(options.sign, "--sign")) if options.sign else None,
+        signing_key=hfc.SigningKey.parse(_load_secret(options.sign, "--sign"))
+        if options.sign
+        else None,
     )
     _save((options.out, sealed, ORDINARY))
 
@@ -135,6 +156,10 @@ def _open(options: argparse.Namespace) -> None:
         ],
     )
     _save((options.out, opened.plaintext, PRIVATE))
+    if opened.signer:
+        print(f"Signed by {opened.signer.id.hex()}")
+    else:
+        print("Not signed: anyone with the public key can have made it.")
 
 
 def _inspect(options: argparse.Namespace) -> None:
@@ -240,6 +265,11 @@ def _parser() -> _Parser:
     opening.add_argument("--trust", action="append", default=[], type=Path, metavar="PUB")
     _file(opening, "--in", dest="input")
     _file(opening, "--out")
+
+    key_id = _command(
+        commands, "id", _id, "show the ID of a key file, to compare it with its owner"
+    )
+    key_id.add_argument("file", type=Path, metavar="KEYFILE")
 
     inspect = _command(commands, "inspect", _inspect, "show the unverified header of a file")
     inspect.add_argument("file", type=Path, metavar="FILE")

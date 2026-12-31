@@ -1,7 +1,8 @@
 # hybrid-file-crypto
 
 Encrypt files for one or more recipients with post-quantum keys. Sign them
-when the policy requires it. A file written in Go opens in Python or TypeScript.
+when the policy requires it. There is a library and a command for Go, Python, TypeScript
+and Rust, and a file written by one opens in the others.
 
 **The format is a draft. It has been reviewed by its authors only, not by an
 outside cryptographer.** Do not make it the only protection of data you cannot
@@ -25,13 +26,13 @@ and [another simulation](docs/film/README.md) shows a real file byte by byte.
   suite, both ML-DSA and Ed25519 must verify.
 - **Opening.** The library checks the whole file before returning any plaintext.
 - **Cryptography.** The libraries use Go's standard library, OpenSSL through
-  Python's `cryptography`, and the Node or Bun runtime. TypeScript builds HPKE
+  Python's `cryptography`, the Node or Bun runtime, and published Rust crates. TypeScript builds HPKE
   from runtime primitives as described in [Appendix A](SPEC.md#appendix-a-hpke-where-a-runtime-lacks-it).
-- **Compatibility.** Each library opens files from all three writers.
-  A fourth program, in C, only reads. All four readers run against real
+- **Compatibility.** Each library opens files from all four writers.
+  A fifth program, in C, only reads. All five readers run against real
   files for each suite and all 52,428 rows in the [model](interop/model/README.md)
   at positive limits. An explicit zero selects the default in Go and permits
-  only empty plaintext in the other three readers.
+  only empty plaintext in the other four readers.
 
 ## Choose your language
 
@@ -43,9 +44,10 @@ platform and the steps for Solaris and illumos.
 | Go | Go 1.27 | [go/README.md](go/README.md) |
 | Python | Python 3.11 or later and `cryptography` 49 or later | [python/README.md](python/README.md) |
 | TypeScript | Node.js 24.8 or later, or Bun 1.4.2 | [typescript/README.md](typescript/README.md) |
+| Rust | Rust 1.89 or later | [rust/README.md](rust/README.md) |
 | Anything else on macOS or Linux | The Go program `hfc serve` | [docs/service.md](docs/service.md) |
 
-Use `hfc` in Go and TypeScript or `python -m hybrid_file_crypto` in Python.
+Use `hfc` in Go, TypeScript and Rust or `python -m hybrid_file_crypto` in Python.
 Each command creates keys and policies, seals and opens files, and inspects headers.
 
 ## How it is built
@@ -90,10 +92,11 @@ the runtime and available memory allow it.
 | [Architecture](docs/architecture.md) | How is the code cut up, and why? |
 | [Threat model](docs/threat-model.md) | What does it protect, and what not? |
 | [Three examples](examples/README.md) | What does a real use look like? |
-| [Size, time and memory](measure/README.md) | What does it cost? |
+| [Size, time and memory](measure/README.md) | What does it cost, also next to age, rage and OpenSSL? |
 | [Census and plan](docs/census.md) | Which files still use an old key, and which first? |
 | [For reviewers](docs/reviewers.md) | Where would a mistake hurt most? |
 | [Test vectors](vectors/README.md) | Is my own implementation right? |
+| [Hard cases](interop/wycheproof/README.md) | Does the cryptography underneath survive 3,650 public test cases? |
 | [Language comparison](vectors/PARITY.md) | Do the calls, defaults, errors and commands correspond? |
 
 ## Change a policy
@@ -121,12 +124,12 @@ make check PYTHON=python3.12
 Name a Python that has `cryptography` 49 or later. If the TypeScript dependencies
 are missing or out of date, pnpm installs them and may need the network.
 
-This tests the three libraries, file exchange, command limits, the film's
-example, the simulation controls and the worked examples. It needs all three
+This tests the four libraries, file exchange, command limits, the film's
+example, the simulation controls and the worked examples. It needs all four
 languages, a C compiler for Go's race tests, pnpm and Bun.
 
 Run individual parts with `make go`, `make python`, `make typescript`,
-`make exchange`, `make film-check` or `make examples`. Use `make runtimes` to
+`make rust`, `make exchange`, `make film-check` or `make examples`. Use `make runtimes` to
 check Python and Node first. The extra checks `make reader agree model`
 need the [C reader's tools](interop/reader-c/README.md). `make portable`
 compiles the Go tests for other systems without running them.

@@ -19,8 +19,8 @@ run the commands.
 | Windows ARM64 | hfc-windows-arm64.zip | pqplay-windows-arm64.zip |
 | Solaris x86, 64 bit | hfc-solaris-amd64.tar.gz | pqplay-solaris-amd64.tar.gz |
 
-Only the Apple silicon Mac (macOS arm64) has run both programs here.
-We cross-compiled the rest. See [systems and processors](../kit/docs/systems.md)
+The tests run on Linux x86_64, Apple silicon Macs, Windows x64 and Solaris.
+The programs for the other processors are cross-compiled and have not been run. See [systems and processors](../kit/docs/systems.md)
 for what has been tried. The [file format](../kit/SPEC.md) is a draft.
 Only its authors have reviewed it. Try disposable data first.
 

@@ -54,6 +54,9 @@ func listen(ctx context.Context, lab *play.Lab, list []play.Scenario, base int) 
 	return r.Targets, r.Stop, nil
 }
 
+// version is the release line of the toolkit.
+const version = "0.1.0"
+
 const helpText = `Usage: pqplay <command> [options]
 
   list        List scenarios, or print their full descriptions as JSON
@@ -65,7 +68,7 @@ const helpText = `Usage: pqplay <command> [options]
   verify      Check every scenario with an independent client in memory
 
 Families: %s
-Use pqplay <command> --help for options.
+Use pqplay <command> --help for options and pqplay --version for the version.
 Exit codes: 0 done, 1 tool or check failed, 2 wrong use.
 `
 
@@ -95,6 +98,12 @@ func (c cli) dispatch(ctx context.Context, args []string) error {
 	}
 	name, args := args[0], args[1:]
 	switch name {
+	case "--version":
+		if len(args) != 0 {
+			return usage("--version takes nothing else")
+		}
+		_, err := fmt.Fprintln(c.out, version)
+		return err
 	case "-h", "--help", "help":
 		if name == "help" && len(args) == 1 && args[0] != "help" {
 			return c.dispatch(ctx, []string{args[0], "--help"})

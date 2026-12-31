@@ -6,6 +6,7 @@ of test strings in an empty temporary directory receive SIGKILL.
 """
 
 import errno
+import json
 import os
 import signal
 import subprocess
@@ -67,6 +68,14 @@ def python_child():
     raise AssertionError("missed cut")
 
 
+def rust_tests():
+    """Builds the unit tests of the command and returns the path of the program."""
+    args = ("test", "--quiet", "--bin", "hfc", "--no-run", "--message-format=json")
+    lines = exchange.cargo(*args, stdout=subprocess.PIPE, text=True).stdout.splitlines()
+    (path,) = (p for p in (json.loads(line).get("executable") for line in lines) if p)
+    return path
+
+
 def contents(folder):
     return {p.relative_to(folder): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
 
@@ -78,13 +87,14 @@ class Writes(unittest.TestCase):
         work = tempfile.TemporaryDirectory(prefix="hfc-cuts-")
         cls.addClassCleanup(work.cleanup)
         cls.root = Path(work.name)
-        cls.tools = exchange.programs(cls.root)
+        cls.tools = exchange.programs(cls.root, rust=True)
         child = cls.root / "go-child"
         subprocess.run(["go", "test", "-c", "-o", child, "./cmd/hfc"], cwd=KIT / "go", check=True)
         cls.children = {
             "go": [child, "-test.run=^TestWriteCutChild$"],
             "python": [sys.executable, "-B", HERE, "child"],
             "typescript": [os.environ.get("NODE", "node"), HERE.with_suffix(".mjs")],
+            "rust": [rust_tests(), "--ignored", "--exact", "output::tests::cut::write_cut_child"],
         }
 
     def test_read_only_destination(self):

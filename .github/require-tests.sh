@@ -26,8 +26,15 @@ shift
         if (runtime == "bun") bunExample = 1
         examples++
     }
-    /^54 of 54 exchanges passed$/ { seen["exchange"] = 1 }
+    /^test result: ok[.] [1-9][0-9]* passed; 0 failed;/ { seen["rust"] = 1 }
+    /^96 of 96 exchanges passed$/ { seen["exchange"] = 1 }
+    /^531 cases, 0 disagreements$/ { seen["reader"] = 1 }
+    /^[1-9][0-9]* cases .*, 0 disagreements, 0 witnesses$/ { seen["agree"] = 1 }
+    /^[1-9][0-9]* comparisons, 0 disagreements at positive limits/ { seen["model"] = 1 }
+    /^(go|python|typescript|rust): [1-9][0-9]* cases, 0 wrong/ { hard[$1] = 1 }
+    /^Rotation, payroll and upload passed\.$/ { seen["rotated"] = 1 }
     END {
+        seen["wycheproof"] = hard["go:"] && hard["python:"] && hard["typescript:"] && hard["rust:"]
         seen["rotation"] = rotation && plans
         seen["package"] = types && examples == 2 && nodeExample && bunExample
         n = split(required, names, ",")

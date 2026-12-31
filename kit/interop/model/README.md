@@ -10,7 +10,7 @@ data. Success requires every check to pass. Worsening a fact cannot turn
 refusal into success. Secret failures must share one error kind.
 
 `make check` also builds 25 files per suite and checks every row in Go,
-Python, TypeScript and C. That gives 629,136 comparisons with positive
+Python, TypeScript, Rust and C. That gives 786,420 comparisons with positive
 limits. Success includes the length, plaintext digest and all returned
 header fields. C reports only length and digest. See the [proof, assumptions
 and cover](PROOF.md). The check assumes correct cryptographic operations
@@ -18,8 +18,9 @@ and stable inputs. A final error cannot tell us whether a reader exposed
 any data earlier. A witness for one row cannot cover every input in it.
 
 Use the kit's existing Python environment with cryptography 49 or later,
-Go 1.27.5, Node 24.11.1, a C11 compiler and OpenSSL 3.5 or later.
-Override `PYTHON`, `GO`, `NODE`, `CC` or `OPENSSL` as needed. No install or network.
+Go 1.27.5, Node 24.11.1, Rust 1.89 or later, a C11 compiler and OpenSSL 3.5
+or later. Override `PYTHON`, `GO`, `NODE`, `CARGO`, `CC` or `OPENSSL` as needed.
+No install or network. The Rust packages must be in cargo's cache.
 `make static` adds Ruff, the local TypeScript compiler and Go checks.
 
 **Explicit zero limit.** [One byte of content](zero.json) opens in Go

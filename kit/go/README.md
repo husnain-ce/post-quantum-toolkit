@@ -130,13 +130,14 @@ Start in an empty directory. The last command prints nothing if both files match
     hfc seal --policy policy.txt --purpose archive --to reader.pub --sign writer --in books.txt --out books.hfc
     hfc open --policy policy.txt --purpose archive --key reader --trust writer.pub --in books.hfc --out copy.txt
     hfc inspect books.hfc
+    hfc id reader.pub
     cmp books.txt copy.txt
 
 `keygen` writes the secret key to the file you name and the public key next to
 it, with `.pub` at the end.
 
 Give key paths. Pasting a key can leave it in shell history.
-You can repeat `--to`, `--trust` and, for `census`, `--retire`. Give other options once.
+You can repeat `--to`, `--trust` and, for `plan`, `--retire`. Give other options once.
 
 Use a private folder. On POSIX the command checks mode 0600 for
 all output files. Windows files inherit the folder's access rules.

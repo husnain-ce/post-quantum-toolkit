@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Check ten boundaries through the same three commands as exchange.py."""
+"""Check ten boundaries through the same four commands as exchange.py."""
 
 import tempfile
 import unittest
@@ -16,7 +16,7 @@ class Commands(unittest.TestCase):
         work = tempfile.TemporaryDirectory(prefix="hfc-commands-")
         cls.addClassCleanup(work.cleanup)
         cls.folder = Path(work.name)
-        cls.tools = exchange.programs(cls.folder)
+        cls.tools = exchange.programs(cls.folder, rust=True)
         cls.key = cls.folder / "reader"
         cls.policy = cls.folder / "policy"
         go = cls.tools["go"]

@@ -25,7 +25,7 @@ verifier leaves open.
 ## Rules for the kit
 
 - The [specification](kit/SPEC.md) comes first. A change in what files look like
-  starts there, with a new test vector, and then reaches all three libraries.
+  starts there, with a new test vector, and then reaches all four libraries.
 - Do not add an algorithm of your own, an option that weakens a suite, or a
   runtime dependency.
 - Only the `suites` module calls cryptography. A test checks it.

@@ -33,7 +33,11 @@ class SealErrors(KitTestCase):
                         b"ab" if "size" in faults else b"a",
                         policy=None if "policy" in faults else policies["extra" not in faults],
                         purpose="unknown" if "purpose" in faults else "p",
-                        now=0 if "time-low" in faults else 253402300800 if "time-high" in faults else 1,
+                        now=0
+                        if "time-low" in faults
+                        else 253402300800
+                        if "time-high" in faults
+                        else 1,
                         max_plaintext=-1
                         if "limit-low" in faults
                         else 2**32 + 1

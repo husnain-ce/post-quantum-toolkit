@@ -58,7 +58,7 @@ func TestReportFile(t *testing.T) {
 		{`echo noise >&2; echo one >>"$1"; echo two >>"$1"`, "one\ntwo\n", 0, nil},
 		{`test ! -e "$1" && echo "$1" >"$1"; exit 7`, "/report\n", 7, nil},
 		{`echo noise >&2; exit 246`, "", 246, nil},
-		{`head -c 1048577 /dev/zero >"$1"`, "", 0, errOutputLimit},
+		{`dd if=/dev/zero of="$1" bs=1048577 count=1 2>/dev/null`, "", 0, errOutputLimit},
 	} {
 		out, err := execute(t.Context(), "/bin/sh", []string{"-c", tc.script, "sh", adapters.ReportFile})
 		if !errors.Is(err, tc.err) || out.exitCode != tc.code || !strings.HasSuffix(string(out.stderr), tc.want) ||

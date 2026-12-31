@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Compare four readers on generated version 0 inputs, using public test keys only."""
+"""Compare five readers on generated version 0 inputs, using public test keys only."""
 
 import argparse
 import hashlib
@@ -18,7 +18,7 @@ from time import monotonic
 
 from cases import STEP6, from_vector, regressions
 from compare import Comparison, serialize
-from drivers import KIT, drivers
+from drivers import KIT, drivers, rust_driver
 from files import file_cases
 from texts import key_cases, policy_cases
 
@@ -101,6 +101,12 @@ def main():
         parser.error("--minutes must be positive and finite")
     if args.replay and (args.minutes is not None or args.seed is not None or args.record):
         parser.error("--replay only takes --vectors")
+    try:
+        # Outside the time limit, because only the first run pays for it.
+        rust_driver()
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"comparison incomplete ({exc})", file=sys.stderr)
+        return 2
     signal.signal(signal.SIGALRM, timeout)
     if not args.replay:
         signal.setitimer(signal.ITIMER_REAL, 58 if not args.minutes else 60 * args.minutes + 8)

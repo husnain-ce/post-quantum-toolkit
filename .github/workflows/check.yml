@@ -190,6 +190,43 @@ jobs:
         working-directory: kit/typescript
         run: bash ../../.github/require-tests.sh package node scripts/check-package.ts bun
 
+  kit-rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust and the crates in Cargo.lock
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal --component clippy,rustfmt
+          rustup default 1.97.1
+          cargo fetch --locked --manifest-path kit/rust/Cargo.toml
+      - name: Format, lint, test and document
+        if: runner.os != 'Windows'
+        run: bash .github/require-tests.sh rust make -C kit rust
+      - name: Lint and test on Windows
+        if: runner.os == 'Windows'
+        working-directory: kit/rust
+        run: |
+          cargo clippy --locked --offline --all-targets -- -D warnings
+          bash ../../.github/require-tests.sh rust cargo test --locked --offline
+      - name: The oldest Rust that the package allows
+        if: runner.os == 'Linux'
+        working-directory: kit/rust
+        run: |
+          rustup toolchain install 1.89.0 --profile minimal
+          bash ../../.github/require-tests.sh rust cargo +1.89.0 test --locked --offline --target-dir target/oldest
+
   kit-exchange:
     defaults:
       run:
@@ -223,13 +260,18 @@ jobs:
           version: '10.16.1'
       - run: pnpm install --frozen-lockfile --ignore-scripts
         working-directory: kit/typescript
+      - name: Rust and the crates in Cargo.lock
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal --component clippy,rustfmt
+          rustup default 1.97.1
+          cargo fetch --locked --manifest-path kit/rust/Cargo.toml
       - run: bash .github/require-tests.sh python python -B kit/interop/exchange/test_make.py -v
         if: runner.os == 'Linux'
       - run: bash .github/require-tests.sh python python -B kit/interop/exchange/test_runtime.py -v
       - name: Each library opens what the others wrote
         if: runner.os == 'Linux'
         run: bash .github/require-tests.sh exchange make -C kit exchange PYTHON=python
-      - name: Exchange files with Go, Python and Node on Windows
+      - name: Exchange files with Go, Python, Node and Rust on Windows
         if: runner.os == 'Windows'
         working-directory: kit
         env:
@@ -243,6 +285,61 @@ jobs:
           go -C go build -o ../hfc.exe ./cmd/hfc
           node typescript/node_modules/typescript/bin/tsc -p typescript/tsconfig.build.json
           bash ../.github/require-tests.sh exchange python -B interop/exchange.py
+
+  # The checks that compare the readers with each other and with public hard
+  # cases. The reader in C needs the OpenSSL 3.5 or later of the machine.
+  kit-evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      NO_COLOR: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary ':all:' 'cryptography==49.0.0' 'ruff==0.6.9' 'mypy==1.19.1'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.11.1'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '10.16.1'
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        working-directory: kit/typescript
+      - name: Rust and the crates in Cargo.lock
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal --component clippy,rustfmt
+          rustup default 1.97.1
+          cargo fetch --locked --manifest-path kit/rust/Cargo.toml
+      - name: Python lint and types
+        run: make -C kit/python lint types PYTHON=python
+      - name: Build the TypeScript command
+        run: make -C kit/typescript build
+      - name: The reader in C on the shared vectors
+        run: bash .github/require-tests.sh reader make -C kit reader PYTHON=python
+      - name: Five readers on generated inputs
+        run: bash .github/require-tests.sh agree make -C kit agree PYTHON=python
+      - name: Five readers on every way a read can end
+        run: bash .github/require-tests.sh model make -C kit model PYTHON=python
+      - name: 3,650 public hard cases for the cryptography underneath
+        run: bash .github/require-tests.sh wycheproof make -C kit wycheproof PYTHON=python
+      - name: Films and examples
+        run: bash .github/require-tests.sh rotated make -C kit film-check examples PYTHON=python
 
   learn:
     runs-on: ubuntu-latest

@@ -200,6 +200,22 @@ func TestRefusals(t *testing.T) {
 	}
 }
 
+// The answer does not depend on the body, so none of it may enter memory.
+func TestUnofferedOperationReadsNothing(t *testing.T) {
+	config := fullConfig(t)
+	config.To, config.Key = nil, nil
+	for _, target := range []string{"/v0/seal?purpose=archive", "/v0/open?purpose=archive"} {
+		body := strings.NewReader("content")
+		r := httptest.NewRequest(http.MethodPost, target, body)
+		r.Header.Set("Content-Type", contentType)
+		w := httptest.NewRecorder()
+		newHandler(config).ServeHTTP(w, r)
+		if w.Code != http.StatusForbidden || body.Len() != len("content") {
+			t.Errorf("%s: %d, %d bytes left", target, w.Code, body.Len())
+		}
+	}
+}
+
 func TestOtherContentTypeIsRefused(t *testing.T) {
 	w := httptest.NewRecorder()
 	r := httptest.NewRequest(http.MethodPost, "/v0/seal?purpose=archive", strings.NewReader("a"))

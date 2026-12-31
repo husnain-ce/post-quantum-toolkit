@@ -1,6 +1,6 @@
 # How this compares with other projects
 
-We read the pages of about 40 related projects on 30 December 2026. This page says what is different here,
+We read the pages of about 40 related projects on 30 and 31 December 2026, and ran three of them. This page says what is different here,
 what is not, and when another project is the better choice. If a line about your project is wrong, please open
 an issue.
 
@@ -31,9 +31,9 @@ this repository.
    [AWS Encryption SDK](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html) can
    bind a purpose to the data and limit the suites, and rage can demand post-quantum keys. We did not find
    all these rules together in one written policy in the projects we read.
-2. **Four readers are compared with a [model](kit/interop/model/README.md).** For each of
+2. **Five readers are compared with a [model](kit/interop/model/README.md).** For each of
    52,428 combinations of facts the test uses one example per suite with a positive size limit.
-   All four readers returned the expected result. The test compares final answers.
+   All five readers returned the expected result. The test compares final answers.
    [Its limits](kit/interop/model/PROOF.md) explain what else could differ. We did not
    find this in the projects we read.
 3. **A census of old keys and a plan.** [`hfc census` and `hfc plan`](kit/docs/census.md) total the files
@@ -51,17 +51,35 @@ this repository.
 These points are **not** special to us: hybrid keys, signatures where both halves must be valid, separate
 programs that read one format, shared test files, and holding back content until all of it is checked.
 
+## What it costs, measured
+
+![Time and memory of our four commands, age, rage and OpenSSL](kit/measure/compare.svg)
+
+Each bar is a new process that encrypts one file for one reader on the same laptop. Ours needs far more
+memory than age and rage for a large file, because it checks the whole file before it returns any of it. age is
+the quickest up to 1 MiB. At 64 MiB our Go command, age and OpenSSL take about the same time to encrypt. Our Python and
+TypeScript commands start slowly. [The page with the method](kit/measure/README.md#next-to-other-programs)
+has every number, opening as well as sealing, and the commands to repeat it.
+
+One difference is a choice and not a mistake on either side. We damaged the last byte of an encrypted 1 MiB
+file. All programs reported the error. age and rage check each piece of 64 KiB and write it out, so the
+pieces before the damage, 983,040 correct bytes, were left in the output file. Ours and OpenSSL left no
+file. age's way is what makes streaming possible. A script that uses it has to look at the exit code.
+
 ## Where others are ahead
 
 - **Review.** OpenPGP.js reports two complete audits, and rPGP reports two audits and a further analysis.
   libsodium has had one too. We have had none.
 - **Use.** age has been public since 2019 and is packaged for many systems. We know of no outside users of ours.
-- **Standards.** RFC 9980 went through the IETF. Our format is a draft. We tested it with the four readers here.
+- **Standards.** RFC 9980 went through the IETF. Our format is a draft. We tested it with the five readers here.
 - **Large files.** age, pqfile and PostQuantum.FileEncryption can stream. We hold the whole file in
   memory. The [format](kit/SPEC.md#9-limits) permits 4 GiB of plaintext. The libraries default to 256 MiB.
 - **Privacy of recipients.** Our files [show the ID of every recipient](kit/docs/threat-model.md). The usual
   age recipient types are designed to reveal less.
-- **Hardware keys and passphrases.** age has both. We have neither.
+- **Hardware keys and passphrases.** age has both. Its plugin for the
+  [Secure Enclave](https://github.com/remko/age-plugin-se) can make post-quantum keys. We have neither.
+- **Proof.** [QUM](https://github.com/vaderyang/qum) checks much of its cryptography in the Lean proof assistant, and
+  lists what is still open. We have tests and a [model](kit/interop/model/README.md) of the reading rules, and no such proof.
 - **Real servers and real results.** The two labs at the top of the second table run nginx and OpenSSL,
   and have published scores for up to eight tools. Our servers are written in Go. We have
   [scored four programs](pqplay/docs/scores.md), one run each, and only testssl.sh and Nmap among them
@@ -83,7 +101,11 @@ the project's own pages and did not see it.
 | [PostQuantum.FileEncryption](https://github.com/systemslibrarian/postquantum-file-encryption) | 1.7.1, August 2026 | C#, and Rust for the web | Hybrid, in an extra package | Hybrid, in a separate file | Frozen format and shared vectors | None, it says so |
 | [pqfile](https://github.com/dangel34/PQ-File-Encryption) | 4.5.0, December 2026 | Rust, with bindings | Hybrid or ML-KEM alone | ML-DSA-65 or SLH-DSA | Byte description and stored test files | Not found |
 | [pqc-seal](https://github.com/tengla/pqc-seal) | No release, December 2026 | Go, also called from Node.js and C | Hybrid or ML-KEM alone | ML-DSA | Short description in its README | None, it says so |
-| **hybrid-file-crypto** | 0.1, draft format | Go, Python, TypeScript, and a reader in C | Hybrid or ML-KEM alone | Hybrid or ML-DSA alone. Both halves must be valid | [Draft specification](kit/SPEC.md) and [531 cases](kit/vectors/README.md) | **None** |
+| [QUM](https://github.com/vaderyang/qum) | 0.10.1, December 2026 | Rust | Hybrid or ML-KEM-1024 alone | ML-DSA, SLH-DSA or both together | Written format and proofs in Lean | Not found |
+| [Postlock](https://github.com/TapHash/postlock) | 1.0.2, December 2026 | Go, and JavaScript in the browser | Two layers: ML-KEM-1024 outside, hybrid inside | Not found | Written format, tested between both programs | None, it says so |
+| [openssl_encrypt](https://github.com/jahlives/openssl_encrypt) | 1.4.10, December 2026 | Python | Hybrid with ML-KEM | ML-DSA-65, in a separate file | Not confirmed | Not found |
+| [OpenSSL](https://github.com/openssl/openssl) `cms` | 4.1.1, December 2026 | C | ML-KEM alone, with a certificate | ML-DSA, as a separate step | IETF standard, [RFC 9936](https://www.rfc-editor.org/rfc/rfc9936.html) | Not confirmed |
+| **hybrid-file-crypto** | 0.1, draft format | Go, Python, TypeScript, Rust, and a reader in C | Hybrid or ML-KEM alone | Hybrid or ML-DSA alone. Both halves must be valid | [Draft specification](kit/SPEC.md) and [531 cases](kit/vectors/README.md) | **None** |
 
 [libsodium](https://github.com/jedisct1/libsodium), [CIRCL](https://github.com/cloudflare/circl),
 [liboqs](https://github.com/open-quantum-safe/liboqs) and
@@ -108,6 +130,6 @@ repositories, and [Zonemaster](https://github.com/zonemaster/zonemaster) has tes
 
 ## Date and sources
 
-All pages were read on 30 December 2026: the repositories, release notes and papers linked above, and the
-[age release notes](https://github.com/FiloSottile/age/releases/tag/v1.4.0). We did not install or run
-the other projects. "We did not find" describes our reading and is not a proof that it does not exist.
+The pages were read on 30 and 31 December 2026: the repositories, release notes and papers linked above, and the
+[age release notes](https://github.com/FiloSottile/age/releases/tag/v1.4.0). We ran age 1.4.0,
+rage 0.13.0 and OpenSSL 4.1.1 for the measurements, and none of the other projects for encrypting files. "We did not find" describes our reading and is not a proof that it does not exist.

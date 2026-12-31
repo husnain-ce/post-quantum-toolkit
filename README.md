@@ -7,13 +7,20 @@ post-quantum cryptography.
 
 | | What it does |
 | --- | --- |
-| **[hybrid-file-crypto](kit/README.md)** | Encrypts and signs files with ML-KEM, X25519, ML-DSA and Ed25519. A library and a command for Go, Python and TypeScript. A file written by one opens in the others |
+| **[hybrid-file-crypto](kit/README.md)** | Encrypts and signs files with ML-KEM, X25519, ML-DSA and Ed25519. A library and a command for Go, Python, TypeScript and Rust. A file written by one opens in the others |
 | **[pqplay](pqplay/README.md)** | Runs 147 scenarios on local TLS, SMTP, SSH and DNS servers with known answers. It shows whether the answers of a scanner such as testssl.sh or Nmap are right, wrong or missing, or claim more than anybody outside can know |
 
 Version 0.1. The file format is a draft that only its authors have reviewed, and both tools are
 tested on [Linux, macOS and Windows](kit/docs/systems.md). If you only want to send somebody an encrypted file, use
 [age](https://github.com/FiloSottile/age). [How this compares with other projects](COMPARISON.md)
 says what is different here and where others are ahead.
+
+| You are | Start with |
+| --- | --- |
+| A developer | [Encrypt a file](#encrypt-a-file) in one minute, then the library for [Go](kit/go/README.md), [Python](kit/python/README.md), [TypeScript](kit/typescript/README.md) or [Rust](kit/rust/README.md) |
+| A CISO or a security team | [For security teams](docs/security-teams.md): what it protects, what it does not, and what to do about a lost or stolen key |
+| A CTO or an architect | [Should we use this?](docs/decision.md) The decision, the risks and a pilot of one week |
+| A cryptographer | [What to look at first](kit/docs/reviewers.md) |
 
 ## Encrypt a file
 
@@ -23,8 +30,7 @@ The red cord stands for X25519, the blue one for ML-KEM-768. This is part of a
 [film of 55 seconds](kit/docs/video/tied-twice.mp4), and [this page](kit/docs/video/README.md) says what
 the picture simplifies. For the algorithms, watch
 [Inside one file](kit/docs/inside/inside-one-file.mp4) or read the
-[guide](kit/docs/algorithms/README.md). The [technical simulation](kit/docs/boards/README.md) has the
-exact steps and sizes.
+[guide](kit/docs/algorithms/README.md).
 
 Start at the repository root. Use Go 1.27 or later and a POSIX shell
 with `mktemp` and `cmp`. This example builds the local command,
@@ -54,9 +60,31 @@ The example prints the name of its folder. The encrypted file there has no signa
 To open it later, save `report.hfc`, `team.key` and `policy.txt` outside
 that temporary folder. Keep `team.key` private.
 
-The same commands exist for [Python](kit/python/README.md) and
-[TypeScript](kit/typescript/README.md), each language has a library, and
+The same commands exist for [Python](kit/python/README.md),
+[TypeScript](kit/typescript/README.md) and [Rust](kit/rust/README.md), each language has a library, and
 [three worked examples](kit/examples/README.md) show it in use.
+
+## How it works
+
+![One file step by step. A random file key is wrapped with ML-KEM-768 and X25519, the header is tagged, each piece of 64 KiB is encrypted, and two signatures cover the whole file](kit/docs/boards/simulation.gif)
+
+The simulation shows the real order of the steps and the real sizes. There is a
+[page you can step through](kit/docs/boards/README.md) as well.
+
+![A hand-drawn board of the architecture. Four libraries with the same layers stand on published cryptography, one written format joins them, and five readers check each other](kit/docs/boards/architecture.png)
+
+Every library has the same layers and may call the cryptography in one place only. The
+[architecture page](kit/docs/architecture.md) explains the reasons, and the drawing opens in
+[Excalidraw](kit/docs/boards/architecture.excalidraw).
+
+## Speed and memory next to others
+
+![Time and memory of our four commands, age, rage and OpenSSL](kit/measure/compare.svg)
+
+For a large file our Go and Rust commands take about as long as age, and far more memory, because they
+return nothing until the whole file is checked. For a small file age is quicker, and Python and
+TypeScript start slowly. [All numbers and the commands to repeat them](kit/measure/README.md#next-to-other-programs)
+are there, and [the comparison](COMPARISON.md) covers more than speed.
 
 ## Test a scanner
 
@@ -109,7 +137,7 @@ Using these standards means making choices about keys, file formats and
 policies. Checking which systems already use them takes a different kind of
 work. A scanner can miss a setting or report one a client cannot observe.
 
-`hybrid-file-crypto` makes the choices once, in a written format that three
+`hybrid-file-crypto` makes the choices once, in a written format that four
 separate libraries must agree on. `pqplay` starts servers whose settings are
 known, runs a scanner against them and marks its answers.
 
@@ -121,9 +149,10 @@ flowchart LR
       go["Go"]
       py["Python"]
       ts["TypeScript"]
-      spec --> go & py & ts
+      rs["Rust"]
+      spec --> go & py & ts & rs
       vectors["Shared test vectors<br/>and an exchange test"]
-      go & py & ts --> vectors
+      go & py & ts & rs --> vectors
     end
     subgraph play["pqplay"]
       servers["Servers with<br/>known behaviour"]
@@ -156,7 +185,7 @@ If you can review cryptographic designs, [start here](kit/docs/reviewers.md).
 
 ## Programs without Go
 
-There is no release to download yet. The [release builder](release/README.md) makes both
+There is no release to download yet. [The changes](CHANGELOG.md) say what is new. The [release builder](release/README.md) makes both
 programs for Linux, macOS, Windows and Solaris. Two separate builds on one Mac gave the same bytes, and
 the page says how to check a download and how to build it again.
 

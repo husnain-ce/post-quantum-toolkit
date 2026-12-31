@@ -15,12 +15,34 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parents[1]
-WRITERS = ("go", "python", "typescript")
+WRITERS = ("go", "python", "typescript", "rust")
 
 
 def program(name):
-    """The program on the PATH, unless GO or NODE names another one."""
+    """The program on the PATH, unless GO, NODE or CARGO names another one."""
     return os.environ.get(name.upper(), name)
+
+
+def rust_driver():
+    """The first build compiles all packages and can take a minute."""
+    rust = KIT / "rust"
+    subprocess.run(
+        [
+            program("cargo"),
+            "build",
+            "--quiet",
+            "--release",
+            "--locked",
+            "--offline",
+            "--target-dir",
+            rust / "target",
+            "--example",
+            "agree-driver",
+        ],
+        cwd=rust,
+        check=True,
+    )
+    return rust / "target/release/examples/agree-driver"
 
 
 def build(folder):
@@ -69,6 +91,7 @@ def build(folder):
             "--disable-warning=ExperimentalWarning",
             HERE / "driver.mts",
         ],
+        "rust": [rust_driver()],
         "c": [c],
     }
 

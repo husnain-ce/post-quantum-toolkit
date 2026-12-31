@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from statistics import median
 
+import compare_picture
 from model import LANGUAGES, MIB, SUITES, WIDTHS, file_size
 
 KIT = Path(__file__).resolve().parents[1]
@@ -62,7 +63,7 @@ class Counts(unittest.TestCase):
         self.assertEqual(len(errors), 126)
         self.assertEqual(sum(not second for _, second, _ in errors), 16)
         self.assertEqual(sum(bool(second) for _, second, _ in errors), 110)
-        self.assertEqual(len(load("vectors/command-cases.json")), 24)
+        self.assertEqual(len(load("vectors/command-cases.json")), 29)
         self.assertEqual(len(list(KIT.glob("examples/*/README.md"))), 3)
 
     def test_bounds(self):
@@ -74,7 +75,13 @@ class Counts(unittest.TestCase):
         self.assertEqual(131072 + 28, 131100)
         self.assertEqual(131072 + 65536 * (65536 + 28), 4296933376)
         rows = 12 + 3 * 2 * 8 * 7 * 13 * 2 * 2 * 3
-        self.assertEqual((rows, rows * len(SUITES) * 4), (52428, 629136))
+        self.assertEqual((rows, rows * len(SUITES) * 5), (52428, 786420))
+
+    def test_comparison(self):
+        data = load("measure/compare.json")
+        self.assertIn("hfc, Rust", data["programs"])
+        self.assertIn(compare_picture.table(data), (KIT / "measure/README.md").read_text())
+        self.assertEqual(compare_picture.draw(data), (KIT / "measure/compare.svg").read_text())
 
     def test_film(self):
         run = load("docs/film/run.json")

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Every reader answers to the case, including when all four agree. Keep one
+"""Every reader answers to the case, including when all five agree. Keep one
 small witness per disagreement and stream all occurrences. For n cases and
 d distinct disagreements this takes O(n) comparisons and O(d) stored cases.
 """
@@ -16,7 +16,7 @@ from reduce_case import reduce_case
 
 def mismatch(case, answers):
     if set(answers) != {*WRITERS, "c"}:
-        raise RuntimeError("expected four reader results")
+        raise RuntimeError("expected five reader results")
     return {name: got for name, got in answers.items() if got != case.want}
 
 

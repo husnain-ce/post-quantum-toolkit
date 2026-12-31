@@ -133,9 +133,9 @@ public vectors. The search for examples is limited to the generated cover.
 ## Explicit zero in section 9
 
 Section 9 specifies the API conventions. Go reserves zero for the
-default. Python, TypeScript and C enforce zero bytes. [The witness](zero.json)
+default. Python, TypeScript, Rust and C enforce zero bytes. [The witness](zero.json)
 uses the literal-limit reading and the public vector key `s1-alice`.
-All four open the same bytes at limit 1. The separate zero check prints
+All five open the same bytes at limit 1. The separate zero check prints
 and checks the required result for each API.
 
 This is the shortest valid file that separates those readings. One byte

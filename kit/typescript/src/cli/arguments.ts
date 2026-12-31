@@ -70,7 +70,9 @@ function split(argv: readonly string[], names: readonly string[], flags: readonl
   try {
     return parseArgs({ args: [...argv], options, allowPositionals: true, strict: true, tokens: true });
   } catch (error) {
-    throw new UsageError(error instanceof Error ? error.message : "The options are not valid.");
+    // Node adds advice about "--" that does not fit this command.
+    const [first] = error instanceof Error ? error.message.split(". ") : ["The options are not valid"];
+    throw new UsageError(`${first}.`);
   }
 }
 

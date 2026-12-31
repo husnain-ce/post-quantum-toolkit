@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Check the Make recipes without building any of the four programs."""
+"""Check the Make recipes without building any of the programs."""
 
 import os
 import shutil
@@ -95,6 +95,7 @@ class Recipes(unittest.TestCase):
         stub = self.root / "interop/exchange.py"
         stub.write_text(
             "import os, pathlib, shlex\n"
+            "assert os.environ['CARGO'] == 'my cargo'\n"
             "node, flag, script = shlex.split(os.environ['HFC_TS'])\n"
             "assert pathlib.Path(node).samefile('my node')\n"
             "assert pathlib.Path('python-checked').exists() and pathlib.Path('node-checked').exists()\n"
@@ -102,7 +103,7 @@ class Recipes(unittest.TestCase):
             encoding="ascii",
         )
         shutil.copy(stub, self.root / "interop/command_edges.py")
-        result = self.make("exchange", f"NODE={node}")
+        result = self.make("exchange", f"NODE={node}", "CARGO=my cargo")
         self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_comparisons_keep_node_and_library_paths(self):
@@ -117,6 +118,7 @@ class Recipes(unittest.TestCase):
         (self.root / "interop/agree/agree.py").write_text(
             "import os, pathlib\n"
             "assert pathlib.Path(os.environ['NODE']).samefile('../../my node')\n"
+            "assert os.environ['CARGO'] == 'my cargo'\n"
             "assert os.environ['OPENSSL'] == '/my ssl'\n"
             "assert os.environ['OPENSSL_LIBDIR'] == '/my ssl/lib/64'\n",
             encoding="ascii",
@@ -129,6 +131,7 @@ class Recipes(unittest.TestCase):
             result = self.make(
                 target,
                 "NODE=./my node",
+                "CARGO=my cargo",
                 "OPENSSL=/my ssl",
                 "OPENSSL_LIBDIR=/my ssl/lib/64",
             )

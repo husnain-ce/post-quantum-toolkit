@@ -19,8 +19,8 @@ failed attempts. No answer was wrong, an overclaim or an abstention.
 
 ## Quick start
 
-You need Git or a copy of this folder, and Go 1.27 or newer. It has been
-tested with Go 1.27.5 on macOS. Windows has not been tried. Run these commands
+You need Git or a copy of this folder, and Go 1.27 or newer. The tests run with
+Go 1.27.5 on Linux, macOS, Windows, Solaris 11.4 and OmniOS. Run these commands
 in the `pqplay/` folder of the toolkit, beside the `go.mod` whose module
 name ends in `/pqplay`.
 

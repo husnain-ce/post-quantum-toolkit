@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-# Four readers, one answer
+# Five readers, one answer
 
 Draft format. Reviewed by its authors only, not by an outside cryptographer.
 
-This local test compares Go, Python, TypeScript and the C reader against the
+This local test compares Go, Python, TypeScript, Rust and the C reader against the
 [specification](../../SPEC.md). See the [architecture](../../docs/architecture.md)
 and [vector format](../../vectors/README.md). Use only public test fixtures.
 Case output can contain complete key texts.
@@ -11,11 +11,12 @@ Case output can contain complete key texts.
 ## Run
 
 On macOS we used Python 3.12 with `cryptography>=49`, Go 1.27.5, Node
-24.11.1 and a C11 compiler. The C driver built and ran with OpenSSL 3.6.4
+24.11.1, Rust 1.97.1 and a C11 compiler. The C driver built and ran with OpenSSL 3.6.4
 and 4.1.1. The generator uses the Python standard library. The Python
-driver imports the local kit without installing it. Set `GO`, `NODE`, `CC` or
-`OPENSSL` to override the tools or OpenSSL prefix. The drivers use a temporary
-directory here and communicate over pipes. They open no listening sockets.
+driver imports the local kit without installing it. Set `GO`, `NODE`, `CARGO`, `CC` or
+`OPENSSL` to override the tools or OpenSSL prefix. Cargo builds the Rust driver in `kit/rust/target`,
+offline, from packages already in its cache. The other drivers use a temporary
+directory here. All communicate over pipes. They open no listening sockets.
 
 From this directory, set `HFC_VECTORS` to the public vectors file if it differs
 from `../../vectors/vectors.json`. Use the same file for generation and replay.
@@ -32,7 +33,7 @@ python3.12 -B -m unittest -v
 ```
 
 By default the test attempts one pass with a 58-second timer that includes
-compilation. Use `--minutes 5` for repeated passes. Leave out `--seed` to draw
+compilation, except the first build of the Rust packages. Use `--minutes 5` for repeated passes. Leave out `--seed` to draw
 one. The seed printed on stderr reproduces the choices of keys, texts,
 plaintexts, calls and edits. Timed runs may finish at different points.
 
@@ -59,19 +60,19 @@ We fixed the two rules below. The count includes three cases with a zero limit.
 | Section 7, step 0: no trusted keys where the policy says `signed=no` | The Go library opened the file, or gave another error first |
 | Section 3.2, rule 3: one spelling for each X25519 key | The Go, Python and TypeScript libraries opened a file with a second spelling. The C reader refused it |
 
-The other three cases used a limit of zero. It means the default in Go and
+There was no Rust library yet. The other three cases used a limit of zero. It means the default in Go and
 no content at all elsewhere, so the generator no longer uses it.
 
 ## What decides a case
 
-The three writers each seal signed and unsigned files in all three suites.
+The four writers each seal signed and unsigned files in all three suites.
 The test knows the original plaintext length and SHA-256 digest. It derives
 field positions from the writer arguments and §2 and §5. Each edit has a ruling
 from the first applicable step of §7. Key checks also compare the kind, suite,
 ID and public half against the fixture. Agreement among readers cannot change
 a ruling.
 
-All four readers could mistake the current write suite for the only suite
+All five readers could mistake the current write suite for the only suite
 still readable. For every writer, suite and signing mode we keep a version
 3 file fixed and change the caller's policy. Version 4 changes the write
 suite. The file still opens at and above the minimum version until the
@@ -101,7 +102,7 @@ one byte. The test passes a 4 GiB limit without allocating a 4 GiB file.
 `test_readers.Readers.test_one_wrong_driver_is_found_and_reduced` substitutes
 a Python driver that gives one wrong answer in a batch of three. The test
 requires exit status 1 from the comparison, the right driver and rule, and
-a two-space witness that all four ordinary drivers reject.
+a two-space witness that all five ordinary drivers reject.
 
 Licensed under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT).
 

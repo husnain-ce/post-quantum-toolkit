@@ -4,9 +4,10 @@
 
   python3 interop/exchange.py        from the folder kit/
 
-Uses the three command lines, so it also checks that they behave alike. The
-programs can be named with HFC_GO, HFC_PYTHON and HFC_TS, each a command with
-its arguments. Everything happens in a temporary folder.
+Uses the four command lines, so it also checks that they behave alike. The
+programs can be named with HFC_GO, HFC_PYTHON, HFC_TS and HFC_RUST, each a
+command with its arguments. Without HFC_RUST, cargo builds the command in
+rust/target. Everything else happens in a temporary folder.
 """
 import itertools
 import os
@@ -22,7 +23,22 @@ SUITES = ("hybrid-x25519", "hybrid-p384", "pure-1024")
 SIZES = (0, 1, 65536, 200_000)
 
 
-def programs(folder):
+def cargo(*args, **options):
+    """Runs cargo on the Rust library, without a network."""
+    program = os.environ.get("CARGO", "cargo")
+    where = ["--manifest-path", KIT / "rust/Cargo.toml", "--target-dir", KIT / "rust/target"]
+    return subprocess.run([program, *args, "--locked", "--offline", *where], check=True, **options)
+
+
+def rust_command():
+    """Builds the command with optimization and returns its path."""
+    cargo("build", "--release", "--quiet", "--bin", "hfc")
+    return KIT / "rust/target/release" / ("hfc.exe" if os.name == "nt" else "hfc")
+
+
+def programs(folder, rust=False):
+    """The commands by language. The recorded runs in docs/ show three of them,
+    so Rust comes only when the caller asks for it."""
     tools = {}
     go = os.environ.get("HFC_GO")
     if not go:
@@ -31,6 +47,9 @@ def programs(folder):
     tools["go"] = shlex.split(go) if "HFC_GO" in os.environ else [go]
     tools["python"] = shlex.split(os.environ.get("HFC_PYTHON", f"{shlex.quote(sys.executable)} -m hybrid_file_crypto"))
     tools["typescript"] = shlex.split(os.environ.get("HFC_TS", f"node {shlex.quote(str(KIT / 'typescript/dist/cli.js'))}"))
+    if rust:
+        named = os.environ.get("HFC_RUST")
+        tools["rust"] = shlex.split(named) if named else [str(rust_command())]
     return tools
 
 
@@ -80,7 +99,7 @@ def main():
     failed = 0
     with tempfile.TemporaryDirectory(prefix="hfc-") as tmp:
         folder = pathlib.Path(tmp)
-        tools = programs(folder)
+        tools = programs(folder, rust=True)
         cases = list(itertools.product(tools, tools, SUITES, (False, True)))
         with ThreadPoolExecutor(6) as pool:
             jobs = {pool.submit(exchange, tools, folder, *case): case for case in cases}

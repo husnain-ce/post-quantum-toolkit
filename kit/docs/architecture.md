@@ -1,6 +1,6 @@
 # Architecture
 
-Go, Python and TypeScript implement the same format. Each library runs
+Go, Python, TypeScript and Rust implement the same format. Each library runs
 inside your program as one package with separate modules. Other software
 can use the optional [local service](service.md).
 
@@ -70,20 +70,20 @@ it, or when your language has no library here. See [the service](service.md).
 The library calls work without the service. They take keys, policies and
 data in memory. The commands handle files and the service handles HTTP.
 
-## Why three libraries and one text
+## Why four libraries and one text
 
 The [specification](../SPEC.md) is the contract. Separate implementations
 can still share dependencies. For example, Python and the C reader use
 OpenSSL. We compare results in four ways.
 
 - The libraries and the C reader run the [test vectors](../vectors/README.md).
-- The [exchange test](../interop/exchange.py) uses the three library commands
+- The [exchange test](../interop/exchange.py) uses the four library commands
   to write and open files in every suite, signed and unsigned.
-- [Agree](../interop/agree/README.md) compares four readers with expected
+- [Agree](../interop/agree/README.md) compares five readers with expected
   results for generated inputs. It can catch a shared mistake if the
   expected result is right and the test covers the case.
 - The [model](../interop/model/README.md) groups inputs by which checks
-  pass. It compares the four readers' final answers on one example per row
+  pass. It compares the five readers' final answers on one example per row
   and suite with positive limits. A separate check covers a zero limit.
 
 The [C reader](../interop/reader-c/README.md) reports a length and digest.

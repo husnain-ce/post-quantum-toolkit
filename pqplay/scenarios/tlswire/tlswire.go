@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 // Package tlswire holds TLS servers where the details of a handshake
 // matter to the answer a client gets.
 package tlswire

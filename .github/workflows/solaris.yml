@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+name: Solaris and illumos
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# GitHub has no machines with these systems. The action starts a virtual machine
+# inside a Linux job. The action is pinned. The disk image that it fetches is
+# built by the same authors and is not, so this job gets no secrets and its
+# result is evidence for the tests only.
+jobs:
+  go:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: solaris
+            sha256: 23819e5fe8916ba9708985708a89f28fe9187e22af4cb9c4fe1687e3bda64598
+          - system: illumos
+            sha256: 6e8eec1971af0563e7e38d1b919dde002fbecb730ea95eb021f41b54cde3ed26
+    name: go (${{ matrix.system }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch Go for ${{ matrix.system }} and check it
+        env:
+          SYSTEM: ${{ matrix.system }}
+          SHA256: ${{ matrix.sha256 }}
+        run: |
+          curl --fail --silent --show-error --location -o go.tar.gz "https://go.dev/dl/go1.27.5.$SYSTEM-amd64.tar.gz"
+          echo "$SHA256  go.tar.gz" | sha256sum --check
+          mkdir .toolchain
+          tar -xzf go.tar.gz -C .toolchain
+          rm go.tar.gz
+          # The machine has no need to fetch modules.
+          (cd pqplay && go mod vendor)
+          cp .github/solaris-tests.sh .toolchain/
+      - name: Test on Oracle Solaris 11.4
+        if: matrix.system == 'solaris'
+        uses: vmactions/solaris-vm@0789af046d9216799cc19b0e364ca8a2271ed532 # v1.4.3
+        with:
+          release: '11.4'
+          copyback: false
+          run: sh .toolchain/solaris-tests.sh
+      - name: Test on OmniOS, an illumos system
+        if: matrix.system == 'illumos'
+        uses: vmactions/omnios-vm@1995d6b3842e005f2cfde74b9c49d44139fc21cb # v1.3.9
+        with:
+          release: r151054
+          copyback: false
+          run: sh .toolchain/solaris-tests.sh

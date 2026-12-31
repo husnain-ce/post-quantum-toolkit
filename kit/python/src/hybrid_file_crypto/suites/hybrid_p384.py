@@ -34,7 +34,7 @@ class _Exchange:
     def new_seed(self) -> bytes:
         while True:
             seed = random_bytes(32)
-            # About one seed in 2^190 gives a P-384 number out of range.
+            # About one seed in 2^194 gives a P-384 number out of range.
             if p384.is_private_number(_expand(seed)[64:]):
                 return seed
 

@@ -9,7 +9,6 @@ import os
 import stat
 import subprocess
 import sys
-import tempfile
 from pathlib import Path, PureWindowsPath
 from unittest import mock
 
@@ -19,53 +18,10 @@ from cryptography.hazmat.primitives.asymmetric import mlkem
 import hybrid_file_crypto as hfc
 from hybrid_file_crypto import cli, output
 
-from .support import SUITES, KitTestCase
+from .support import SUITES, CommandTestCase
 
 
-class CommandLine(KitTestCase):
-    def setUp(self) -> None:
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.folder = Path(folder.name)
-        self.printed = ""
-
-    def path(self, name: str) -> str:
-        return str(self.folder / name)
-
-    def run_command(self, *arguments: str) -> int:
-        text = io.StringIO()
-        with contextlib.redirect_stdout(text), contextlib.redirect_stderr(text):
-            try:
-                code = cli.main(arguments)
-            except SystemExit as stop:
-                code = int(stop.code or 0)
-        self.printed = text.getvalue()
-        return code
-
-    def succeed(self, *arguments: str) -> None:
-        self.assertEqual(self.run_command(*arguments), 0, self.printed)
-
-    def prepare(self, suite: str, signed: bool = True) -> None:
-        self.succeed("keygen", "encryption", "--suite", suite, "--out", self.path("bob"))
-        self.succeed("keygen", "signing", "--suite", suite, "--out", self.path("ann"))
-        options = ["--purpose", "archive", "--suite", suite, "--out", self.path("policy")]
-        self.succeed("policy", *options, *(["--signed"] if signed else []))
-        (self.folder / "plain").write_bytes(b"hello\r\n\0")
-
-    def seal(self, out: str = "sealed", *more: str) -> list[str]:
-        return [
-            "seal", "--policy", self.path("policy"), "--purpose", "archive",
-            "--to", self.path("bob.pub"), "--in", self.path("plain"), "--out", self.path(out),
-            *more,
-        ]  # fmt: skip
-
-    def open(self, out: str = "opened", *more: str) -> list[str]:
-        return [
-            "open", "--policy", self.path("policy"), "--purpose", "archive",
-            "--key", self.path("bob"), "--in", self.path("sealed"), "--out", self.path(out),
-            *more,
-        ]  # fmt: skip
-
+class CommandLine(CommandTestCase):
     def test_every_suite(self) -> None:
         for suite in SUITES:
             with self.subTest(suite=suite):

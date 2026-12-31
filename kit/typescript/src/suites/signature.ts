@@ -23,7 +23,7 @@ export interface SignatureScheme {
 const ML_DSA_SEED_LENGTH = 32;
 
 /** Pure ML-DSA of FIPS 204, with the runtime's own randomness. */
-function mlDsa(name: MlDsaName) {
+export function mlDsa(name: MlDsaName) {
   const importSeed = (subtle: PostQuantumSubtle, seed: Uint8Array) =>
     subtle.importKey("raw-seed", new Uint8Array(seed), name, false, ["sign"]);
   return {

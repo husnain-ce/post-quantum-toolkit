@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 344" width="900" height="344" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, sans-serif">
+<title id="t">Post-quantum file encryption: time and memory of seven programs</title>
+<desc id="d">hfc, Go: Encrypt 1 MiB 12 milliseconds, Encrypt 64 MiB 69 milliseconds, Memory for 64 MiB 234 MiB at the peak; age: Encrypt 1 MiB 6.5 milliseconds, Encrypt 64 MiB 71 milliseconds, Memory for 64 MiB 9.7 MiB at the peak; OpenSSL cms: Encrypt 1 MiB 7.0 milliseconds, Encrypt 64 MiB 75 milliseconds, Memory for 64 MiB 373 MiB at the peak; hfc, Rust: Encrypt 1 MiB 9.3 milliseconds, Encrypt 64 MiB 79 milliseconds, Memory for 64 MiB 130 MiB at the peak; hfc, Python: Encrypt 1 MiB 67 milliseconds, Encrypt 64 MiB 105 milliseconds, Memory for 64 MiB 159 MiB at the peak; rage: Encrypt 1 MiB 9.3 milliseconds, Encrypt 64 MiB 110 milliseconds, Memory for 64 MiB 8.6 MiB at the peak; hfc, TypeScript: Encrypt 1 MiB 45 milliseconds, Encrypt 64 MiB 148 milliseconds, Memory for 64 MiB 328 MiB at the peak</desc>
+<rect width="900" height="344" fill="#fbfaf7"/>
+<text x="24" y="36" font-size="18" fill="#1d1b17" text-anchor="start" font-weight="600">What post-quantum file encryption costs, one process per file</text>
+<rect x="24" y="52" width="11" height="11" rx="2" fill="#1864ab"/>
+<text x="40" y="62" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">this project</text>
+<rect x="130" y="52" width="11" height="11" rx="2" fill="#8a877e"/>
+<text x="146" y="62" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">others</text>
+<text x="876" y="62" font-size="13" fill="#5f5b52" text-anchor="end" font-weight="400">Shorter is better. Each panel has its own scale.</text>
+<text x="174" y="96" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="600">Encrypt 1 MiB</text>
+<text x="174" y="112" font-size="12" fill="#5f5b52" text-anchor="start" font-weight="400">milliseconds</text>
+<line x1="174" x2="174" y1="122" y2="294" stroke="#d9d6cd"/>
+<path d="M174 126h26.8q4 0 4 4v8q0 4 -4 4H174z" fill="#1864ab"/>
+<text x="210.813" y="138.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">12</text>
+<text x="24" y="138.5" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">hfc, Go</text>
+<path d="M174 150h12.9q4 0 4 4v8q0 4 -4 4H174z" fill="#8a877e"/>
+<text x="196.903" y="162.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">6.5</text>
+<text x="24" y="162.5" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">age</text>
+<path d="M174 174h14.1q4 0 4 4v8q0 4 -4 4H174z" fill="#8a877e"/>
+<text x="198.09" y="186.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">7.0</text>
+<text x="24" y="186.5" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">OpenSSL cms</text>
+<path d="M174 198h20.0q4 0 4 4v8q0 4 -4 4H174z" fill="#1864ab"/>
+<text x="203.974" y="210.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">9.3</text>
+<text x="24" y="210.5" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">hfc, Rust</text>
+<path d="M174 222h168.0q4 0 4 4v8q0 4 -4 4H174z" fill="#1864ab"/>
+<text x="352" y="234.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">67</text>
+<text x="24" y="234.5" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">hfc, Python</text>
+<path d="M174 246h20.1q4 0 4 4v8q0 4 -4 4H174z" fill="#8a877e"/>
+<text x="204.129" y="258.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">9.3</text>
+<text x="24" y="258.5" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">rage</text>
+<path d="M174 270h113.2q4 0 4 4v8q0 4 -4 4H174z" fill="#1864ab"/>
+<text x="297.239" y="282.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">45</text>
+<text x="24" y="282.5" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="400">hfc, TypeScript</text>
+<text x="408" y="96" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="600">Encrypt 64 MiB</text>
+<text x="408" y="112" font-size="12" fill="#5f5b52" text-anchor="start" font-weight="400">milliseconds</text>
+<line x1="408" x2="408" y1="122" y2="294" stroke="#d9d6cd"/>
+<path d="M408 126h76.8q4 0 4 4v8q0 4 -4 4H408z" fill="#1864ab"/>
+<text x="494.83" y="138.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">69</text>
+<path d="M408 150h79.0q4 0 4 4v8q0 4 -4 4H408z" fill="#8a877e"/>
+<text x="497.01" y="162.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">71</text>
+<path d="M408 174h83.8q4 0 4 4v8q0 4 -4 4H408z" fill="#8a877e"/>
+<text x="501.848" y="186.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">75</text>
+<path d="M408 198h87.7q4 0 4 4v8q0 4 -4 4H408z" fill="#1864ab"/>
+<text x="505.683" y="210.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">79</text>
+<path d="M408 222h118.6q4 0 4 4v8q0 4 -4 4H408z" fill="#1864ab"/>
+<text x="536.632" y="234.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">105</text>
+<path d="M408 246h124.7q4 0 4 4v8q0 4 -4 4H408z" fill="#8a877e"/>
+<text x="542.741" y="258.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">110</text>
+<path d="M408 270h168.0q4 0 4 4v8q0 4 -4 4H408z" fill="#1864ab"/>
+<text x="586" y="282.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">148</text>
+<text x="642" y="96" font-size="13" fill="#1d1b17" text-anchor="start" font-weight="600">Memory for 64 MiB</text>
+<text x="642" y="112" font-size="12" fill="#5f5b52" text-anchor="start" font-weight="400">MiB at the peak</text>
+<line x1="642" x2="642" y1="122" y2="294" stroke="#d9d6cd"/>
+<path d="M642 126h103.7q4 0 4 4v8q0 4 -4 4H642z" fill="#1864ab"/>
+<text x="755.696" y="138.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">234</text>
+<path d="M642 150h2.2q2.23407 0 2.23407 2.23407v11.5319q0 2.23407 -2.23407 2.23407H642z" fill="#8a877e"/>
+<text x="652.468" y="162.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">9.7</text>
+<path d="M642 174h168.0q4 0 4 4v8q0 4 -4 4H642z" fill="#8a877e"/>
+<text x="820" y="186.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">373</text>
+<path d="M642 198h56.0q4 0 4 4v8q0 4 -4 4H642z" fill="#1864ab"/>
+<text x="708.02" y="210.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">130</text>
+<path d="M642 222h69.2q4 0 4 4v8q0 4 -4 4H642z" fill="#1864ab"/>
+<text x="721.194" y="234.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">159</text>
+<path d="M642 246h2.0q1.98072 0 1.98072 1.98072v12.0386q0 1.98072 -1.98072 1.98072H642z" fill="#8a877e"/>
+<text x="651.961" y="258.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">8.6</text>
+<path d="M642 270h147.3q4 0 4 4v8q0 4 -4 4H642z" fill="#1864ab"/>
+<text x="799.272" y="282.5" font-size="12" fill="#1d1b17" text-anchor="start" font-weight="400">328</text>
+<text x="24" y="328" font-size="12" fill="#5f5b52" text-anchor="start" font-weight="400">Middle of 11 runs. Apple M4 Pro, 24 GB, macOS.</text>
+</svg>

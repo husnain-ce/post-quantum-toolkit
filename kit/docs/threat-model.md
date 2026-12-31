@@ -29,7 +29,8 @@ the right source.
 - **Where keys live.** A secret key file is protected by file permissions and
   nothing else. On POSIX the commands warn when other users can read or change it. Encrypt the disk, or keep the key behind the local service.
 - **Where public keys come from.** Encrypting to a key that an attacker gave you
-  protects nothing. Compare the key ID over another channel.
+  protects nothing. Both sides run `hfc id FILE` and compare the answer over
+  another channel, such as a phone call.
 - **Replay and order.** The same file may pass again while the policy and
   trusted keys still allow it. Check a name or sequence number in the content.
 - **Policy updates.** The library checks the policy you give it. It does not

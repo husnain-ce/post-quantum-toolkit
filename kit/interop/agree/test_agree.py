@@ -107,7 +107,7 @@ class Generator(unittest.TestCase):
             seen.setdefault(group, {})[change] = c
             self.assertTrue(valid_policy(c.request["policy"]))
             self.assertEqual(c, from_vector(c.section, json.loads(serialize(c))))
-        self.assertEqual(len(seen), 18)
+        self.assertEqual(len(seen), len(WRITERS) * 3 * 2)
         for group, cases in seen.items():
             base = cases["current"]
             for which in ("floor", "inside", "retired", "raised", "other-purpose"):
@@ -155,14 +155,14 @@ class Judge(unittest.TestCase):
         self.assertEqual(judge.finish(monotonic() + 1), 0)
         self.assertEqual(output.getvalue(), "")
 
-    def test_four_wrong_answers_still_fail(self):
+    def test_five_wrong_answers_still_fail(self):
         case = next(policy_cases(random.Random(99)))
         wrong = dict.fromkeys((*WRITERS, "c"), "bad-policy")
         log, output = io.StringIO(), io.StringIO()
         judge = Comparison(lambda _: wrong, log, output)
         judge.check(case)
         self.assertEqual(judge.finish(monotonic() + 2), 1)
-        self.assertEqual(log.getvalue().count("gave bad-policy"), 4)
+        self.assertEqual(log.getvalue().count("gave bad-policy"), 5)
         reduced = json.loads(output.getvalue())["policy_cases"][0]
         self.assertTrue(valid_policy(reduced["text"]))
         self.assertLess(len(reduced["text"]), len(case.request["text"]))

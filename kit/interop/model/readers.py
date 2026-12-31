@@ -12,6 +12,7 @@ import hybrid_file_crypto as hfc
 
 HERE = Path(__file__).resolve().parent
 C = HERE.parent / "reader-c"
+RUST = HERE.parents[1] / "rust"
 
 
 def go(folder, *args, capture=False):
@@ -63,6 +64,22 @@ def static():
 
 def build(folder):
     go(folder, "build", "-o", folder / "driver", ".")
+    subprocess.run(
+        [
+            os.environ["CARGO"],
+            "build",
+            "--quiet",
+            "--release",
+            "--locked",
+            "--offline",
+            "--target-dir",
+            RUST / "target",
+            "--example",
+            "model-driver",
+        ],
+        cwd=RUST,
+        check=True,
+    )
     ssl = Path(os.environ["OPENSSL"])
     subprocess.run(
         [
@@ -190,7 +207,12 @@ def answers(folder, c, calls):
         "--disable-warning=ExperimentalWarning",
         HERE / "driver.mts",
     ]
-    for name, command in [("go", [folder / "driver"]), ("typescript", node)]:
+    programs = {
+        "go": [folder / "driver"],
+        "typescript": node,
+        "rust": [RUST / "target/release/examples/model-driver"],
+    }
+    for name, command in programs.items():
         output = subprocess.check_output(command, input=batch, timeout=45)
         yield name, output.decode("ascii").splitlines()
     yield "python", list(python_answers(c, calls))
