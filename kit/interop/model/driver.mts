@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Keep the batch in memory and open one file at a time in input order.
 // Space is linear in the batch and time in the total bytes processed.
 import { createHash } from "node:crypto";

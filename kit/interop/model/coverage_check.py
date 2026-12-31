@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # Recover each label from the encoded arguments before comparing readers.
 # Check expensive facts once per file, then O(1) per call. O(N + FL) space.
 from typing import NamedTuple

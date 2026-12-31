@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Package mail holds SMTP servers with and without STARTTLS. Each server
 // refuses mail, even after a successful TLS handshake.

@@ -1,17 +1,17 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "hybrid-file-crypto"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
 description = "Encrypt files with post-quantum and classical cryptography together. Draft format."
-license = "MIT OR Apache-2.0"
+license = "AGPL-3.0-only"
 authors = ["Husnain (github.com/husnain-ce)", "Claude"]
 repository = "https://github.com/husnain-ce/post-quantum-toolkit"
 readme = "README.md"
 keywords = ["encryption", "post-quantum", "hpke", "ml-kem", "ml-dsa"]
 categories = ["cryptography"]
-include = ["/src", "/README.md", "/LICENSE-APACHE", "/LICENSE-MIT"]
+include = ["/src", "/README.md", "/LICENSE"]
 
 [lib]
 name = "hybrid_file_crypto"

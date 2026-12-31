@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Hard cases from Project Wycheproof
 
 Our own [test vectors](../../vectors/README.md) check the file format. They say little about

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Breaks one rule of the Rust library at a time and sees whether a test fails.
 
     python3 -B break_rules.py

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Every reader answers to the case, including when all five agree. Keep one
 small witness per disagreement and stream all occurrences. For n cases and
 d distinct disagreements this takes O(n) comparisons and O(d) stored cases.

@@ -137,5 +137,5 @@ compiles the Go tests for other systems without running them.
 ## Credit and licence
 
 Made by [Husnain](https://github.com/husnain-ce) and Claude, the AI model by
-Anthropic. Licensed under the [Apache License 2.0](LICENSE-APACHE) or the
-[MIT licence](LICENSE-MIT), at your option.
+Anthropic. It is free software under the [AGPL, version 3](LICENSE).
+For closed products there is a [paid licence](https://github.com/husnain-ce/post-quantum-toolkit/blob/main/LICENSING.md).

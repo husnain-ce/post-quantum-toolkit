@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Inside one file
 
 ![A curve with seven numbered steps, then a lattice with one point moved a little. Below them runs a tape with the bytes of a sealed file](inside-one-file.gif)

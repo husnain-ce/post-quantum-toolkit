@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: Ask for a paid licence
+description: For a product whose source stays closed
+title: "Paid licence: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out prices, plans, customers and anything confidential.
+        [Licensing](https://github.com/husnain-ce/post-quantum-toolkit/blob/main/LICENSING.md) says when you need this. Use under the AGPL needs no permission.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options:
+        - hybrid-file-crypto
+        - pqplay
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: contact
+    attributes:
+      label: How can we reach you?
+      description: A public page with a contact form is enough. Do not post a private address.
+    validations:
+      required: true

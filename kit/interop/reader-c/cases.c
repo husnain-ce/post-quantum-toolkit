@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // One bounded frame per case. Compare secret intermediates here so that
 // only a field name can reach stdout. Space and time are linear per frame.
 #include "reader.h"

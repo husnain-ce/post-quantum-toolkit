@@ -338,8 +338,8 @@ The lab image contains pqplay alone with its runtime files.
 ## Credit and licence
 
 Made by [Husnain](https://github.com/husnain-ce) and Claude, the AI model by
-Anthropic. Use it under the [Apache 2.0](LICENSE-APACHE) or the
-[MIT](LICENSE-MIT) licence, whichever suits you. See also the [project notices](NOTICE) and
+Anthropic. It is free software under the [AGPL, version 3](LICENSE). For closed products there is
+a [paid licence](https://github.com/husnain-ce/post-quantum-toolkit/blob/main/LICENSING.md). See also the [project notices](NOTICE) and
 [Go dependency notices](THIRD_PARTY_NOTICES).
 
 Related work includes Feretzakis and Papaspyridis, *A Ground-Truth Lab

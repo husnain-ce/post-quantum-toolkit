@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Plays film.js on a canvas that draws nothing and writes down every word, where it
 // stands and when. Then compares the words with run.json.
 //
@@ -56,7 +56,7 @@ test("every number on screen is in the run", () => {
   const allowed = new Set([
     ...RUN.text.trimEnd().split("\n"), RUN.names.old, RUN.names.new,
     `byte of ${String(RUN.sealed.bytes).replace(/(\d)(\d{3})$/, "$1,$2")}`,
-    "Apache 2.0 or MIT",
+    "Free software, AGPL 3.0",
   ]);
   const numbers = shown.filter((text) => /\d/.test(text));
   assert.deepEqual(numbers.filter((text) => !allowed.has(text)), []);

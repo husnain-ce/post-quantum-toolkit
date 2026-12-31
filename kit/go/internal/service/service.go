@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Package service is the local service behind "hfc serve": the public functions
 // of the library as HTTP on a Unix socket. It holds the keys, and a caller sends

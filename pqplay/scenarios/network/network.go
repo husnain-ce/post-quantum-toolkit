@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Package network holds TLS servers behind networks that lose, delay and
 // limit connections. Each call to Scenario.New starts a separate sequence.

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Checking a download
 
 The programs are on the [releases page](https://github.com/husnain-ce/post-quantum-toolkit/releases).
@@ -95,7 +95,7 @@ or `shasum -a 256 -c SHA256SUMS` on macOS checks them together.
 Extract each checked file into its own empty, private folder. For example,
 on Linux or macOS run `mkdir trial` and then `tar -xzf "$file" -C trial`.
 On Windows use **Extract All**. Read `README.txt` in that folder for a
-short example. Both licences and the dependency notices travel with
+short example. The licence and the dependency notices travel with
 the program. The pqplay archive includes two fictional answers files.
 
 ## Rebuild and compare

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Every case of the shared test vectors. A missing file is an error, not a skip."""
 
 import base64

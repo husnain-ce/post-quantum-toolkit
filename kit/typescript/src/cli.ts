@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { HybridFileError } from "./api.ts";
 import { refuseSecrets, UsageError } from "./cli/arguments.ts";
 import { COMMANDS, explain, USAGE, VERSION } from "./cli/commands.ts";

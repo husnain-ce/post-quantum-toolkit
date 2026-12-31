@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! The HPKE half of a suite: single-shot, base mode, AES-256-GCM.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Package play is the core of a playground for testing post-quantum
 // scanners. A Scenario is a small server whose behaviour is known exactly.

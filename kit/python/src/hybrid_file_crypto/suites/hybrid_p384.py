@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Suite 2: ML-KEM-1024 with P-384, and ML-DSA-87 with ECDSA P-384."""
 
 import hashlib

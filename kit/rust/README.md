@@ -200,13 +200,12 @@ breaks one rule at a time in a copy and checks that a test notices.
 
 Made by Husnain (github.com/husnain-ce) and Claude, the AI model by Anthropic.
 
-You may use it under the [Apache License 2.0][apache] or the [MIT License][mit],
-as you choose.
+It is free software under the [AGPL, version 3][agpl]. For closed products there is a [paid licence][paid].
 
 [specification]: https://github.com/husnain-ce/post-quantum-toolkit/blob/main/kit/SPEC.md
 [output]: https://github.com/husnain-ce/post-quantum-toolkit/blob/main/kit/docs/output.md
-[apache]: https://github.com/husnain-ce/post-quantum-toolkit/blob/main/kit/rust/LICENSE-APACHE
-[mit]: https://github.com/husnain-ce/post-quantum-toolkit/blob/main/kit/rust/LICENSE-MIT
+[agpl]: https://github.com/husnain-ce/post-quantum-toolkit/blob/main/kit/rust/LICENSE
+[paid]: https://github.com/husnain-ce/post-quantum-toolkit/blob/main/LICENSING.md
 [RustCrypto]: https://github.com/RustCrypto
 [dalek]: https://github.com/dalek-cryptography/curve25519-dalek
 [`hpke`]: https://github.com/rozbb/rust-hpke

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Turns film.js into the video, the GIF and the poster. Needs Node 24, a headless
 // Chromium and ffmpeg. The narration must be there first, see ../voice/voice.py.
 //

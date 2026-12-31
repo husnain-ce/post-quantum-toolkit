@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Runs the film without a browser, writes down every word it paints, and compares
 // the words with the captured run and with the recording. Needs Node 24.
 //

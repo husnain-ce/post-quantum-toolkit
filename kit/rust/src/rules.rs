@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! The few things that more than one module needs: errors, the range of a
 //! number and the form of a purpose name.

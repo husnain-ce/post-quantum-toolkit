@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """One request per line keeps the library loaded. Space is linear in one file."""
 
 import base64

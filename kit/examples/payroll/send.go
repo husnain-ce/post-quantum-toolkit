@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Only a complete signed file gets an output name. Work and space are
 // linear in one bounded record, independent of previous batches.

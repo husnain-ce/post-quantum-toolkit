@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Command walkthrough prints only after Open and the replay agree on the
 // published plaintext. Reading the vector collection costs O(v) time and

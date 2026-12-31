@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # Each ciphertext serves a whole class of calls. For N rows and F files of
 # length L, building the cover costs O(N + FL) time and space.
 import base64

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 export { MAX_RECIPIENTS, encodeHeader } from "./header.ts";
 export type { Entry, Header } from "./header.ts";
 export { parseFile } from "./reader.ts";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 const PURPOSE_NAME = /^[a-z0-9][a-z0-9._-]{0,62}$/;
 

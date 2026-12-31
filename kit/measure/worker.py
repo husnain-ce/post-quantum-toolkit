@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Python kit calls. Only this child needs the kit's cryptography dependency."""
 
 import json

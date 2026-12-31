@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """The borders between the modules, and a few rules for every source file."""
 
 import ast
@@ -80,5 +80,5 @@ class Structure(unittest.TestCase):
         for path in [*self.files, *ROOT.glob("tests/*.py"), *ROOT.glob("examples/*.py")]:
             lines = path.read_text(encoding="utf-8").splitlines()
             with self.subTest(path=path.name):
-                self.assertEqual(lines[0], "# SPDX-License-Identifier: Apache-2.0 OR MIT")
+                self.assertEqual(lines[0], "# SPDX-License-Identifier: AGPL-3.0-only")
                 self.assertLessEqual(len(lines), 310)

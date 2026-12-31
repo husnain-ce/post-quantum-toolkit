@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Ask the cryptography under each library the questions of Project Wycheproof.
 
   python3 interop/wycheproof/check.py        from the folder kit/

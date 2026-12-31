@@ -201,7 +201,5 @@ To check the tarball without installing it, use `make check PACKAGE_FLAGS=--unpa
 Made by Husnain ([github.com/husnain-ce](https://github.com/husnain-ce)) and Claude,
 the AI model by Anthropic.
 
-Licensed under either of the Apache License, Version 2.0
-([LICENSE-APACHE](LICENSE-APACHE)) or the MIT licence ([LICENSE-MIT](LICENSE-MIT)), at
-your option. Unless you say otherwise, any contribution that you submit for inclusion
-is licensed under both, without any additional terms.
+It is free software under the [AGPL, version 3](LICENSE). For closed products there is a
+[paid licence](https://github.com/husnain-ce/post-quantum-toolkit/blob/main/LICENSING.md).

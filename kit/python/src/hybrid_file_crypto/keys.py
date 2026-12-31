@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Typed keys, their text form and their identifiers (SPEC section 3)."""
 
 import base64

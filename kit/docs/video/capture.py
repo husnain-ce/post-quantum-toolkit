@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Make the run that the film tells.
 
   python3 docs/video/capture.py            from the folder kit/, writes run.json

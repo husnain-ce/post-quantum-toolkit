@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 export { DEFAULT_MAX_PLAINTEXT, fileLimit } from "./arguments.ts";
 export { inspect } from "./info.ts";
 export type { HeaderInfo, UnverifiedHeader, VerifiedHeader } from "./info.ts";

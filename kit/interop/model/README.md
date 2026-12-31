@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Opening a file, one decision at a time
 
 Draft format. Reviewed by its authors only, not by an outside cryptographer.
@@ -27,6 +27,6 @@ No install or network. The Rust packages must be in cargo's cache.
 with its default limit. The other readers return `too-large`. The check
 enforces these API conventions separately as specified in section 9.
 
-[Architecture](../../docs/architecture.md) · [Apache-2.0](../../LICENSE-APACHE) or [MIT](../../LICENSE-MIT)
+[Architecture](../../docs/architecture.md) · [AGPL, version 3](../../LICENSE)
 
 Made by Husnain (github.com/husnain-ce) and Claude, the AI model by Anthropic.

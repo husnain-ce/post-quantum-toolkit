@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! ML-DSA next to a classic signature, as in RFC 10073, and ML-DSA alone. The
 //! ML-DSA part comes first in keys and signatures.

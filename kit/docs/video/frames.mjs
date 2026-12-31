@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Opens film.html in a local headless Chromium and hands out frames as PNG files.
 // CHROMIUM and FFMPEG name the two programs. Taken from docs/film/frames.mjs.
 import { spawn } from "node:child_process";

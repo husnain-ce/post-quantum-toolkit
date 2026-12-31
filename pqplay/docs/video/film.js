@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // The film as a function of time: draw(t) paints the frame at t seconds and keeps
 // no state between calls. A server is a door with a letter slot. What a scanner
 // asks goes in on paper. Every number and result on that paper comes from run.json.

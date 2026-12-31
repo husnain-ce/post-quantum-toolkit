@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Changes
 
 The [releases page](https://github.com/husnain-ce/post-quantum-toolkit/releases) has the programs.
@@ -8,6 +8,11 @@ The [releases page](https://github.com/husnain-ce/post-quantum-toolkit/releases)
 The first release.
 
 The file format is version 0, a draft. A change that breaks old files will be listed here first.
+
+### Changed: the licence
+
+- The project is now under the AGPL, version 3, with a [paid licence](LICENSING.md) for closed products.
+  Copies up to commit `7ceedae` keep the Apache 2.0 or MIT licence that they came with.
 
 ### Added on 31 December 2026
 

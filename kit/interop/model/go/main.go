@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Cache immutable arguments once per batch. Each call still runs Open.
 // Space is linear in the batch and time in the total bytes processed.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Count live OpenSSL allocations across a batch of public fixtures.
 // The counter costs one word. Reallocation changes it only when a block
 // appears or disappears. OpenSSL holds shared state until final cleanup.

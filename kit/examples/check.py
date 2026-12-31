@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Run with Python 3.11+ and cryptography>=49, Go 1.27 and Node 24.8+ on PATH.
 
     python3.12 -B kit/examples/check.py

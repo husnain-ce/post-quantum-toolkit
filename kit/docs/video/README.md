@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Tied twice
 
 ![A brown paper parcel is tied with a red and a blue cord. Scissors cut the red one, then the blue one on a second parcel. Both parcels stay shut](tied-twice.gif)

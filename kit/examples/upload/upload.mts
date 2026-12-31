@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // One active upload per handler. Only ciphertext reaches the store.
 // For n bytes in k chunks we do O(n + k) work and keep O(limit) bytes.
 import { randomUUID } from "node:crypto";

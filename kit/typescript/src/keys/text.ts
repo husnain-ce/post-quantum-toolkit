@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { compareBytes, isBytes, strictUtf8, utf8 } from "../shared/bytes.ts";
 import type { Bytes } from "../shared/bytes.ts";
 import { HybridFileError } from "../shared/errors.ts";

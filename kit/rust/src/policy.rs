@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! Reads the text that says which suites a program may write and read for each
 //! purpose, and answers questions about it.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Interrupt each writer at a known file operation and check the results.
 
 Run after make exchange on a POSIX host. Only the children writing a pair

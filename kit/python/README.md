@@ -198,6 +198,8 @@ wheel. Tests read `kit/vectors/vectors.json` unless you set `HFC_VECTORS`.
 
 ## Licence and credit
 
-Apache 2.0 or MIT, as you prefer. Made by Husnain
+Free software under the AGPL, version 3. For closed products there is
+a [paid licence](https://github.com/husnain-ce/post-quantum-toolkit/blob/main/LICENSING.md).
+Made by Husnain
 ([github.com/husnain-ce](https://github.com/husnain-ce)) and Claude, the AI model
 by Anthropic.

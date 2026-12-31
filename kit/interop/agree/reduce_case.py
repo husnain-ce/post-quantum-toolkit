@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Keep a smaller witness only if its ruling and every wrong reader survive.
 Try whole fields first, then chunks. Text deletion can take O(n²) trials, so
 the caller also supplies a time budget. Space stays linear in one witness.

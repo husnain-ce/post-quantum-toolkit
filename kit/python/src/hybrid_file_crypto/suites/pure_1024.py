@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Suite 3: ML-KEM-1024 and ML-DSA-87, with nothing classical beside them."""
 
 from typing import Final

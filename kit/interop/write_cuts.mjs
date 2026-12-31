@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Child of write_cuts.py. Only the chosen file has an interrupted write.
 import assert from "node:assert/strict";
 import { link } from "node:fs/promises";

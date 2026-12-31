@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
@@ -52,7 +52,7 @@ test("source files name their licence and stay short", () => {
   for (const file of files) {
     const lines = textOf(file).split(/\r?\n/);
     const first = lines[0]?.startsWith("#!") ? lines[1] : lines[0];
-    assert.equal(first, "// SPDX-License-Identifier: Apache-2.0 OR MIT", file);
+    assert.equal(first, "// SPDX-License-Identifier: AGPL-3.0-only", file);
     assert.ok(lines.length <= 300, `${file} has ${lines.length} lines`);
   }
 });

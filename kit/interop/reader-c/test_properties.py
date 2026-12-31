@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """The first applicable rule wins, including when several inputs are wrong.
 
 Use only public fixtures. Each batch has bounded size. Work is linear in

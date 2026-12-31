@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Ann sends Bob a signed file for his archive."""
 
 import hybrid_file_crypto as hfc

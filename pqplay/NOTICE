@@ -4,10 +4,10 @@ Copyright 2026 Husnain and the post-quantum-toolkit contributors
 Made by Husnain (github.com/husnain-ce) and Claude, the AI model by
 Anthropic.
 
-SPDX-License-Identifier: Apache-2.0 OR MIT
-You may use every original file here under either license, at your choice:
-the Apache License 2.0 (LICENSE-APACHE) or the MIT license (LICENSE-MIT).
-That includes source, tests, fixtures, examples, templates, documentation,
+SPDX-License-Identifier: AGPL-3.0-only
+Every original file here is under the GNU Affero General Public License,
+version 3 (LICENSE). Other terms are possible, and LICENSING.md in the
+post-quantum-toolkit repository says how to ask. That includes source, tests, fixtures, examples, templates, documentation,
 build files and tools. See THIRD_PARTY_NOTICES for Go and its modules.
 
 Acknowledgements

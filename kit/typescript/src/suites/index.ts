@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { HybridFileError } from "../shared/errors.ts";
 import { HYBRID_P384, HYBRID_X25519, PURE_1024 } from "./parts.ts";
 import { makeSuite } from "./suite.ts";

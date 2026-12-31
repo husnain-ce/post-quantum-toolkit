@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Grover's search on a toy lock, simulated on an ordinary computer.
 
   python3 grover.py [--bits 4..10] [--secret N]

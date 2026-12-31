@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { PIECE_LENGTH, associatedData, fileLimit, pieceCount, recordAt } from "../format/index.ts";
 import type { Header, ParsedFile } from "../format/index.ts";
 import { DecryptionKey, VerificationKey, unwrapFileKey, verifyBody } from "../keys/index.ts";

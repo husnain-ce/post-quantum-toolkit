@@ -17,7 +17,6 @@
 !verify/*.go
 **/*_test.go
 **/testdata/
-!LICENSE-APACHE
-!LICENSE-MIT
+!LICENSE
 !NOTICE
 !THIRD_PARTY_NOTICES

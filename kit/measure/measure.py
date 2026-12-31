@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Run the local kit benchmarks with python3 -B measure.py [--quick].
 
 One worker runs at a time. Abort on any invalid observation, keep every

@@ -7,7 +7,7 @@ RUN CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o /pqplay ./
 
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 COPY --from=build /pqplay /pqplay
-COPY LICENSE-APACHE LICENSE-MIT NOTICE THIRD_PARTY_NOTICES /licenses/pqplay/
+COPY LICENSE NOTICE THIRD_PARTY_NOTICES /licenses/pqplay/
 USER 65532:65532
 ENTRYPOINT ["/pqplay"]
 CMD ["up"]

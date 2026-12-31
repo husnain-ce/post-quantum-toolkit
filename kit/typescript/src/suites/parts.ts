@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { utf8 } from "../shared/bytes.ts";
 import { ecdsaP384, ed25519, p384, x25519 } from "./curves.ts";
 import type { HpkeNumbers } from "./hpke.ts";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { MAX_PLAINTEXT, parseFile } from "../format/index.ts";
 import type { Header, ParsedFile } from "../format/index.ts";
 import { toHex } from "../shared/bytes.ts";

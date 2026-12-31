@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Plays film.js on a canvas that only writes down the words, then compares the words,
 // the narration and the captions with the recorded run and with SPEC.md.
 //

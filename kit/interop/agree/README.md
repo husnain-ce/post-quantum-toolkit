@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Five readers, one answer
 
 Draft format. Reviewed by its authors only, not by an outside cryptographer.
@@ -104,7 +104,7 @@ a Python driver that gives one wrong answer in a batch of three. The test
 requires exit status 1 from the comparison, the right driver and rule, and
 a two-space witness that all five ordinary drivers reject.
 
-Licensed under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT).
+Licensed under the [AGPL, version 3](LICENSE).
 
 This comparison was written by GPT-6.3 Astra, the AI model by OpenAI, for the
 project of Husnain (github.com/husnain-ce) and Claude, the AI model by Anthropic.

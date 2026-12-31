@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # Mutate one obligation, input or reply at a time. The full sweep runs once
 # in bridge.py. These tests keep only a single suite's fixtures in memory.
 import base64

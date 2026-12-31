@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Flush one result per frame so the generator can check a smaller case immediately.
 #include "reader.h"
 #include <stdio.h>

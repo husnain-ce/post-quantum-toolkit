@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Where each field of a file sits, and the limits on it (SPEC section 5).
 
 Nothing here touches a key. Input is hostile until the reader has finished, so

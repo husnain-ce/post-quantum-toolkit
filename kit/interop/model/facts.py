@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # A row has exactly one value for each defined question. Enumerating N rows
 # costs O(N) time and O(1) working space. None means the question has no object.
 from itertools import product

@@ -60,6 +60,6 @@ Everyone taking part follows the [code of conduct](../CODE_OF_CONDUCT.md).
 
 ## Licence notices
 
-Ship [LICENSE-APACHE](LICENSE-APACHE), [LICENSE-MIT](LICENSE-MIT), [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)
+Ship [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)
 with source and binaries. When dependencies change, compare the versions
 in `go.mod` and refresh their notices from the corresponding distributions.

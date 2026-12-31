@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import * as hfc from "../api.ts";
 import type { SuiteName } from "../api.ts";
 import { Arguments, UsageError } from "./arguments.ts";

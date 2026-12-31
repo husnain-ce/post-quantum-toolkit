@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 
 # Only C targets need pkg-config. Keep the headers and the library from
 # the same installation, even if the 64-bit library lives in lib/amd64.

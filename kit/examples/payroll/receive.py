@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """One signed batch number can commit at most one row.
 
 One bounded file takes linear time and space to open. Inserting into a

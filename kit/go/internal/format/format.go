@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Package format turns bytes into fields and fields into bytes. It holds no
 // secret and calls no cryptography, so a mistake in here cannot leak a key.

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Should we use this?
 
 This page is for a CTO or an architect. It takes about three minutes.
@@ -22,9 +22,9 @@ This page is for a CTO or an architect. It takes about three minutes.
 | Dependencies | Go: none. Python: `cryptography`. TypeScript: none at run time | `golang.org/x/crypto` and `x/sys` |
 | Runs on | [Linux, macOS and Windows](../kit/docs/systems.md). The Go programs also on Solaris and illumos | The same as the Go programs |
 | Servers to operate | None. A local service is optional | None |
-| Licence | Apache 2.0 or MIT, your choice | The same |
-| Price | Free. No paid version and no support contract | The same |
-| Behind it | [One person and Claude](../README.md#who-made-it), the AI model by Anthropic | The same |
+| Licence | [AGPL, version 3](../LICENSE), or a [paid licence](../LICENSING.md) for closed products | The same |
+| Price | Free under the AGPL. No support contract | The same |
+| Behind it | [One maintainer](https://github.com/husnain-ce), working with Claude, the AI model by Anthropic | The same |
 
 ## The risks, and what limits them
 
@@ -33,8 +33,10 @@ This page is for a CTO or an architect. It takes about three minutes.
 - **The format may change.** There is no promise yet that version 1 opens files from version 0. Write down the
   commit you use, keep that program, and plan to seal the files again.
 - **The project may stop.** The format is [written down to the byte](../kit/SPEC.md), with
-  [531 test cases](../kit/vectors/README.md) and readers in several languages. The licence lets you keep
+  [531 test cases](../kit/vectors/README.md) and readers in several languages. The AGPL lets you keep
   a copy and change it. That is your way out if we disappear.
+- **The AGPL has conditions.** Use inside your organisation asks for nothing. A product that contains the code
+  must share its source, or needs the paid licence. Show [the licensing page](../LICENSING.md) to your lawyer before you build on it.
 - **Large files need memory.** The library holds the whole file, by default up to 256 MiB, so that it can check
   everything before it returns anything. [The measurements](../kit/measure/README.md) show the cost.
 - **Keys are your work.** Losing a key loses the files. The [page for security teams](security-teams.md) has the steps.

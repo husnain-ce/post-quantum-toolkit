@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """The steps of writing and reading, in the order of SPEC sections 5 and 7.
 
 Keep one private output buffer until every record passes. Time and space are

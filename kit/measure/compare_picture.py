@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Draw compare.svg from compare.json and print the table for the README.
 
 python3 kit/measure/compare_picture.py

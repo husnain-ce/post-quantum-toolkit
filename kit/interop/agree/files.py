@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Each family starts with a §5 file and known plaintext. Offsets follow from
 the writer's arguments, never from a reader's verdict. For k changes to n bytes
 the work is O(kn) with O(n) live data.

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # C reader for version 0
 
 Draft format. Reviewed by its authors only, not by an outside cryptographer.
@@ -152,7 +152,7 @@ applies section 3.2 to its encoding at step 6. It examines only the chosen
 recipient's encapsulation. OpenSSL imports the ML-KEM public key and checks
 its coefficients. The vector checks include both 3328 and 3329.
 
-Licensed under [Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT).
+Licensed under the [AGPL, version 3](LICENSE).
 
 This reader was written on purpose by a different AI model from the one that wrote
 the libraries: GPT-6.3 Astra by OpenAI. It worked from the specification and

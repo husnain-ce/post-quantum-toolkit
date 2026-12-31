@@ -10,8 +10,8 @@ version = "0.1.0"
 description = "Encrypt files with post-quantum and classical cryptography together. Draft format."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0 OR MIT"
-license-files = ["LICENSE-APACHE", "LICENSE-MIT"]
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 authors = [{ name = "Husnain (github.com/husnain-ce)" }, { name = "Claude, the AI model by Anthropic" }]
 keywords = ["encryption", "post-quantum", "hpke", "ml-kem", "ml-dsa"]
 classifiers = [

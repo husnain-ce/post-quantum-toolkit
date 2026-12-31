@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 #
 # make check runs everything that must pass before a release.
 # NODE needs to be 24.8 or later. OLD_NODE, if set, is a Node that must be refused.

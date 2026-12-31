@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # Every reader owes one answer per row, even if all agree on a wrong answer.
 # Linear work in the replies. Retain the smallest input per disagreement.
 import base64

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // One long table seen from above. draw(t) paints second t and keeps nothing between
 // calls. The words are painted on the table and stay there. The camera travels.
 // Every result, number, name and command on screen comes from run.json.
@@ -422,7 +422,7 @@ function draw(t, target) {
       say("Encrypts files in Go, Python and TypeScript", 70, 236, 47, { weight: 600 });
       c.fillStyle = INK; c.fillRect(24, 286, 1142, 5);
       say("A draft, reviewed", 68, 380, 72); say("by its authors only.", 68, 460, 72);
-      say("Apache 2.0 or MIT", 70, 526, 40, { weight: 600 });
+      say("Free software, AGPL 3.0", 70, 526, 40, { weight: 600 });
     });
   }
 

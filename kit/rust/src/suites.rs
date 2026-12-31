@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! The only code that calls cryptography. It offers the three suites of the
 //! specification behind one type and knows nothing about files, policies or

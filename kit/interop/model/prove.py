@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # Check each row against independent obligations and each edge against its
 # endpoints. The map holds N distinct rows, O(N) space and O(N + edges) time.
 from collections import Counter, defaultdict

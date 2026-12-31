@@ -196,14 +196,7 @@ design are all welcome. Issues marked `good first issue` say what done looks lik
 Read [Contributing](CONTRIBUTING.md) first, and report sensitive problems as
 [Security](SECURITY.md) describes.
 
-## Who made it
-
-[Husnain](https://github.com/husnain-ce) and Claude, the AI model by Anthropic,
-built it together. Husnain set the goals and the limits, made the decisions and is
-responsible for the project. Claude wrote most of the code and the text, and
-reviewed them in separate sessions.
-
 ## Licence
 
-Licensed under either of the [Apache License 2.0](LICENSE-APACHE) or the
-[MIT licence](LICENSE-MIT), at your option.
+Free software under the [AGPL, version 3](LICENSE). You need no permission to use it, also in a
+business. To build it into a product whose source stays closed, ask for a [paid licence](LICENSING.md).

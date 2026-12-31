@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Check what a logger sees in the library's frames, apart from the caller's."""
 
 import traceback

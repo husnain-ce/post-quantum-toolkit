@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Answers the questions of check.py with the modules of the TypeScript library.
 import { createInterface } from "node:readline";
 import { ecdsaP384, ed25519, p384, x25519 } from "../../typescript/src/suites/curves.ts";

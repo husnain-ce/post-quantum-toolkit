@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Encrypt files with post-quantum and classical cryptography together.
 
 The format is a draft. See the README for a complete example.

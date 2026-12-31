@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Suite 1: ML-KEM-768 with X25519 (X-Wing), and ML-DSA-65 with Ed25519."""
 
 import hashlib

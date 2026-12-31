@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # What a write leaves on disk
 
 Run the command in a private folder. Wait for exit 0 before reading any

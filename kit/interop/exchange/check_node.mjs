@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // The first key runs the library's own checks of both ML-KEM sizes and
 // both ML-DSA contexts. Use the source so this can stop before the build.

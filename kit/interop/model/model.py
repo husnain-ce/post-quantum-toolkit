@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # The first failed gate ends the read. Time and space are constant.
 def decide(f):
     if f.wants is False and f.named:

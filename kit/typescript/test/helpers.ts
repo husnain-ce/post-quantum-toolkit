@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import * as hfc from "../src/api.ts";
 import type { ErrorKind, SuiteName } from "../src/api.ts";

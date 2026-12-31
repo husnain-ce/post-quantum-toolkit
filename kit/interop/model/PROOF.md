@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # What the enumeration checks
 
 Each statement concerns one call with a fixed policy, valid typed arguments, a positive limit,

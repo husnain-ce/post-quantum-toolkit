@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! Answers the questions of check.py with the packages under the Rust library.
 //! Like Go's program it calls them directly. The rules that the library adds

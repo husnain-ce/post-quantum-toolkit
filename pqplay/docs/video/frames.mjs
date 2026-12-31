@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Takes pictures of a page with a local headless Chromium and joins them with
 // ffmpeg. CHROMIUM and FFMPEG name the two programs. Needs Node 24. A copy of
 // the script behind the film of the file package, with 30 frames a second and a poster.

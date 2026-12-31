@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // One sealed file as a paper tape, eight bytes to a column. The tape runs along the
 // bottom. Above it, each part shows how it was made. draw(t) paints second t and keeps
 // nothing between calls. The bytes, sizes and results come from ../film/run.json, the
@@ -286,7 +286,7 @@ function draw(t) {
   some((now - 12.4) * 2, () => {
     text("hybrid-file-crypto", 80, 300, 128, { weight: 800 });
     text("A draft. Reviewed by its authors only.", 86, 392, 50, { weight: 600 });
-    text("Go, Python and TypeScript. Apache 2.0 or MIT.", 86, 470, 42, { color: SOFT });
+    text("Go, Python and TypeScript. Free software, AGPL 3.0.", 86, 470, 42, { color: SOFT });
     text("Read the specification: kit/SPEC.md", 86, 580, 42, { font: MONO });
   });
 }

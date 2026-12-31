@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! Each request is independent. Only the current file and its reply need space.
 //! Built as an example of kit/rust, so that it uses the public library alone.

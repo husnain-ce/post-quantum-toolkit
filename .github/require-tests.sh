@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # Bash passes a command failure through the pipe. Some runners also return
 # success for zero tests. Keep every line (including skips), and require
 # evidence of each requested suite in one pass with constant storage.

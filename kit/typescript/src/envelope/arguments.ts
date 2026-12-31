@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { MAX_PLAINTEXT, fileLimit as encodedLimit } from "../format/index.ts";
 import { Policy } from "../policy/index.ts";
 import type { PurposeRule } from "../policy/index.ts";

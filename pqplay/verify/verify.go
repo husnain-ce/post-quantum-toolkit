@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Package verify checks the facts of a playground server through its public
 // protocol. Only the comparison step reads facts. Observe uses a fresh connection

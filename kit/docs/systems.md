@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Systems and processors
 
 The tests have run on an Apple silicon Mac of ours and on GitHub's hosted

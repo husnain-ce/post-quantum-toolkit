@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Each timed sample keeps one round trip alive and returns only numbers.
 // Memory samples use fresh processes so an earlier call cannot set the peak.

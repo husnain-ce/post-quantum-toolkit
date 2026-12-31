@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Build the two commands offline from a clean Git checkout."""
 
 # One rename publishes a complete set from one commit. Outside the compiler,
@@ -178,7 +178,7 @@ def compile_program(source, binary, program, system, arch, version, env):
 
 
 def documents(source, program, goroot, version, system, arch):
-    files = {name: (source / name).read_bytes() for name in ("LICENSE-APACHE", "LICENSE-MIT")}
+    files = {"LICENSE": (source / "LICENSE").read_bytes()}
     prefix = ".\\" if system == "windows" else "./"
     command = prefix + program + (".exe" if system == "windows" else "")
     if program == "pqplay":
@@ -206,8 +206,9 @@ Compare copy.txt with README.txt.
 """
     files["README.txt"] = (
         f"{program} for {system}/{arch}, built with {version}\n"
-        "SPDX-License-Identifier: Apache-2.0 OR MIT\n"
-        "See LICENSE-APACHE, LICENSE-MIT and THIRD_PARTY_NOTICES.\n\n" + example).encode()
+        "SPDX-License-Identifier: AGPL-3.0-only\n"
+        "See LICENSE and THIRD_PARTY_NOTICES.\n"
+        f"The source is at https://{PROJECT}, under the tag of this release.\n\n" + example).encode()
     return files
 
 

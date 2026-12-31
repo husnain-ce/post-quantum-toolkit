@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Measure our commands beside other programs that encrypt files to post-quantum keys.
 
   AGE=age AGE_KEYGEN=age-keygen RAGE=rage RAGE_KEYGEN=rage-keygen OPENSSL=openssl \\

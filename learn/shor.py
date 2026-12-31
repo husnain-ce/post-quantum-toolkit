@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Shor's algorithm on a toy number, simulated on an ordinary computer.
 
   python3 shor.py [15|21] [--seed N]

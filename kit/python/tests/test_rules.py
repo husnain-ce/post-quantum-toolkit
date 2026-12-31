@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """What a policy refuses, and what counts as a wrong argument."""
 
 import hybrid_file_crypto as hfc

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Every prefix of a shortest file must fail before the policy is read.
 // The prefix tests use no keys. A separate GCM fixture takes one pass
 // and about 16 MiB to reach the first index that needs a second byte.

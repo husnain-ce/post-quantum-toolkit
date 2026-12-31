@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! Keeps the batch in memory and opens one file at a time in input order.
 //! Built as an example of kit/rust, so that it uses the public library alone.

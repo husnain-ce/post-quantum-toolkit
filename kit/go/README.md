@@ -224,5 +224,5 @@ Run every reader against the candidate before changing that shared file.
 
 Made by Husnain (github.com/husnain-ce) and Claude, the AI model by Anthropic.
 
-You may use it under the [Apache License 2.0](LICENSE-APACHE) or the
-[MIT License](LICENSE-MIT), as you choose.
+It is free software under the [AGPL, version 3](LICENSE). For closed products
+there is a [paid licence](https://github.com/husnain-ce/post-quantum-toolkit/blob/main/LICENSING.md).

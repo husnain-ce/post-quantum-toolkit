@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Renders simulation.html to files. See ../film/frames.mjs for the programs it needs.
 //
 //   node docs/boards/render.mjs              the GIF and the video

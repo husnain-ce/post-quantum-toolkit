@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Only the selected rule survives, but every line must be valid. Work is
 // linear in input bytes plus at most 256 squared name comparisons.
 #include "reader.h"

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """The one exception callers handle, and the kinds it comes in."""
 
 from collections.abc import Callable

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Each file has one owning buffer. Check the file size before allocating,
 // then read exactly that many bytes. Space and time are linear in input.
 #include "reader.h"

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Single-shot HPKE in base mode (RFC 9180), as the vendor's library does it."""
 
 from dataclasses import dataclass

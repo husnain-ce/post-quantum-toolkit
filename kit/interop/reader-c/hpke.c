@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // The HPKE context belongs to one entry and its own recipient ID. The
 // schedule uses fixed space. Only the header MAC grows in time with input.
 #include "reader.h"

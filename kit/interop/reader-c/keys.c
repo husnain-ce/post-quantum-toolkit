@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // Each key file yields one canonical line, even with comments around it.
 // One pass over the text and fixed scratch space for the largest key.
 #include "reader.h"

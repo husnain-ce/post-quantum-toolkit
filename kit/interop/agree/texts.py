@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Start with a legal production, then edit one or two fields. The answer is
 known from the edit. Only a bounded number of texts are live, so generation
 takes linear space in the longest text and time linear in all emitted bytes.

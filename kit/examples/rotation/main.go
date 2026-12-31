@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Each archive name always holds either its original or a checked replacement.
 // Outside hfc, n names and B bytes cost O(n log n + B) time including

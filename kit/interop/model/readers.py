@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # One batch per reader. Arguments live until the final call. No sockets or
 # generated input files. Space is O(batch size), time O(bytes processed).
 import ctypes as ct

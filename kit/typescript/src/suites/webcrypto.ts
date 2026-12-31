@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 import { UnsupportedRuntimeError } from "../shared/errors.ts";
 import type { Bytes } from "../shared/bytes.ts";
 import { compareBytes, utf8 } from "../shared/bytes.ts";

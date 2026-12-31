@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 # Builds the package and runs it directly from the wheel.
 # Usage: check_package.sh PYTHON. Needs uv, and works without a network.
 set -eu
@@ -15,14 +15,14 @@ trap 'rm -rf "$work"' EXIT
 
 # Built from a copy, so that no build folder is left beside the sources.
 mkdir "$work/source"
-cp -R "$here/src" "$here/pyproject.toml" "$here/README.md" "$here"/LICENSE-* "$work/source/"
+cp -R "$here/src" "$here/pyproject.toml" "$here/README.md" "$here/LICENSE" "$work/source/"
 uv build --offline --quiet --python "$python" --out-dir "$work/dist" "$work/source"
 
 set -- "$work"/dist/*.whl
 [ "$#" -eq 1 ] && [ -f "$1" ] || { echo "Expected one wheel." >&2; exit 1; }
 wheel=$1
 "$python" -m zipfile -l "$wheel" > "$work/content"
-for name in py.typed licenses/LICENSE-APACHE licenses/LICENSE-MIT; do
+for name in py.typed licenses/LICENSE; do
     grep -Fq "$name" "$work/content" || { echo "the wheel lacks $name" >&2; exit 1; }
 done
 

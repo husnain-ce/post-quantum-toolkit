@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """A case carries its own ruling before any reader sees it. Only the public
 fixture names cross into open vectors. Conversion is linear in the input.
 """

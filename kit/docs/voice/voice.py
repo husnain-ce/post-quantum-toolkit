@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Speaks the lines of one film and says when each one starts.
 
     python voice.py FILM        FILM is a folder with lines.json

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // node scripts/check-package.ts [--unpacked] [another runtime ...]
 import assert from "node:assert/strict";
@@ -34,7 +34,7 @@ function prepare(folder: string): string {
   const sources = readdirSync(join(root, "src"), { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".ts"));
   const built = sources.flatMap((name) =>
     [".js", ".d.ts"].map((end) => `dist/${name.replaceAll(sep, "/").replace(/\.ts$/, end)}`));
-  assert.deepEqual(listed, [...built, "LICENSE-APACHE", "LICENSE-MIT", "README.md", "package.json"].sort());
+  assert.deepEqual(listed, [...built, "LICENSE", "README.md", "package.json"].sort());
   console.log(`package: ${listed.length} files, ${packed.size} bytes packed`);
   const archive = join(folder, packed.filename);
   if (unpacked) {

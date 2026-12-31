@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Package planner schedules files by exposure or by number of nights.
 // For exposure, solve a knapsack for one night at a time. After i files,

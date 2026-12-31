@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Command vectorgen writes kit/vectors/vectors.json. It builds the files from
 // the specification with its own code where it can, because a vector made only

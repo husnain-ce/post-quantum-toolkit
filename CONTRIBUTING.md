@@ -36,8 +36,18 @@ Every new behaviour or fact needs a test that fails without it. Use generated
 test keys only. Leave out credentials, private paths and data about other
 people's systems. Do not test hosts you do not own.
 
-Unless you explicitly state otherwise, any contribution intentionally submitted
-for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
-dual licensed as Apache-2.0 and MIT, without any additional terms or conditions.
+## Your rights and ours
+
+The project is under the AGPL, and Husnain also offers [paid licences](LICENSING.md) for closed
+products. Both need your permission for your part. When you open a pull request and tick the box about licensing,
+you say that:
+
+- you wrote the change, or have the right to give it to us
+- you publish it under the [AGPL, version 3](LICENSE)
+- Husnain (github.com/husnain-ce) may also license it to others on other terms, including paid ones, for ever and
+  without paying you
+
+You keep the copyright and may use your own work in any way you like. If you do not want
+to give the third permission, open an issue that describes the problem. That helps too.
 
 Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).

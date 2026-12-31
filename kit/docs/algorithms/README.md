@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # How a sealed file works
 
 **Version 0 is a draft. Only its authors have reviewed it.**

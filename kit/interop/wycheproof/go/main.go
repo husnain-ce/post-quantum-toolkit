@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 
 // Command go answers the questions of check.py with Go's standard library, the
 // same calls that the suites package of the library makes.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // The film as a function of time: draw(t) paints the frame at t seconds and keeps
 // no state between calls. Each dot of the sealed file is one byte of run.json.
 
@@ -399,7 +399,7 @@ function together(t) {
   const k = (d) => alpha * span(t, 48.6 + d, 49 + d);
   text("hybrid-file-crypto", 790, 300, { size: 38, weight: 600, alpha: k(0) });
   text("Seal, open and inspect files.", 790, 340, { size: 20, color: SOFT, alpha: k(0.2) });
-  text("Apache 2.0 or MIT", 790, 392, { size: 20, alpha: k(0.4) });
+  text("Free software, AGPL 3.0", 790, 392, { size: 20, alpha: k(0.4) });
   text("Draft format, package 0.1. Reviewed by its", 790, 432, { size: 18, color: SOFT, alpha: k(0.6) });
   text("authors only, not by an outside cryptographer.", 790, 456, { size: 18, color: SOFT, alpha: k(0.6) });
 }

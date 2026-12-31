@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Which files should move tonight?
 
 Suppose six encrypted files total 1,481,904 bytes and you can move 500,000

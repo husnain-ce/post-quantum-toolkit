@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // A later refusal can hide a missing check. Observe the first call that
 // should be unreachable, or supply an error at a provider boundary.
 // Each test uses fixed space and at most one pass over a small fixture.

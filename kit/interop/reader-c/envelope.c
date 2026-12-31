@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-License-Identifier: AGPL-3.0-only
 // No secret key is imported until structure, policy and signature pass.
 // Each phase takes at most a linear scan and fixed space beyond the inputs.
 #include "reader.h"
