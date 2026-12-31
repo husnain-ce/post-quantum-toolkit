@@ -135,8 +135,8 @@ The time budget affects the count and writers draw fresh randomness.
   runtimes of Node and Bun.
 - **Timing and memory.** We did not measure side channels, and we do not promise that
   secrets disappear from memory.
-- **Other systems.** All of it was written and tested on one Mac. For Linux, Windows,
-  Solaris and others we have only compiled the Go programs. [This table](kit/docs/systems.md)
+- **Other systems.** The tests pass on one Mac of ours and on hosted Linux, Windows and macOS
+  machines. For Solaris and others we have only compiled the Go programs. [This table](kit/docs/systems.md)
   shows what was done for each.
 - **Real scanners.** Tests use [handwritten samples](pqplay/adapters/testdata/README.md)
   for Nmap, testssl.sh, sslscan and ssh-audit. Only the OpenSSL and DiG samples are recordings.

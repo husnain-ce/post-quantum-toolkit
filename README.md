@@ -10,8 +10,8 @@ post-quantum cryptography.
 | **[hybrid-file-crypto](kit/README.md)** | Encrypts and signs files with ML-KEM, X25519, ML-DSA and Ed25519. A library and a command for Go, Python and TypeScript. A file written by one opens in the others |
 | **[pqplay](pqplay/README.md)** | Runs 147 scenarios on local TLS, SMTP, SSH and DNS servers with known answers. It shows whether the answers of a scanner such as testssl.sh or Nmap are right, wrong or missing, or claim more than anybody outside can know |
 
-Version 0.1. The file format is a draft that only its authors have reviewed, and both tools have
-run on [one kind of computer](kit/docs/systems.md) so far. If you only want to send somebody an encrypted file, use
+Version 0.1. The file format is a draft that only its authors have reviewed, and both tools are
+tested on [Linux, macOS and Windows](kit/docs/systems.md). If you only want to send somebody an encrypted file, use
 [age](https://github.com/FiloSottile/age). [How this compares with other projects](COMPARISON.md)
 says what is different here and where others are ahead.
 

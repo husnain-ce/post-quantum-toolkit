@@ -95,4 +95,4 @@ keys or plaintext.
 - The same test models a power loss by dropping the staging name and any
   unsynced copy bytes. It also tries losing the first name while the second
   survives. A retry must leave surviving outputs alone. Device durability
-  remains untested. The Windows rename needs a Windows run.
+  remains untested. The hosted Windows tests use the Windows rename.

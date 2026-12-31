@@ -20,8 +20,8 @@ an issue.
 
 Try `hybrid-file-crypto` if you want to study or test a small signed format with a written policy.
 Try `pqplay` if you write a scanner and want many local servers with known answers.
-Both are young. The file format is a draft, only the authors have reviewed this repository, and it has
-run on one Mac.
+Both are young. The file format is a draft, and only the authors have reviewed
+this repository.
 
 ## What is different here
 

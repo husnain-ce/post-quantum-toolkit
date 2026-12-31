@@ -1,19 +1,21 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 # Systems and processors
 
-The only machine we have run tests on is an Apple silicon Mac. This is
-the evidence as of 30 December 2026. A job in the [workflow](../../.github/workflows/check.yml)
-counts only after somebody has seen its result.
+The tests have run on an Apple silicon Mac of ours and on GitHub's hosted
+machines with Linux, Windows and macOS. All 18 jobs of the
+[workflow](../../.github/workflows/check.yml) passed in
+[this run](https://github.com/husnain-ce/post-quantum-toolkit/actions/runs/52836888368)
+of 30 December 2026 (UTC). A few tests are skipped on Windows, such as those of POSIX file modes.
 
 | System and processor | Go kit and pqplay | Python | TypeScript | C reader |
 | --- | --- | --- | --- | --- |
 | macOS arm64 | tests run here | tests run here | tests run here | tests run here |
 | macOS amd64 (Intel) | compiled only | source build needed | untested | source build needed |
-| Linux amd64 | compiled only | untested | untested | source build needed |
+| Linux amd64 | tests run hosted | tests run hosted | tests run hosted | source build needed |
 | Linux arm64 | compiled only | untested | untested | source build needed |
 | Linux 386 | compiled only | untested | untested | requires 64 bits |
 | Linux arm (32-bit) | compiled only | untested | untested | requires 64 bits |
-| Windows amd64 | compiled only | untested | untested | requires POSIX |
+| Windows amd64 | tests run hosted | tests run hosted | tests run hosted | requires POSIX |
 | Windows arm64 | compiled only | source build needed | untested | requires POSIX |
 | FreeBSD amd64 | compiled only | untested | untested | source build needed |
 | FreeBSD arm64 | compiled only | untested | untested | source build needed |
@@ -25,17 +27,15 @@ Python 3.11, 3.12 and 3.13 with cryptography 49.0.0, Node 24.11.1 and
 Bun 1.4.2. Python 3.14 compiled the Python sources here. It lacked a matching
 CFFI extension to run the library tests. This rehearsal used cached packages
 and unpacked the npm tarball. It exercised the service through handlers and
-pipes and omitted five tests that bind a Unix socket. Hosted jobs still
-require those socket tests on Linux and macOS and a local npm install from
-the tarball. Running the Windows shell commands on a Mac says nothing about
-Git Bash, Windows access rules or native file handling.
+pipes and omitted five tests that bind a Unix socket. The hosted jobs
+run those socket tests on Linux and macOS and a local npm install from
+the tarball. On Windows they use Git Bash.
 
 **What compiled.** The Go column covers the kit library, file commands,
-pqplay and their tests, built with cgo off for the other targets. We also
+pqplay and their tests, built with cgo off for the targets marked compiled only. We also
 built, vetted and compiled the tests of the Go comparison programs,
 measurement worker and examples for Linux amd64 and arm64, Windows amd64,
-Solaris amd64 and illumos amd64. On Windows the Go worker asks for peak
-working set bytes. That call has only been compiled. The Python measurement
+Solaris amd64 and illumos amd64. The Python measurement
 worker uses the Unix `resource` module.
 
 Python bytecode and JavaScript built on this Mac give no evidence about
